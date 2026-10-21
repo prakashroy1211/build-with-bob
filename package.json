@@ -1,0 +1,15 @@
+{
+  "name": "nammaflow",
+  "version": "1.0.0",
+  "description": "Agentic commute orchestration for Bengaluru: coordinated departure slots, routes and modes. IBM Bobathon - Build for Bengaluru, Theme 1.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test",
+    "impact": "node scripts/impact-report.js",
+    "package": "bash scripts/make-submission.sh"
+  }
+}

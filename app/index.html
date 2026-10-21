@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NammaFlow Bengaluru</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="NammaFlow coordinates when, which way and how Bengaluru commutes, so roads stay below their breaking point.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,500..800&family=Anek+Kannada:wght@400;600&family=Anek+Devanagari:wght@400;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#commuter" aria-label="NammaFlow home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="7" width="15" height="4" rx="2" fill="currentColor" opacity=".45"/>
+        <rect x="9" y="14" width="15" height="4" rx="2" fill="currentColor" opacity=".7"/>
+        <rect x="15" y="21" width="14" height="4" rx="2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">NammaFlow</span>
+      <span class="brand__kn" lang="kn">ನಮ್ಮ ಫ್ಲೋ</span>
+    </a>
+    <p class="topbar__tag" data-i18n="tagline">Coordinated commutes for a city that moves better</p>
+    <div class="topbar__tools">
+      <span class="agent-badge" id="agentBadge" title="Which brain is answering">Offline agent</span>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="kn" aria-pressed="false" lang="kn">ಕ</button>
+        <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हि</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="impact" aria-label="City impact">
+  <div class="impact__inner">
+    <div class="impact__hero">
+      <p class="eyebrow">If <strong id="impP">15%</strong> of commuters let NammaFlow pick their slot</p>
+      <p class="impact__big"><span id="impDelay">–</span><span class="impact__unit">less traffic delay across the city</span></p>
+    </div>
+    <dl class="impact__stats">
+      <div><dt>Saved per trip, every commuter</dt><dd id="impMin">–</dd></div>
+      <div><dt>Saved by people who never open the app</dt><dd id="impNon">–</dd></div>
+      <div><dt>Person-hours returned each weekday</dt><dd id="impHours">–</dd></div>
+      <div><dt>CO₂ avoided per year</dt><dd id="impCo2">–</dd></div>
+    </dl>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Workspaces">
+  <div class="tabs__inner" role="tablist">
+    <button role="tab" id="tab-commuter" aria-controls="commuter" aria-selected="true" data-tab="commuter"><span data-i18n="tabCommuter">Commuter</span></button>
+    <button role="tab" id="tab-control" aria-controls="control" aria-selected="false" data-tab="control"><span data-i18n="tabControl">Control Room</span></button>
+    <button role="tab" id="tab-policy" aria-controls="policy" aria-selected="false" data-tab="policy"><span data-i18n="tabPolicy">Policy Lab</span></button>
+    <button role="tab" id="tab-about" aria-controls="about" aria-selected="false" data-tab="about"><span data-i18n="tabAbout">How it works</span></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- COMMUTER -->
+  <section id="commuter" class="panel" role="tabpanel" aria-labelledby="tab-commuter">
+    <div class="commuter">
+      <div class="chat" aria-label="Commute Copilot">
+        <div class="chat__head">
+          <h2 data-i18n="copilotTitle">Commute Copilot</h2>
+          <p class="muted small" data-i18n="copilotHint">Tell me your trip in English, ಕನ್ನಡ or हिंदी.</p>
+        </div>
+        <ol class="chat__log" id="chatLog" aria-live="polite"></ol>
+        <div class="chips" id="chips" aria-label="Example requests"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <label class="sr-only" for="msg">Message</label>
+          <input id="msg" name="msg" type="text" maxlength="400" placeholder="Where are you going, and by when?" data-i18n-placeholder="placeholder">
+          <button type="button" class="icon-btn" id="micBtn" aria-label="Speak" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z" fill="currentColor"/></svg>
+          </button>
+          <button type="submit" class="btn btn--primary" data-i18n="send">Send</button>
+        </form>
+        <p class="privacy small" data-i18n="privacyNote">Private by design: only your hub-to-hub trip and 15-minute slot are used, never your live location.</p>
+      </div>
+
+      <div class="plan-col">
+        <div id="planSlot"></div>
+        <div class="wallet">
+          <div>
+            <h3 data-i18n="wallet">Flow Credits</h3>
+            <p class="small muted" data-i18n="walletNote">Earned by travelling when, where and how it helps everyone.</p>
+          </div>
+          <p class="wallet__num" id="walletNum">0</p>
+        </div>
+        <details class="trace" id="traceBox">
+          <summary data-i18n="agentTrace">What the agent did</summary>
+          <ol id="traceList" class="trace__list"></ol>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROL ROOM -->
+  <section id="control" class="panel" role="tabpanel" aria-labelledby="tab-control" hidden>
+    <div class="controls">
+      <div class="control">
+        <label for="pSlider">NammaFlow participation <output id="pOut" for="pSlider">15%</output></label>
+        <input id="pSlider" type="range" min="0" max="40" step="5" value="15">
+      </div>
+      <div class="control">
+        <span class="control__label" id="viewLabel">Map shows</span>
+        <div class="seg" role="group" aria-labelledby="viewLabel">
+          <button type="button" data-view="base" aria-pressed="false">Today</button>
+          <button type="button" data-view="scen" aria-pressed="true">With NammaFlow</button>
+        </div>
+      </div>
+      <div class="control control--wide">
+        <label for="tSlider">Time <output id="tOut" for="tSlider">09:00</output></label>
+        <div class="time-row">
+          <button type="button" class="icon-btn" id="playBtn" aria-label="Play the morning">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </button>
+          <input id="tSlider" type="range" min="2" max="22" step="1" value="12">
+        </div>
+      </div>
+    </div>
+
+    <div class="disrupt" aria-label="Disruptions">
+      <span class="control__label">Simulate a disruption</span>
+      <div class="disrupt__chips" id="disruptChips"></div>
+      <label class="check"><input type="checkbox" id="blueLine"> Blue Line (ORR metro) is open</label>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="room">
+      <figure class="card map-card">
+        <figcaption class="card__head">
+          <h3>Corridor map <span class="muted" id="mapWhen">09:00, with NammaFlow</span></h3>
+          <div class="legend" id="mapLegend"></div>
+        </figcaption>
+        <div class="map" id="map"></div>
+        <div class="tooltip" id="mapTip" role="status" hidden></div>
+      </figure>
+      <aside class="side">
+        <div class="card">
+          <div class="card__head"><h3>Verification queue</h3><span class="pill" id="queueCount">0</span></div>
+          <p class="small muted">Citizen reports change nobody's plan until an officer confirms them.</p>
+          <ul class="queue" id="queue"></ul>
+        </div>
+        <div class="card">
+          <div class="card__head"><h3>Control-room brief</h3><span class="pill pill--ai">Agent</span></div>
+          <div id="brief"></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="charts">
+      <figure class="card">
+        <figcaption class="card__head"><h3>Average commute by usual departure time</h3><div class="legend" id="lg1"></div></figcaption>
+        <div class="chart" id="chart1"></div>
+      </figure>
+      <figure class="card">
+        <figcaption class="card__head"><h3>Vehicles stuck in queues across the network</h3><div class="legend" id="lg2"></div></figcaption>
+        <div class="chart" id="chart2"></div>
+      </figure>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>Corridors at their worst moment</h3><span class="small muted">today → with NammaFlow · jammed = below half of free-flow speed</span></div>
+      <div class="table-wrap"><table class="table" id="corrTable"></table></div>
+    </div>
+  </section>
+
+  <!-- POLICY LAB -->
+  <section id="policy" class="panel" role="tabpanel" aria-labelledby="tab-policy" hidden>
+    <div class="policy">
+      <form class="card policy__form" id="policyForm">
+        <h3>Employer Shift Advisor</h3>
+        <p class="small muted">Bengaluru's tech parks start work within the same hour. Spread start times at one hub and see what changes, with no app needed.</p>
+        <label for="hubSel">Employer hub</label>
+        <select id="hubSel"></select>
+        <label for="earlyR">Start about 1 hour earlier <output id="earlyOut" for="earlyR">15%</output></label>
+        <input id="earlyR" type="range" min="0" max="40" step="5" value="15">
+        <label for="lateR">Start about 1 hour later <output id="lateOut" for="lateR">15%</output></label>
+        <input id="lateR" type="range" min="0" max="40" step="5" value="15">
+        <label for="wfhR">Work from home that day <output id="wfhOut" for="wfhR">0%</output></label>
+        <input id="wfhR" type="range" min="0" max="40" step="5" value="0">
+        <button class="btn btn--primary" type="submit">Run what-if</button>
+      </form>
+      <div class="policy__out" id="policyOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="panel" role="tabpanel" aria-labelledby="tab-about" hidden>
+    <div class="about">
+      <div class="prose">
+        <h2>Bengaluru doesn't run out of road. It runs out of road at 9 a.m.</h2>
+        <p>Bengaluru is the world's second most congested city (TomTom Traffic Index 2025): a 10 km trip in the morning rush takes about 41 minutes. Every navigation app optimises one driver at a time. When they all leave at 8:30 and get sent down the same "shortcut", the jam moves. It never goes away.</p>
+        <p>Congestion is nonlinear. A road at 105% of capacity builds a queue that lasts for hours, while the same road at 90% flows. You don't need to remove cars. You need to move a few of them by 20–40 minutes, to another road or onto the metro. NammaFlow is the conductor that does this with consent, credits and coordination.</p>
+        <h3>Five agents, one city plan</h3>
+        <ol class="agents">
+          <li><strong>Commute Copilot</strong> talks to commuters in English, Kannada or Hindi, by text or voice, and books each trip into a 15-minute slot.</li>
+          <li><strong>Flow Orchestrator</strong> assigns slots, routes and modes by marginal social cost: your own travel time plus the delay your vehicle would add for everyone behind you.</li>
+          <li><strong>Disruption Sentinel</strong> takes rain alerts, BMRCL notices and citizen reports. After an officer verifies an incident, it re-plans affected trips before people leave home.</li>
+          <li><strong>Employer Shift Advisor</strong> shows tech parks how staggered start times shorten their own employees' commutes.</li>
+          <li><strong>City Insights</strong> briefs Bengaluru Traffic Police and GBA on hotspots, time windows, who is causing them and what to do.</li>
+        </ol>
+        <h3>Why this beats today's tools</h3>
+        <table class="table compare">
+          <thead><tr><th scope="col"></th><th scope="col">Navigation apps</th><th scope="col">Signals and enforcement</th><th scope="col">NammaFlow</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Optimises for</th><td>One driver</td><td>One junction</td><td>The whole corridor, all morning</td></tr>
+            <tr><th scope="row">Main lever</th><td>Route</td><td>Green time</td><td>Departure time, route and mode together</td></tr>
+            <tr><th scope="row">Reacts to a jam</th><td>After it forms</td><td>After it forms</td><td>Before people leave home</td></tr>
+            <tr><th scope="row">Pays people to help</th><td>No</td><td>Fines only</td><td>Flow Credits</td></tr>
+          </tbody>
+        </table>
+        <h3>Privacy and human review</h3>
+        <ul>
+          <li>Trips are stored as hub-to-hub pairs and 15-minute slots. No GPS traces, no phone numbers, no names.</li>
+          <li>The city sees only aggregates with at least 20 trips per hub-slot.</li>
+          <li>Citizen incident reports change no plans until a traffic officer approves them in the Control Room.</li>
+          <li>The agent recommends. People and officers decide, and nobody loses access for ignoring a suggestion.</li>
+        </ul>
+        <h3>The model behind the numbers</h3>
+        <p>A Bengaluru corridor network (23 hubs, 82 directed road links, the Purple, Green and Yellow metro lines) carries about 1.6 lakh morning-peak vehicle trips in 15-minute slots. Each road behaves like a queue at its tightest junction. Ordinary drivers pick their own fastest route at their usual time. NammaFlow participants are assigned within the window they choose. Both groups are solved together until nobody can improve (Method of Successive Averages). Calibrated so today's baseline matches TomTom's morning-rush speed (about 15 km/h).</p>
+        <p class="small muted">Prototype for the IBM Bobathon, "Build for Bengaluru", Theme 1: Smarter Streets, Better Living. The agent runs on IBM watsonx.ai (Granite) when credentials are set, and on a built-in offline router otherwise.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="small muted">NammaFlow prototype · simulated city data, not live traffic · Open source under Apache 2.0</p>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
