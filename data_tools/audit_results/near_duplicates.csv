@@ -1,0 +1,2 @@
+split_a,image_a,split_b,image_b,hamming,bits
+train,India_008124,test,India_005874,6,256

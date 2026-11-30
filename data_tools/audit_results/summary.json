@@ -1,0 +1,234 @@
+{
+  "root": "<RDD_2022India_balanced_augmented>",
+  "imgsz_for_coco_bins": 640,
+  "thresholds": {
+    "dup_iou": 0.85,
+    "cross_iou": 0.7,
+    "group_width": 0.9,
+    "group_area": 0.4,
+    "d00_max_wh": 3.0,
+    "d10_max_hw": 2.0,
+    "min_side": 4.0,
+    "loose_pct": 97.0,
+    "paint_frac": 0.15,
+    "hash_frac": 0.03
+  },
+  "images": {
+    "train": {
+      "images": 5456,
+      "positive": 2290,
+      "background": 3166,
+      "objects": 3750
+    },
+    "val": {
+      "images": 1172,
+      "positive": 465,
+      "background": 707,
+      "objects": 743
+    },
+    "test": {
+      "images": 1166,
+      "positive": 441,
+      "background": 725,
+      "objects": 723
+    }
+  },
+  "image_sizes": {
+    "720x720": 7794
+  },
+  "class_counts": {
+    "train": {
+      "D00": 1171,
+      "D10": 150,
+      "D20": 1452,
+      "D40": 977
+    },
+    "val": {
+      "D00": 223,
+      "D10": 11,
+      "D20": 307,
+      "D40": 202
+    },
+    "test": {
+      "D00": 229,
+      "D10": 7,
+      "D20": 286,
+      "D40": 201
+    }
+  },
+  "coco_bin": {
+    "train": {
+      "large": 2171,
+      "medium": 1519,
+      "small": 60
+    },
+    "val": {
+      "large": 468,
+      "medium": 264,
+      "small": 11
+    },
+    "test": {
+      "large": 409,
+      "medium": 304,
+      "small": 10
+    }
+  },
+  "rel_bin": {
+    "train": {
+      "medium": 1635,
+      "large": 1353,
+      "small": 762
+    },
+    "val": {
+      "medium": 310,
+      "large": 299,
+      "small": 134
+    },
+    "test": {
+      "medium": 318,
+      "large": 271,
+      "small": 134
+    }
+  },
+  "elong_bin": {
+    "train": {
+      "compact(<2)": 2322,
+      "elongated(2-4)": 1113,
+      "thin(>=4)": 315
+    },
+    "val": {
+      "compact(<2)": 490,
+      "elongated(2-4)": 207,
+      "thin(>=4)": 46
+    },
+    "test": {
+      "compact(<2)": 454,
+      "elongated(2-4)": 228,
+      "thin(>=4)": 41
+    }
+  },
+  "rel_bin_by_class_test": {
+    "D00": {
+      "medium": 135,
+      "small": 68,
+      "large": 26
+    },
+    "D10": {
+      "medium": 4,
+      "large": 2,
+      "small": 1
+    },
+    "D20": {
+      "large": 216,
+      "medium": 66,
+      "small": 4
+    },
+    "D40": {
+      "medium": 113,
+      "small": 61,
+      "large": 27
+    }
+  },
+  "elong_by_class_all": {
+    "D00": {
+      "compact(<2)": 1088,
+      "elongated(2-4)": 442,
+      "thin(>=4)": 93
+    },
+    "D10": {
+      "thin(>=4)": 122,
+      "elongated(2-4)": 27,
+      "compact(<2)": 19
+    },
+    "D20": {
+      "compact(<2)": 1131,
+      "elongated(2-4)": 823,
+      "thin(>=4)": 91
+    },
+    "D40": {
+      "compact(<2)": 1028,
+      "elongated(2-4)": 256,
+      "thin(>=4)": 96
+    }
+  },
+  "horizontal_share_by_class": {
+    "D00": 0.274,
+    "D10": 0.929,
+    "D20": 0.883,
+    "D40": 0.464
+  },
+  "median_box_px_by_class": {
+    "D00": [
+      80.0,
+      120.0
+    ],
+    "D10": [
+      238.1,
+      47.4
+    ],
+    "D20": [
+      290.0,
+      164.0
+    ],
+    "D40": [
+      88.0,
+      87.0
+    ]
+  },
+  "flags": {
+    "CROSS_CLASS": {
+      "test": 2,
+      "train": 3
+    },
+    "DOUBLED_ANNOTATION": {
+      "test": 2,
+      "train": 6,
+      "val": 2
+    },
+    "DUP_SAME_CLASS": {
+      "test": 2,
+      "train": 4,
+      "val": 2
+    },
+    "GROUP_BOX": {
+      "test": 19,
+      "train": 76,
+      "val": 18
+    },
+    "LOOSE_BOX": {
+      "test": 20,
+      "train": 117,
+      "val": 22
+    },
+    "NEAR_DUP_IMAGE": {
+      "train|test": 1
+    },
+    "ORIENT_MISMATCH": {
+      "test": 1,
+      "train": 6,
+      "val": 2
+    },
+    "OUT_OF_BOUNDS_SUBPIXEL": {
+      "test": 12,
+      "train": 85,
+      "val": 10
+    },
+    "PAINT_IN_POTHOLE": {
+      "test": 4,
+      "train": 6
+    }
+  },
+  "flag_images": {
+    "GROUP_BOX": 110,
+    "OUT_OF_BOUNDS_SUBPIXEL": 103,
+    "ORIENT_MISMATCH": 9,
+    "CROSS_CLASS": 5,
+    "DOUBLED_ANNOTATION": 5,
+    "DUP_SAME_CLASS": 5,
+    "PAINT_IN_POTHOLE": 10,
+    "LOOSE_BOX": 151,
+    "NEAR_DUP_IMAGE": 1
+  },
+  "near_duplicate_test_images": 1,
+  "test_images_total": 1166
+}

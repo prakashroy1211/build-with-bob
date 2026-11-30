@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+runs_lint/
+runs_exp/
+*.pt
+*.onnx
+data/
+datasets/
+hf_datasets/
+*.cache

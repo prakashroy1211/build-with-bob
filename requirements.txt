@@ -1,0 +1,9 @@
+ultralytics>=8.3.0     # developed and verified with 8.4.223; 8.3.x supported via version guards
+torch>=2.0
+pycocotools>=2.0.7
+numpy
+pandas
+pillow
+matplotlib
+onnxruntime           # benchmark only
+pytest                # tests only

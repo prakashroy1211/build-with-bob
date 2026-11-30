@@ -1,0 +1,423 @@
+split,image,issue,lines,classes,metric,detail,action
+train,India_000043,GROUP_BOX,1,D20,0.2175,"648x174px, 21.8% of image",review
+train,India_000078,OUT_OF_BOUNDS_SUBPIXEL,4,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000102,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000209,GROUP_BOX,1,D20,0.276,"698x205px, 27.6% of image",review
+train,India_000222,GROUP_BOX,1,D20,0.21,"689x158px, 21.0% of image",review
+train,India_000343,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000432,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000436,GROUP_BOX,2,D20,0.22,"683x167px, 22.0% of image",review
+train,India_000498,GROUP_BOX,1,D20,0.2618,"682x199px, 26.2% of image",review
+train,India_000511,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000556,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000560,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000592,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000592,GROUP_BOX,1,D20,0.2663,"719x192px, 26.6% of image",review
+train,India_000592,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000659,GROUP_BOX,1,D20,0.1773,"718x128px, 17.7% of image",review
+train,India_000811,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000811,GROUP_BOX,2,D20,0.2098,"659x165px, 21.0% of image",review
+train,India_000891,GROUP_BOX,1,D20,0.2644,"672x204px, 26.4% of image",review
+train,India_001133_aug2,OUT_OF_BOUNDS_SUBPIXEL,1,D10,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001141,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001187,GROUP_BOX,1,D20,0.252,"650x201px, 25.2% of image",review
+train,India_001276,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001357,GROUP_BOX,1,D20,0.2113,"672x163px, 21.1% of image",review
+train,India_001596,GROUP_BOX,1,D20,0.2407,"650x192px, 24.1% of image",review
+train,India_001630,GROUP_BOX,1,D20,0.247,"660x194px, 24.7% of image",review
+train,India_001657,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001776,GROUP_BOX,1,D20,0.4882,"705x359px, 48.8% of image",review
+train,India_001888,ORIENT_MISMATCH,1,D00,3.0,D00 box is 3.0x wider than tall (looks transverse),review: D10?
+train,India_001910,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001911,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001932,GROUP_BOX,1,D20,0.2925,"648x234px, 29.2% of image",review
+train,India_001960,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001960,GROUP_BOX,1,D40,0.1557,"667x121px, 15.6% of image",review
+train,India_002046,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002067,GROUP_BOX,1,D20,0.2603,"668x202px, 26.0% of image",review
+train,India_002068,GROUP_BOX,1,D20,0.2558,"709x187px, 25.6% of image",review
+train,India_002068,GROUP_BOX,2,D40,0.1063,"716x77px, 10.6% of image",review
+train,India_002089,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002099,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002107,GROUP_BOX,2,D20,0.2562,"664x200px, 25.6% of image",review
+train,India_002219,GROUP_BOX,1,D20,0.1824,"666x142px, 18.2% of image",review
+train,India_002301,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002349,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002449,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002594,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002594,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002668,GROUP_BOX,2,D20,0.2437,"665x190px, 24.4% of image",review
+train,India_002725,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002777,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002849,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002973,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002991,GROUP_BOX,1,D40,0.2034,"689x153px, 20.3% of image",review
+train,India_002991,GROUP_BOX,2,D20,0.2082,"710x152px, 20.8% of image",review
+train,India_002991,CROSS_CLASS,1;2,D40;D20,0.9533,IoU 0.953,review: keep/relabel/drop
+train,India_003034,GROUP_BOX,2,D20,0.2091,"695x156px, 20.9% of image",review
+train,India_003110,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003185,GROUP_BOX,2,D20,0.1792,"683x136px, 17.9% of image",review
+train,India_003203,GROUP_BOX,2,D20,0.2412,"676x185px, 24.1% of image",review
+train,India_003299,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003378,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003443,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003482,GROUP_BOX,1,D20,0.244,"680x186px, 24.4% of image",review
+train,India_003632,GROUP_BOX,1,D20,0.4008,"490x424px, 40.1% of image",review
+train,India_003654,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003654,GROUP_BOX,1,D20,0.5434,"706x399px, 54.3% of image",review
+train,India_003739,GROUP_BOX,1,D20,0.2444,"660x192px, 24.4% of image",review
+train,India_003975,OUT_OF_BOUNDS_SUBPIXEL,3,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004073,ORIENT_MISMATCH,2,D00,3.8413,D00 box is 3.8x wider than tall (looks transverse),review: D10?
+train,India_004297,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004297,GROUP_BOX,2,D20,0.1997,"651x159px, 20.0% of image",review
+train,India_004366,GROUP_BOX,1,D20,0.4242,"411x535px, 42.4% of image",review
+train,India_004398,GROUP_BOX,4,D20,0.3835,"700x284px, 38.3% of image",review
+train,India_004421,GROUP_BOX,1,D20,0.446,"507x456px, 44.6% of image",review
+train,India_004450,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004464,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004509,GROUP_BOX,1,D20,0.2721,"675x209px, 27.2% of image",review
+train,India_004612,GROUP_BOX,1,D20,0.4113,"629x339px, 41.1% of image",review
+train,India_004658,GROUP_BOX,1,D20,0.2399,"676x184px, 24.0% of image",review
+train,India_004671,GROUP_BOX,1,D20,0.212,"662x166px, 21.2% of image",review
+train,India_004689,GROUP_BOX,1,D20,0.208,"674x160px, 20.8% of image",review
+train,India_004755,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004920,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004920,OUT_OF_BOUNDS_SUBPIXEL,4,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004920,DOUBLED_ANNOTATION,1;3,D40;D40,0.9365,line 3 repeats line 1 (IoU 0.94),auto: merge
+train,India_004920,DOUBLED_ANNOTATION,2;4,D40;D40,0.7778,line 4 repeats line 2 (IoU 0.78),auto: merge
+train,India_004920,DUP_SAME_CLASS,1;3,D40;D40,0.9365,IoU 0.936,auto: merge
+train,India_005123,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005138,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005402,GROUP_BOX,1,D20,0.3724,"702x275px, 37.2% of image",review
+train,India_005412,GROUP_BOX,1,D20,0.4052,"627x335px, 40.5% of image",review
+train,India_005415,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005447,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005526,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005526,GROUP_BOX,1,D20,0.4186,"507x428px, 41.9% of image",review
+train,India_005595,GROUP_BOX,1,D20,0.2617,"714x190px, 26.2% of image",review
+train,India_005680,GROUP_BOX,1,D20,0.2298,"651x183px, 23.0% of image",review
+train,India_005702,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005751,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005755,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005767,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005830,CROSS_CLASS,1;2,D20;D00,0.7251,IoU 0.725,review: keep/relabel/drop
+train,India_005882,GROUP_BOX,5,D20,0.47,"648x376px, 47.0% of image",review
+train,India_005921,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005921,GROUP_BOX,1,D20,0.422,"516x424px, 42.2% of image",review
+train,India_006014,OUT_OF_BOUNDS_SUBPIXEL,3,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006087,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006108,GROUP_BOX,1,D20,0.1994,"713x145px, 19.9% of image",review
+train,India_006129,OUT_OF_BOUNDS_SUBPIXEL,3,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006129,GROUP_BOX,3,D00,0.2296,"696x171px, 23.0% of image",review
+train,India_006129,ORIENT_MISMATCH,3,D00,4.0702,D00 box is 4.1x wider than tall (looks transverse),review: D10?
+train,India_006229,GROUP_BOX,1,D20,0.2822,"717x204px, 28.2% of image",review
+train,India_006401,OUT_OF_BOUNDS_SUBPIXEL,5,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006497,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006561_aug2,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006562,GROUP_BOX,1,D40,0.2165,"706x159px, 21.7% of image",review
+train,India_006619_aug2,OUT_OF_BOUNDS_SUBPIXEL,2,D10,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006668,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006967,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006967_aug1,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007024,GROUP_BOX,1,D20,0.1731,"680x132px, 17.3% of image",review
+train,India_007037,GROUP_BOX,1,D20,0.2406,"667x187px, 24.1% of image",review
+train,India_007052,CROSS_CLASS,1;2,D00;D20,0.7079,IoU 0.708,review: keep/relabel/drop
+train,India_007106,DOUBLED_ANNOTATION,1;3,D40;D40,0.9113,line 3 repeats line 1 (IoU 0.91),auto: merge
+train,India_007106,DOUBLED_ANNOTATION,2;4,D40;D40,0.5502,line 4 repeats line 2 (IoU 0.55),auto: merge
+train,India_007106,DUP_SAME_CLASS,1;3,D40;D40,0.9113,IoU 0.911,auto: merge
+train,India_007279,GROUP_BOX,1,D20,0.2068,"710x151px, 20.7% of image",review
+train,India_007329,ORIENT_MISMATCH,2,D00,3.2,D00 box is 3.2x wider than tall (looks transverse),review: D10?
+train,India_007329_aug2,ORIENT_MISMATCH,2,D00,3.175,D00 box is 3.2x wider than tall (looks transverse),review: D10?
+train,India_007359,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007385,GROUP_BOX,1,D20,0.1464,"690x110px, 14.6% of image",review
+train,India_007513,GROUP_BOX,1,D20,0.4549,"591x399px, 45.5% of image",review
+train,India_007555,GROUP_BOX,1,D20,0.2399,"658x189px, 24.0% of image",review
+train,India_007565,GROUP_BOX,1,D20,0.4814,"597x418px, 48.1% of image",review
+train,India_007618,OUT_OF_BOUNDS_SUBPIXEL,3,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007682,GROUP_BOX,1,D20,0.2404,"681x183px, 24.0% of image",review
+train,India_007718,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007740,GROUP_BOX,1,D20,0.1967,"718x142px, 19.7% of image",review
+train,India_007844,GROUP_BOX,1,D20,0.2784,"650x222px, 27.8% of image",review
+train,India_007907,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007920,GROUP_BOX,1,D20,0.2039,"682x155px, 20.4% of image",review
+train,India_007997,GROUP_BOX,1,D20,0.5496,"629x453px, 55.0% of image",review
+train,India_008043,OUT_OF_BOUNDS_SUBPIXEL,3,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008090,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008103,GROUP_BOX,2,D20,0.2245,"669x174px, 22.5% of image",review
+train,India_008105,GROUP_BOX,1,D20,0.2942,"716x213px, 29.4% of image",review
+train,India_008139,GROUP_BOX,1,D20,0.2849,"710x208px, 28.5% of image",review
+train,India_008266,GROUP_BOX,1,D20,0.2044,"716x148px, 20.4% of image",review
+train,India_008304,OUT_OF_BOUNDS_SUBPIXEL,3,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008333,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008338,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008339,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008339,GROUP_BOX,1,D40,0.1746,"651x139px, 17.5% of image",review
+train,India_008488,DOUBLED_ANNOTATION,1;3,D40;D40,0.9129,line 3 repeats line 1 (IoU 0.91),auto: merge
+train,India_008488,DOUBLED_ANNOTATION,2;4,D40;D40,0.95,line 4 repeats line 2 (IoU 0.95),auto: merge
+train,India_008488,DUP_SAME_CLASS,1;3,D40;D40,0.9129,IoU 0.913,auto: merge
+train,India_008488,DUP_SAME_CLASS,2;4,D40;D40,0.95,IoU 0.950,auto: merge
+train,India_008565,GROUP_BOX,1,D20,0.211,"659x166px, 21.1% of image",review
+train,India_008798,GROUP_BOX,1,D20,0.1989,"674x153px, 19.9% of image",review
+train,India_008800,GROUP_BOX,1,D20,0.224,"708x164px, 22.4% of image",review
+train,India_008881_aug2,OUT_OF_BOUNDS_SUBPIXEL,3,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008918,GROUP_BOX,1,D20,0.2236,"670x173px, 22.4% of image",review
+train,India_008940,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008952,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009009,GROUP_BOX,1,D20,0.2693,"691x202px, 26.9% of image",review
+train,India_009021,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009039,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009039,GROUP_BOX,1,D20,0.222,"685x168px, 22.2% of image",review
+train,India_009097,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009159,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009184,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009213,ORIENT_MISMATCH,1,D00,3.4595,D00 box is 3.5x wider than tall (looks transverse),review: D10?
+train,India_009268,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009269,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009304,GROUP_BOX,1,D20,0.2481,"684x188px, 24.8% of image",review
+train,India_009318,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009353,OUT_OF_BOUNDS_SUBPIXEL,3,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009421,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009439,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009556,GROUP_BOX,1,D20,0.2347,"676x180px, 23.5% of image",review
+val,India_000164,GROUP_BOX,2,D20,0.1726,"658x136px, 17.3% of image",review
+val,India_000576,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+val,India_000914,GROUP_BOX,1,D20,0.2714,"670x210px, 27.1% of image",review
+val,India_001050,GROUP_BOX,1,D40,0.1881,"659x148px, 18.8% of image",review
+val,India_001175,GROUP_BOX,1,D20,0.2175,"709x159px, 21.7% of image",review
+val,India_001236,ORIENT_MISMATCH,1,D00,3.218,D00 box is 3.2x wider than tall (looks transverse),review: D10?
+val,India_001314,GROUP_BOX,1,D20,0.4606,"667x358px, 46.1% of image",review
+val,India_001322,GROUP_BOX,1,D20,0.2668,"713x194px, 26.7% of image",review
+val,India_001748,GROUP_BOX,1,D40,0.1607,"712x117px, 16.1% of image",review
+val,India_001773,GROUP_BOX,2,D20,0.23,"655x182px, 23.0% of image",review
+val,India_002115,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_002521,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_002521,OUT_OF_BOUNDS_SUBPIXEL,4,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_002521,DOUBLED_ANNOTATION,1;3,D40;D40,0.9175,line 3 repeats line 1 (IoU 0.92),auto: merge
+val,India_002521,DOUBLED_ANNOTATION,2;4,D40;D40,0.9158,line 4 repeats line 2 (IoU 0.92),auto: merge
+val,India_002521,DUP_SAME_CLASS,1;3,D40;D40,0.9175,IoU 0.918,auto: merge
+val,India_002521,DUP_SAME_CLASS,2;4,D40;D40,0.9158,IoU 0.916,auto: merge
+val,India_004914,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+val,India_004982,GROUP_BOX,1,D20,0.3608,"654x286px, 36.1% of image",review
+val,India_005245,GROUP_BOX,1,D20,0.4923,"703x363px, 49.2% of image",review
+val,India_005497,GROUP_BOX,1,D40,0.1855,"654x147px, 18.5% of image",review
+val,India_005619,GROUP_BOX,1,D20,0.2024,"664x158px, 20.2% of image",review
+val,India_006238,OUT_OF_BOUNDS_SUBPIXEL,3,D20,0.0004,exceeds image by 0.000px,auto: clip
+val,India_006811,GROUP_BOX,1,D20,0.2629,"699x195px, 26.3% of image",review
+val,India_007153,OUT_OF_BOUNDS_SUBPIXEL,2,D10,0.0004,exceeds image by 0.000px,auto: clip
+val,India_007817,ORIENT_MISMATCH,1,D00,4.0256,D00 box is 4.0x wider than tall (looks transverse),review: D10?
+val,India_007817,GROUP_BOX,2,D20,0.3109,"707x228px, 31.1% of image",review
+val,India_007824,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+val,India_008154,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_008597,GROUP_BOX,1,D20,0.6681,"704x492px, 66.8% of image",review
+val,India_008636,GROUP_BOX,1,D20,0.4742,"601x409px, 47.4% of image",review
+val,India_009294,GROUP_BOX,1,D20,0.5925,"662x464px, 59.3% of image",review
+val,India_009376,GROUP_BOX,1,D20,0.1823,"680x139px, 18.2% of image",review
+val,India_009628,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_000285,GROUP_BOX,1,D20,0.127,"686x96px, 12.7% of image",review
+test,India_000285,GROUP_BOX,2,D40,0.1619,"688x122px, 16.2% of image",review
+test,India_000285,CROSS_CLASS,1;2,D20;D40,0.7545,IoU 0.754,review: keep/relabel/drop
+test,India_000466,GROUP_BOX,1,D20,0.4425,"632x363px, 44.3% of image",review
+test,India_001321,GROUP_BOX,1,D20,0.296,"717x214px, 29.6% of image",review
+test,India_001611,GROUP_BOX,1,D20,0.2557,"666x199px, 25.6% of image",review
+test,India_001659,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_001679,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_002207,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_002207,GROUP_BOX,1,D20,0.2617,"649x209px, 26.2% of image",review
+test,India_002262,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_002262,GROUP_BOX,1,D20,0.2413,"669x187px, 24.1% of image",review
+test,India_002480,GROUP_BOX,2,D20,0.2377,"677x182px, 23.8% of image",review
+test,India_002666,GROUP_BOX,1,D40,0.1638,"696x122px, 16.4% of image",review
+test,India_002689,GROUP_BOX,1,D20,0.2532,"702x187px, 25.3% of image",review
+test,India_003120,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+test,India_003312,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_003943,OUT_OF_BOUNDS_SUBPIXEL,3,D00,0.0004,exceeds image by 0.000px,auto: clip
+test,India_004293,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_004293,GROUP_BOX,1,D20,0.3228,"712x235px, 32.3% of image",review
+test,India_004768,DOUBLED_ANNOTATION,1;3,D40;D40,0.9214,line 3 repeats line 1 (IoU 0.92),auto: merge
+test,India_004768,DOUBLED_ANNOTATION,2;4,D40;D40,0.8849,line 4 repeats line 2 (IoU 0.88),auto: merge
+test,India_004768,DUP_SAME_CLASS,1;3,D40;D40,0.9214,IoU 0.921,auto: merge
+test,India_004768,DUP_SAME_CLASS,2;4,D40;D40,0.8849,IoU 0.885,auto: merge
+test,India_004965,GROUP_BOX,1,D20,0.2233,"689x168px, 22.3% of image",review
+test,India_005210,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_006491,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_006787,GROUP_BOX,3,D20,0.3476,"715x252px, 34.8% of image",review
+test,India_007362,GROUP_BOX,1,D20,0.2785,"694x208px, 27.8% of image",review
+test,India_007377,CROSS_CLASS,1;2,D20;D40,0.8198,IoU 0.820,review: keep/relabel/drop
+test,India_008186,GROUP_BOX,1,D20,0.2546,"702x188px, 25.5% of image",review
+test,India_008355,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+test,India_008982,GROUP_BOX,1,D20,0.5764,"651x459px, 57.6% of image",review
+test,India_009068,GROUP_BOX,1,D20,0.2349,"669x182px, 23.5% of image",review
+test,India_009272,GROUP_BOX,3,D20,0.4189,"567x383px, 41.9% of image",review
+test,India_009449,ORIENT_MISMATCH,3,D00,3.8684,D00 box is 3.9x wider than tall (looks transverse),review: D10?
+test,India_009541,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+test,India_009750,GROUP_BOX,1,D20,0.3675,"648x294px, 36.7% of image",review
+train,India_001118,PAINT_IN_POTHOLE,1,D40,0.485,48% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001971,PAINT_IN_POTHOLE,3,D40,0.2745,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003717,PAINT_IN_POTHOLE,5,D40,0.2041,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004398,PAINT_IN_POTHOLE,3,D40,0.2821,28% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006327,PAINT_IN_POTHOLE,2,D40,0.7125,71% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008655,PAINT_IN_POTHOLE,1,D40,0.3753,38% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_004675,PAINT_IN_POTHOLE,1,D40,0.946,95% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_006787,PAINT_IN_POTHOLE,1,D40,0.4006,40% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_006819,PAINT_IN_POTHOLE,1,D40,0.2161,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007543,PAINT_IN_POTHOLE,2,D40,0.3871,39% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000011,LOOSE_BOX,1,D00,4.116,looseness 4.12 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_000451,LOOSE_BOX,1,D40,6.307,looseness 6.31 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_000609,LOOSE_BOX,2,D00,4.385,looseness 4.38 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_000702,LOOSE_BOX,1,D20,3.162,looseness 3.16 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_000848,LOOSE_BOX,3,D20,5.968,looseness 5.97 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_000994,LOOSE_BOX,1,D20,3.127,looseness 3.13 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_001004,LOOSE_BOX,7,D00,4.821,looseness 4.82 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001042,LOOSE_BOX,1,D20,2.947,looseness 2.95 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_001165,LOOSE_BOX,1,D20,4.679,looseness 4.68 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_001390,LOOSE_BOX,1,D40,7.102,looseness 7.10 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_001552,LOOSE_BOX,1,D20,3.434,looseness 3.43 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_001655,LOOSE_BOX,2,D20,3.079,looseness 3.08 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_001657,LOOSE_BOX,2,D00,4.731,looseness 4.73 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001832,LOOSE_BOX,1,D40,8.036,looseness 8.04 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_001836,LOOSE_BOX,1,D20,3.03,looseness 3.03 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_001842,LOOSE_BOX,1,D00,4.333,looseness 4.33 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001865,LOOSE_BOX,3,D00,4.32,looseness 4.32 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001914,LOOSE_BOX,1,D00,4.5,looseness 4.50 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001963,LOOSE_BOX,1,D00,4.489,looseness 4.49 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002209,LOOSE_BOX,1,D20,4.471,looseness 4.47 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_002384,LOOSE_BOX,2,D40,6.518,looseness 6.52 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_002400,LOOSE_BOX,2,D00,11.579,looseness 11.58 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002404,LOOSE_BOX,1,D00,5.538,looseness 5.54 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002404_aug1,LOOSE_BOX,1,D00,4.991,looseness 4.99 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002404_aug2,LOOSE_BOX,1,D00,6.239,looseness 6.24 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002449,LOOSE_BOX,1,D20,3.243,looseness 3.24 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_002493,LOOSE_BOX,2,D40,6.106,looseness 6.11 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_002582,LOOSE_BOX,1,D20,4.322,looseness 4.32 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_002594,LOOSE_BOX,1,D20,3.2,looseness 3.20 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_002655,LOOSE_BOX,1,D40,5.253,looseness 5.25 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_002821,LOOSE_BOX,2,D00,5.229,looseness 5.23 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002895,LOOSE_BOX,1,D20,3.18,looseness 3.18 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_002895,LOOSE_BOX,3,D00,4.632,looseness 4.63 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_003138,LOOSE_BOX,1,D20,3.012,looseness 3.01 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_003507,LOOSE_BOX,1,D20,4.243,looseness 4.24 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_003539_aug1,LOOSE_BOX,1,D10,4.916,looseness 4.92 >= 97.0th pct of class (4.71),review (heuristic)
+train,India_003616,LOOSE_BOX,1,D20,4.285,looseness 4.29 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_003717,LOOSE_BOX,6,D40,5.735,looseness 5.73 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_003717,LOOSE_BOX,7,D40,12.018,looseness 12.02 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_003733,LOOSE_BOX,2,D20,5.095,looseness 5.10 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_003738,LOOSE_BOX,1,D20,3.424,looseness 3.42 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_003774,LOOSE_BOX,2,D00,4.203,looseness 4.20 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_003882,LOOSE_BOX,1,D00,8.159,looseness 8.16 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_003908,LOOSE_BOX,2,D40,12.667,looseness 12.67 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_003908,LOOSE_BOX,3,D40,5.883,looseness 5.88 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_004149,LOOSE_BOX,1,D40,4.677,looseness 4.68 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_004191,LOOSE_BOX,1,D00,5.413,looseness 5.41 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_004249,LOOSE_BOX,2,D20,4.098,looseness 4.10 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_004396,LOOSE_BOX,1,D40,4.617,looseness 4.62 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_004572,LOOSE_BOX,2,D10,5.137,looseness 5.14 >= 97.0th pct of class (4.71),review (heuristic)
+train,India_004572_aug1,LOOSE_BOX,2,D10,4.89,looseness 4.89 >= 97.0th pct of class (4.71),review (heuristic)
+train,India_004882,LOOSE_BOX,1,D20,3.021,looseness 3.02 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_004907,LOOSE_BOX,3,D00,11.379,looseness 11.38 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_004954,LOOSE_BOX,1,D00,4.329,looseness 4.33 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_005025,LOOSE_BOX,1,D20,4.476,looseness 4.48 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_005040,LOOSE_BOX,2,D00,9.265,looseness 9.26 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_005104,LOOSE_BOX,4,D20,3.074,looseness 3.07 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_005389,LOOSE_BOX,1,D20,6.124,looseness 6.12 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_005563,LOOSE_BOX,1,D20,4.772,looseness 4.77 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_005746,LOOSE_BOX,1,D20,6.548,looseness 6.55 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_005746,LOOSE_BOX,2,D20,5.679,looseness 5.68 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_005859,LOOSE_BOX,2,D20,3.999,looseness 4.00 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_005870,LOOSE_BOX,1,D20,3.098,looseness 3.10 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_005917,LOOSE_BOX,1,D00,4.553,looseness 4.55 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_005971,LOOSE_BOX,2,D20,3.431,looseness 3.43 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_006058,LOOSE_BOX,2,D00,6.222,looseness 6.22 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_006194,LOOSE_BOX,1,D20,3.77,looseness 3.77 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_006255_aug2,LOOSE_BOX,3,D10,5.072,looseness 5.07 >= 97.0th pct of class (4.71),review (heuristic)
+train,India_006342,LOOSE_BOX,3,D00,5.444,looseness 5.44 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_006395,LOOSE_BOX,4,D20,5.268,looseness 5.27 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_006519,LOOSE_BOX,1,D20,3.272,looseness 3.27 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_006561,LOOSE_BOX,2,D40,10.435,looseness 10.43 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_006561_aug1,LOOSE_BOX,2,D40,8.736,looseness 8.74 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_006561_aug2,LOOSE_BOX,1,D40,5.297,looseness 5.30 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_006561_aug2,LOOSE_BOX,2,D40,7.488,looseness 7.49 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_006582,LOOSE_BOX,1,D40,6.957,looseness 6.96 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_006627,LOOSE_BOX,3,D00,7.033,looseness 7.03 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_006789,LOOSE_BOX,1,D20,3.049,looseness 3.05 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_006832,LOOSE_BOX,2,D20,4.424,looseness 4.42 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_006954,LOOSE_BOX,2,D40,4.8,looseness 4.80 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_007000,LOOSE_BOX,3,D00,4.217,looseness 4.22 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_007172,LOOSE_BOX,1,D20,3.144,looseness 3.14 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_007214,LOOSE_BOX,3,D20,9.366,looseness 9.37 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_007321,LOOSE_BOX,2,D40,5.22,looseness 5.22 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_007390,LOOSE_BOX,1,D20,5.457,looseness 5.46 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_007398,LOOSE_BOX,3,D00,8.198,looseness 8.20 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_007558,LOOSE_BOX,2,D00,5.841,looseness 5.84 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_007584,LOOSE_BOX,3,D40,5.182,looseness 5.18 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_007696,LOOSE_BOX,1,D40,5.002,looseness 5.00 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_007706,LOOSE_BOX,4,D20,4.946,looseness 4.95 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_007716,LOOSE_BOX,2,D00,5.384,looseness 5.38 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_007733,LOOSE_BOX,2,D40,4.717,looseness 4.72 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_007809,LOOSE_BOX,2,D20,3.332,looseness 3.33 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_007906,LOOSE_BOX,2,D40,6.559,looseness 6.56 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_007912,LOOSE_BOX,1,D20,3.209,looseness 3.21 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_007921,LOOSE_BOX,2,D40,5.208,looseness 5.21 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_008182,LOOSE_BOX,1,D20,3.264,looseness 3.26 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_008204,LOOSE_BOX,1,D00,8.522,looseness 8.52 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_008223,LOOSE_BOX,3,D20,9.404,looseness 9.40 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_008437,LOOSE_BOX,2,D00,4.731,looseness 4.73 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_008518,LOOSE_BOX,1,D40,4.861,looseness 4.86 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_008540,LOOSE_BOX,1,D00,4.456,looseness 4.46 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_008574,LOOSE_BOX,1,D20,4.435,looseness 4.44 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_008728,LOOSE_BOX,1,D20,3.618,looseness 3.62 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_008734,LOOSE_BOX,1,D00,5.072,looseness 5.07 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_008846,LOOSE_BOX,1,D40,4.375,looseness 4.38 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_008881,LOOSE_BOX,1,D20,4.789,looseness 4.79 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_008881_aug1,LOOSE_BOX,1,D20,4.996,looseness 5.00 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_008881_aug2,LOOSE_BOX,1,D20,4.789,looseness 4.79 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_009118,LOOSE_BOX,1,D40,5.843,looseness 5.84 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_009214,LOOSE_BOX,3,D00,8.943,looseness 8.94 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_009240,LOOSE_BOX,1,D20,2.942,looseness 2.94 >= 97.0th pct of class (2.92),review (heuristic)
+train,India_009432,LOOSE_BOX,2,D40,9.167,looseness 9.17 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_009505,LOOSE_BOX,1,D00,5.0,looseness 5.00 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_009519,LOOSE_BOX,2,D40,9.524,looseness 9.52 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_009550,LOOSE_BOX,2,D40,4.518,looseness 4.52 >= 97.0th pct of class (4.35),review (heuristic)
+train,India_009553,LOOSE_BOX,4,D40,6.618,looseness 6.62 >= 97.0th pct of class (4.35),review (heuristic)
+val,India_000384,LOOSE_BOX,1,D20,6.218,looseness 6.22 >= 97.0th pct of class (2.92),review (heuristic)
+val,India_000482,LOOSE_BOX,2,D00,4.221,looseness 4.22 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_000576,LOOSE_BOX,1,D20,3.197,looseness 3.20 >= 97.0th pct of class (2.92),review (heuristic)
+val,India_000605,LOOSE_BOX,2,D20,3.579,looseness 3.58 >= 97.0th pct of class (2.92),review (heuristic)
+val,India_000895,LOOSE_BOX,1,D20,2.924,looseness 2.92 >= 97.0th pct of class (2.92),review (heuristic)
+val,India_001687,LOOSE_BOX,2,D20,5.601,looseness 5.60 >= 97.0th pct of class (2.92),review (heuristic)
+val,India_003841,LOOSE_BOX,1,D10,4.714,looseness 4.71 >= 97.0th pct of class (4.71),review (heuristic)
+val,India_004195,LOOSE_BOX,2,D00,5.266,looseness 5.27 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_004914,LOOSE_BOX,3,D00,7.84,looseness 7.84 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_005693,LOOSE_BOX,1,D00,4.309,looseness 4.31 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_006495,LOOSE_BOX,1,D00,4.875,looseness 4.88 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_006495,LOOSE_BOX,2,D00,6.183,looseness 6.18 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_006504,LOOSE_BOX,1,D40,4.656,looseness 4.66 >= 97.0th pct of class (4.35),review (heuristic)
+val,India_006592,LOOSE_BOX,2,D20,3.611,looseness 3.61 >= 97.0th pct of class (2.92),review (heuristic)
+val,India_006839,LOOSE_BOX,2,D40,4.75,looseness 4.75 >= 97.0th pct of class (4.35),review (heuristic)
+val,India_006847,LOOSE_BOX,2,D40,9.6,looseness 9.60 >= 97.0th pct of class (4.35),review (heuristic)
+val,India_007195,LOOSE_BOX,1,D40,5.714,looseness 5.71 >= 97.0th pct of class (4.35),review (heuristic)
+val,India_007492,LOOSE_BOX,1,D20,2.963,looseness 2.96 >= 97.0th pct of class (2.92),review (heuristic)
+val,India_008144,LOOSE_BOX,2,D00,7.173,looseness 7.17 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_008322,LOOSE_BOX,1,D00,5.846,looseness 5.85 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_008322,LOOSE_BOX,2,D00,4.435,looseness 4.43 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_009737,LOOSE_BOX,3,D40,4.483,looseness 4.48 >= 97.0th pct of class (4.35),review (heuristic)
+test,India_000665,LOOSE_BOX,1,D20,2.994,looseness 2.99 >= 97.0th pct of class (2.92),review (heuristic)
+test,India_001623,LOOSE_BOX,1,D40,5.142,looseness 5.14 >= 97.0th pct of class (4.35),review (heuristic)
+test,India_001722,LOOSE_BOX,1,D20,5.02,looseness 5.02 >= 97.0th pct of class (2.92),review (heuristic)
+test,India_001722,LOOSE_BOX,3,D00,4.404,looseness 4.40 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_002544,LOOSE_BOX,1,D20,3.361,looseness 3.36 >= 97.0th pct of class (2.92),review (heuristic)
+test,India_002697,LOOSE_BOX,1,D40,6.347,looseness 6.35 >= 97.0th pct of class (4.35),review (heuristic)
+test,India_002726,LOOSE_BOX,1,D00,5.585,looseness 5.58 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_002780,LOOSE_BOX,2,D40,4.462,looseness 4.46 >= 97.0th pct of class (4.35),review (heuristic)
+test,India_003033,LOOSE_BOX,1,D00,4.139,looseness 4.14 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_003300,LOOSE_BOX,1,D20,3.356,looseness 3.36 >= 97.0th pct of class (2.92),review (heuristic)
+test,India_003742,LOOSE_BOX,1,D00,5.365,looseness 5.37 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_007543,LOOSE_BOX,2,D40,5.123,looseness 5.12 >= 97.0th pct of class (4.35),review (heuristic)
+test,India_007615,LOOSE_BOX,1,D00,4.0,looseness 4.00 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_007624,LOOSE_BOX,2,D40,7.071,looseness 7.07 >= 97.0th pct of class (4.35),review (heuristic)
+test,India_007998,LOOSE_BOX,2,D20,3.738,looseness 3.74 >= 97.0th pct of class (2.92),review (heuristic)
+test,India_008237,LOOSE_BOX,2,D00,6.184,looseness 6.18 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_008307,LOOSE_BOX,1,D10,9.22,looseness 9.22 >= 97.0th pct of class (4.71),review (heuristic)
+test,India_008802,LOOSE_BOX,1,D20,3.048,looseness 3.05 >= 97.0th pct of class (2.92),review (heuristic)
+test,India_009119,LOOSE_BOX,2,D20,3.041,looseness 3.04 >= 97.0th pct of class (2.92),review (heuristic)
+test,India_009836,LOOSE_BOX,1,D40,5.417,looseness 5.42 >= 97.0th pct of class (4.35),review (heuristic)
+train|test,India_008124|India_005874,NEAR_DUP_IMAGE,,,6.0,dHash distance 6/256,report; evaluate also on leak-free test
