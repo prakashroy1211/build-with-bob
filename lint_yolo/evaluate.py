@@ -360,17 +360,18 @@ def failure_taxonomy(gt: dict, dets: list[dict], threshold: float, stratum: str 
 def cmd_run(a):
     data = read_yaml(a.data)
     names = data["names"]
-    res = {"weights": a.weights, "data": a.data, "split": a.split, "imgsz": a.imgsz}
+    a.nms_iou = getattr(a, "nms_iou", 0.7)
+    res = {"weights": a.weights, "data": a.data, "split": a.split, "imgsz": a.imgsz, "nms_iou": a.nms_iou}
     # operating threshold from the validation split
     if a.val_split:
         vimgs = split_images(data, a.val_split)
         vgt = build_coco_gt(vimgs, names, a.imgsz)
-        vdet = predict(a.weights, vimgs, a.imgsz, batch=a.batch, device=a.device, half=a.half)
+        vdet = predict(a.weights, vimgs, a.imgsz, iou=a.nms_iou, batch=a.batch, device=a.device, half=a.half)
         res["val_operating_point"] = best_f1_threshold(vgt, vdet)
     thr = res.get("val_operating_point", {}).get("threshold", a.conf_op)
     imgs = split_images(data, a.split)
     gt = build_coco_gt(imgs, names, a.imgsz)
-    dets = predict(a.weights, imgs, a.imgsz, batch=a.batch, device=a.device, half=a.half)
+    dets = predict(a.weights, imgs, a.imgsz, iou=a.nms_iou, batch=a.batch, device=a.device, half=a.half)
     res["n_images"], res["n_gt"], res["n_dets"] = len(imgs), len(gt["annotations"]), len(dets)
     for st in STRATA:
         E, labels = coco_eval(gt, dets, st, a.imgsz)
@@ -433,6 +434,8 @@ def main(argv=None):
     r.add_argument("--batch", type=int, default=16)
     r.add_argument("--device", default=None)
     r.add_argument("--half", action="store_true")
+    r.add_argument("--nms-iou", type=float, default=0.7,
+                   help="NMS IoU; 0.5 removed most duplicate false positives on RDD2022-India (use one value for all models)")
     r.add_argument("--out", required=True)
     r.set_defaults(fn=cmd_run)
     c = sub.add_parser("compare")

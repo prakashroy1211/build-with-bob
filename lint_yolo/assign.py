@@ -126,35 +126,122 @@ def inner_iou(gt: torch.Tensor, pd: torch.Tensor, ratio: float = 1.2) -> torch.T
     return plain_iou(scale(gt), scale(pd))
 
 
-class LiNTAssigner(TaskAlignedAssigner):
-    """TaskAlignedAssigner whose overlap measure is configurable (see module doc)."""
+# --------------------------------------------------------------------------- #
+# Noise-calibrated IoU (NC-IoU)
+# --------------------------------------------------------------------------- #
+def noise_ceiling_table(rho: float = 0.046, s0: float = 1.0, gamma: float = 0.10, n: int = 4000, seed: int = 0):
+    """Expected IoU between a box and an annotation of it under the measured label-noise model.
 
-    MODES = ("tal", "iou", "ntta", "ntta_iso", "nwd", "inner")
+    Grid over the short side s (px, log-spaced 2..1000) and the aspect ratio a = long/short (log-spaced 1..40).
+    Per-edge Gaussian noise: sigma = rho*short + s0 across the box, (rho + gamma*e)*long + s0 along it,
+    e = 1 - 1/a.  rho = 0.046 was measured on RDD2022-India (doubly annotated potholes).
+    Returns (log_s grid, log_a grid, table[len(log_a), len(log_s)]) as torch tensors.
+    """
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    log_s = np.linspace(np.log(2.0), np.log(1000.0), 48)
+    log_a = np.linspace(0.0, np.log(40.0), 24)
+    z = rng.normal(0, 1, (n, 4))
+    tab = np.zeros((len(log_a), len(log_s)))
+    for i, la in enumerate(log_a):
+        a = np.exp(la)
+        e = 1 - 1 / a
+        for j, ls in enumerate(log_s):
+            s = np.exp(ls)
+            L = s * a
+            sx, sy = rho * s + s0, (rho + gamma * e) * L + s0
+            x1, y1 = z[:, 0] * sx, z[:, 1] * sy
+            x2, y2 = s + z[:, 2] * sx, L + z[:, 3] * sy
+            x2, y2 = np.maximum(x2, x1 + 1e-3), np.maximum(y2, y1 + 1e-3)
+            iw = np.clip(np.minimum(x2, s) - np.maximum(x1, 0), 0, None)
+            ih = np.clip(np.minimum(y2, L) - np.maximum(y1, 0), 0, None)
+            inter = iw * ih
+            tab[i, j] = (inter / ((x2 - x1) * (y2 - y1) + s * L - inter)).mean()
+    return torch.tensor(log_s, dtype=torch.float32), torch.tensor(log_a, dtype=torch.float32), torch.tensor(
+        tab, dtype=torch.float32)
+
+
+def lookup_ceiling(gt: torch.Tensor, table) -> torch.Tensor:
+    """Bilinear look-up of the expected label-noise IoU ceiling for xyxy GT boxes."""
+    log_s, log_a, tab = (t.to(gt.device) for t in table)
+    w, h = _wh(gt)
+    s = torch.minimum(w, h).clamp(min=float(log_s[0].exp()), max=float(log_s[-1].exp()))
+    a = (torch.maximum(w, h) / torch.minimum(w, h)).clamp(min=1.0, max=float(log_a[-1].exp()))
+    fs = (s.log() - log_s[0]) / (log_s[1] - log_s[0])
+    fa = (a.log() - log_a[0]) / (log_a[1] - log_a[0])
+    j0 = fs.floor().clamp(0, len(log_s) - 2).long()
+    i0 = fa.floor().clamp(0, len(log_a) - 2).long()
+    ts, ta = (fs - j0).clamp(0, 1), (fa - i0).clamp(0, 1)
+    v00, v01 = tab[i0, j0], tab[i0, j0 + 1]
+    v10, v11 = tab[i0 + 1, j0], tab[i0 + 1, j0 + 1]
+    return (1 - ta) * ((1 - ts) * v00 + ts * v01) + ta * ((1 - ts) * v10 + ts * v11)
+
+
+def noise_calibrated_iou(gt, pd, table, power: float = 1.0) -> torch.Tensor:
+    """NC-IoU = min(1, IoU / c(gt)^power): divides out the IoU a perfect prediction is expected to lose to label
+    noise for this box geometry.  Unlike ET-IoU it never saturates below the ceiling, so better boxes keep
+    higher targets (scores stay ranked by localisation quality)."""
+    c = lookup_ceiling(gt, table).clamp(min=0.2) ** power
+    return (plain_iou(gt, pd) / c).clamp(0, 1)
+
+
+class LiNTAssigner(TaskAlignedAssigner):
+    """TaskAlignedAssigner whose overlap measure is configurable (see module doc).
+
+    Single-measure modes use one overlap for both roles of TAL (choosing positives and setting their soft target):
+        tal, iou, ntta, ntta_iso, nwd, inner, nctal
+    Decoupled modes use one measure to *choose* positives and another to set the *target magnitude*:
+        ntta_sel : choose with ET-IoU, target = IoU
+        ntta_nc  : choose with ET-IoU, target = NC-IoU
+    """
+
+    MODES = ("tal", "iou", "ntta", "ntta_iso", "nwd", "inner", "nctal", "ntta_sel", "ntta_nc")
+    DECOUPLED = {"ntta_sel": ("et", "iou"), "ntta_nc": ("et", "nc")}
 
     def __init__(self, mode: str = "ntta", tau_s: float = 0.05, tau_l: float = 0.20, m0: float = 2.0,
-                 nwd_c: float = 64.0, inner_ratio: float = 1.2, **kw):
+                 nwd_c: float = 64.0, inner_ratio: float = 1.2, nc_rho: float = 0.046, nc_s0: float = 1.0,
+                 nc_gamma: float = 0.10, nc_power: float = 1.0, **kw):
         import inspect
 
         accepted = inspect.signature(TaskAlignedAssigner.__init__).parameters  # differs across Ultralytics versions
         super().__init__(**{k: v for k, v in kw.items() if k in accepted})
         assert mode in self.MODES, f"mode must be one of {self.MODES}"
         self.mode, self.tau_s, self.tau_l, self.m0 = mode, tau_s, tau_l, m0
-        self.nwd_c, self.inner_ratio = nwd_c, inner_ratio
+        self.nwd_c, self.inner_ratio, self.nc_power = nwd_c, inner_ratio, nc_power
+        self._measure = None  # set while computing decoupled metrics
+        self._table = noise_ceiling_table(nc_rho, nc_s0, nc_gamma) if mode in ("nctal", "ntta_nc") else None
+
+    def get_box_metrics(self, *args, **kw):
+        if self.mode not in self.DECOUPLED:
+            return super().get_box_metrics(*args, **kw)
+        sel, tgt = self.DECOUPLED[self.mode]
+        try:
+            self._measure = sel
+            align_metric, _ = super().get_box_metrics(*args, **kw)   # who becomes positive (ranking)
+            self._measure = tgt
+            _, overlaps = super().get_box_metrics(*args, **kw)       # how confident they should be
+        finally:
+            self._measure = None
+        return align_metric, overlaps
 
     def iou_calculation(self, gt_bboxes: torch.Tensor, pd_bboxes: torch.Tensor) -> torch.Tensor:
-        if self.mode == "tal":
+        m = self._measure or self.mode
+        if m == "tal":
             return super().iou_calculation(gt_bboxes, pd_bboxes)
-        if self.mode == "iou":
+        if m == "iou":
             return plain_iou(gt_bboxes, pd_bboxes).clamp_(0, 1)
-        if self.mode == "ntta":
+        if m in ("ntta", "et"):
             return edge_tolerant_iou(gt_bboxes, pd_bboxes, self.tau_s, self.tau_l, self.m0).clamp_(0, 1)
-        if self.mode == "ntta_iso":
+        if m == "ntta_iso":
             return edge_tolerant_iou(gt_bboxes, pd_bboxes, self.tau_s, self.tau_s, self.m0).clamp_(0, 1)
-        if self.mode == "nwd":
+        if m == "nwd":
             return nwd(gt_bboxes, pd_bboxes, self.nwd_c).clamp_(0, 1)
-        if self.mode == "inner":
+        if m == "inner":
             return inner_iou(gt_bboxes, pd_bboxes, self.inner_ratio).clamp_(0, 1)
-        raise ValueError(self.mode)
+        if m in ("nctal", "nc"):
+            return noise_calibrated_iou(gt_bboxes, pd_bboxes, self._table, self.nc_power)
+        raise ValueError(m)
 
 
 def bbox_iou_check(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:

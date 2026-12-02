@@ -7,3 +7,4 @@ pillow
 matplotlib
 onnxruntime           # benchmark only
 pytest                # tests only
+rfdetr[train,loggers]  # optional: RF-DETR baseline (scripts/rfdetr_baseline.py)

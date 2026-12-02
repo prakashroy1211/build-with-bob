@@ -70,6 +70,24 @@ learning (refine boxes or reweight anchors). NT-TAL changes only the *quality me
 from a measured label-noise model and is anisotropic in crack geometry. All of the overlap-based alternatives are
 implemented as switchable baselines (`--assign iou|nwd|inner|ntta_iso|ntta`).
 
+### 3b. What Phase A0 showed, and NC-TAL
+
+Trained with NT-TAL, YOLO11n detected more small damage at the 0.25 threshold (37 → 49 of 134) but lost precision,
+mAP50-95 and large-object AP (`RESULTS_PHASE_A0.md`). The cause: ET-IoU **saturates** at 1 for every prediction
+inside the tolerance band, so the soft targets no longer rank boxes by quality. It is also **non-monotone** in IoU,
+because each edge is clipped separately, so it can reorder boxes.
+
+**NC-TAL** keeps the motivation (label noise caps the target) but removes both problems:
+
+    NC-IoU(b, g) = min(1, IoU(b, g) / c(g)^κ)
+
+where c(g) is the expected IoU between a box and a noisy annotation of it under the **measured** noise model
+(σ = 4.6 % of the side + 1 px, extra end-point noise along elongated boxes), tabulated over short side and aspect
+ratio. NC-IoU is a monotone rescaling of IoU: a better box never gets a lower target. It lifts small and thin
+objects most (their ceiling c is lowest) and leaves large compact boxes almost unchanged (c ≈ 0.85). κ = 1 by
+default (`--nc-power`). A decoupled variant `ntta_nc` uses ET-IoU only to *choose* positives and NC-IoU to set
+their targets. Both are unit-tested; neither has been trained yet (Phase 2, P3).
+
 ## 4. DLRepConv and DLRB: crack-shaped kernels at zero deployed cost
 
 **DLRepConv(k)** is a depth-wise k × k convolution trained as six parallel branches, each with its own
@@ -92,6 +110,14 @@ supports matched to thin cracks in perspective** (longitudinal cracks look near-
 cracks near-horizontal).
 
 ![re-parameterisation](../figures/dlrep_reparam.png)
+
+**Closest prior work, cite and contrast.** StripRFNet (Lin et al., arXiv 2510.16115, Oct 2025) is a YOLO11-based
+road-damage detector on RDD2022. It adds a Strip Receptive Field Module (large 1×k / k×1 strip convolutions and strip
+pooling for slender cracks), a Shape Perception Module and a Small-Scale Enhancement Module. So "strip kernels for
+cracks" is **not new**. What DLRep adds: (i) the strips are training-time branches folded into one depth-wise kernel,
+so deployment costs nothing extra; (ii) diagonal and anti-diagonal line branches for cracks that run diagonally in
+perspective; (iii) zero-initialised residual insertion that keeps every COCO-pretrained weight. Phase B
+(`dlrb_plain` vs `dlrb_acnet` vs `dlrb`) isolates (i)–(ii) at identical deployed cost.
 
 **DLRB** (Directional-Line Residual Block): `y = x + PW(SiLU(DLRepConv_k(x)))`, where the point-wise projection's
 BatchNorm scale starts at 0. The block is an exact identity at insertion, so all COCO-pretrained weights keep

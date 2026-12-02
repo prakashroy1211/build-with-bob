@@ -32,11 +32,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", required=True)
     ap.add_argument("--arch", default="lint", help="yolo11 | dlrb | dlrb_plain | dlrb_acnet | sdi | lint | lint_plus")
-    ap.add_argument("--assign", default="ntta", help="tal | iou | ntta | ntta_iso | nwd | inner")
+    ap.add_argument("--assign", default="ntta",
+                    help="tal | iou | ntta | ntta_iso | nwd | inner | nctal | ntta_sel | ntta_nc")
     ap.add_argument("--tau-s", type=float, default=None)
     ap.add_argument("--tau-l", type=float, default=None)
     ap.add_argument("--m0", type=float, default=None)
     ap.add_argument("--nwd-c", type=float, default=None)
+    ap.add_argument("--nc-power", type=float, default=None, help="strength of the noise calibration (0..1)")
+    ap.add_argument("--distill-model", default=None,
+                    help="trained teacher checkpoint (same classes/strides), e.g. a YOLO11m trained on this data")
+    ap.add_argument("--dis", type=float, default=None, help="distillation loss weight (Ultralytics default 6.0)")
+    ap.add_argument("--cls-pw", type=float, default=None,
+                    help="class weighting power, 0 = off, 0.5 = sqrt inverse frequency (helps rare D10)")
     ap.add_argument("--weights", default="yolo11n.pt", help="pretrained YOLO11 checkpoint (n or s)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--epochs", type=int, default=150)
@@ -49,6 +56,8 @@ def main():
     ap.add_argument("--name", default=None)
     ap.add_argument("--test-split", default="test")
     ap.add_argument("--val-split", default="val")
+    ap.add_argument("--nms-iou", type=float, default=0.5,
+                    help="NMS IoU for ALL evaluation (Ultralytics val and stratified eval); 0.5 removes duplicates")
     ap.add_argument("--skip-train", action="store_true", help="only (re-)evaluate an existing run")
     ap.add_argument("--extra", default="{}", help="JSON dict of extra Ultralytics train() arguments")
     a = ap.parse_args()
@@ -58,9 +67,12 @@ def main():
     from lint_yolo.model import ENV_KEY, make_cfg
     from lint_yolo.train import LiNTTrainer
 
-    cfg = make_cfg(a.arch, a.assign, tau_s=a.tau_s, tau_l=a.tau_l, m0=a.m0, nwd_c=a.nwd_c)
+    cfg = make_cfg(a.arch, a.assign, tau_s=a.tau_s, tau_l=a.tau_l, m0=a.m0, nwd_c=a.nwd_c, nc_power=a.nc_power)
     os.environ[ENV_KEY] = json.dumps(cfg)
-    name = a.name or f"{a.arch}__{a.assign}__s{a.seed}__{a.imgsz}"
+    base = Path(a.weights).stem
+    tag = ("" if base == "yolo11n" else f"_{base}") + ("_kd" if a.distill_model else "") + \
+        (f"_pw{a.cls_pw:g}" if a.cls_pw else "") + (f"_ncp{a.nc_power:g}" if a.nc_power is not None else "")
+    name = a.name or f"{a.arch}__{a.assign}{tag}__s{a.seed}__{a.imgsz}"
     run_dir = Path(a.project) / name
     t0 = time.time()
     if not a.skip_train:
@@ -68,6 +80,12 @@ def main():
         kw = dict(data=a.data, epochs=a.epochs, patience=a.patience, imgsz=a.imgsz, batch=a.batch,
                   workers=a.workers, device=a.device, seed=a.seed, deterministic=True, project=a.project,
                   name=name, exist_ok=True, plots=True)
+        if a.distill_model:
+            kw["distill_model"] = a.distill_model
+        if a.dis is not None:
+            kw["dis"] = a.dis
+        if a.cls_pw is not None:
+            kw["cls_pw"] = a.cls_pw
         kw.update(json.loads(a.extra))  # --extra overrides the defaults above
         model.train(trainer=LiNTTrainer, **kw)
     train_h = (time.time() - t0) / 3600
@@ -75,11 +93,13 @@ def main():
 
     # 1) official Ultralytics test metrics (headline numbers)
     m = YOLO(str(best))
-    r = m.val(data=a.data, split=a.test_split, imgsz=a.imgsz, batch=16, device=a.device.split(",")[0],
+    r = m.val(data=a.data, split=a.test_split, imgsz=a.imgsz, batch=16, device=a.device.split(",")[0], iou=a.nms_iou,
               project=a.project, name=f"{name}_val_{a.test_split}", exist_ok=True, plots=True)
     names = r.names
     row = {"run": name, "arch": a.arch, "assign": a.assign, "seed": a.seed, "imgsz": a.imgsz,
            "tau_s": cfg["assign"]["tau_s"], "tau_l": cfg["assign"]["tau_l"], "m0": cfg["assign"]["m0"],
+           "nc_power": cfg["assign"]["nc_power"], "nms_iou": a.nms_iou, "teacher": Path(a.distill_model).name if a.distill_model else "",
+           "dis": a.dis, "cls_pw": a.cls_pw or 0.0, "base_weights": Path(a.weights).name,
            "P": r.box.mp, "R": r.box.mr, "mAP50": r.box.map50, "mAP50_95": r.box.map,
            "train_hours": round(train_h, 2)}
     for i, c in enumerate(r.box.ap_class_index):
@@ -88,7 +108,7 @@ def main():
     # 2) stratified evaluation, threshold chosen on validation
     from lint_yolo import evaluate as ev
 
-    ns = argparse.Namespace(weights=str(best), data=a.data, split=a.test_split, val_split=a.val_split,
+    ns = argparse.Namespace(weights=str(best), data=a.data, split=a.test_split, val_split=a.val_split, nms_iou=a.nms_iou,
                             conf_op=0.25, imgsz=a.imgsz, batch=16, device=a.device.split(",")[0], half=False,
                             out=str(run_dir / f"lint_eval_{a.test_split}.json"))
     ev.cmd_run(ns)

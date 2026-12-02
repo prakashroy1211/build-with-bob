@@ -1,5 +1,35 @@
 # Experiment plan (paper-grade protocol)
 
+## Phase 2 (current) — after the Phase A0 results
+
+Phase A0 (seed 0) is done; results and the error analysis are in `RESULTS_PHASE_A0.md`. Decisions taken from it:
+
+* **Evaluation protocol:** NMS IoU **0.5** for every model (raised validation and test mAP50 of all four models by
+  1.1–1.3 points and removed ~85 % of duplicate false positives). `run_experiment.py --nms-iou 0.5` is the default.
+* **Main model:** LiNT architecture + standard TAL (best mAP50 / mAP50-95; +2.3 test AP50 over YOLO11n with a 95 %
+  bootstrap CI above zero; small +7.5, medium +4.2, thin +8.7 AP50).
+* **NT-TAL is not used as is:** it raised small-object recall at the 0.25 threshold but lowered precision, mAP50-95 and
+  large-object AP. Its successors **NC-TAL** (`nctal`) and **`ntta_nc`** are tested in P3.
+* Run order and budget (`kaggle/LiNT_YOLO_phase2.ipynb`, set `PHASE`):
+
+| PHASE | runs | question | ≈ GPU-h |
+|---|---|---|---:|
+| P1 | YOLO11n+TAL, LiNT+TAL, seeds 1 and 2 | is the LiNT gain larger than seed noise? | 10 |
+| P5a, P5b | YOLO11m teacher; LiNT+TAL and YOLO11n+TAL distilled from it (Ultralytics `distill_model`, `dis=6`) | precision/accuracy at zero inference cost | 15 |
+| P3 | LiNT + `nctal`, + `ntta_nc`, + `nctal` with `nc_power=0.5` | keep NT-TAL's recall gain without its precision loss | 8 |
+| P4 | LiNT+TAL and YOLO11n+TAL **trained** at 800 px | small damage (inference-only upscaling hurt) | 8 |
+| P6 | pretrain on RDD2022 without India (40 ep), fine-tune on India (3 seeds) | D10 and small damage have too few examples | 12 |
+| P2 | dlrb_plain / dlrb_acnet / dlrb / sdi / lint_plus (+TAL) | which block matters | 12 |
+| P7 | LiNT+TAL with `cls_pw=0.5` | rare D10 | 2.5 |
+| P8 | RF-DETR-S at 704 px (`scripts/rfdetr_baseline.py`) | transformer baseline / teacher | 5 |
+
+Report precision at validation-chosen precision targets (0.7 / 0.8) in addition to mAP, as in
+`RESULTS_PHASE_A0.md` §4.
+
+---
+
+## Phase 1 plan (kept for reference)
+
 Status legend: **DONE** = run and verified in this repository; **TO RUN** = needs a GPU (Kaggle T4).
 
 ## 0. What is already verified (DONE, CPU)

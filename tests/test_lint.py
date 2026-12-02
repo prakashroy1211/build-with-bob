@@ -157,3 +157,53 @@ def test_audit_and_clean(tmp_path):
     assert len((clean / "train/labels/g.txt").read_text().splitlines()) == 1  # group box kept (review only)
     ch = pd.read_csv(clean / "changes.csv")
     assert (ch.action == "merge_doubled").sum() == 2
+
+
+def test_noise_ceiling_matches_simulation_and_nc_iou_is_monotone():
+    import csv
+
+    from lint_yolo.assign import lookup_ceiling, noise_calibrated_iou, noise_ceiling_table
+
+    tab = noise_ceiling_table()
+    rows = [r for r in csv.DictReader(open(Path(__file__).resolve().parents[1] / "figures/label_noise_ceiling.csv"))
+            if r["gamma"] == "0.10"]
+    for r in rows:
+        s, a = float(r["short_px"]), float(r["aspect"])
+        c = lookup_ceiling(torch.tensor([[0.0, 0.0, s, s * a]]), tab).item()
+        assert abs(c - float(r["mean_IoU"])) < 0.01, (s, a, c, r["mean_IoU"])
+    torch.manual_seed(0)
+    g = torch.tensor([[50.0, 60.0, 70.0, 220.0]]).repeat(300, 1)
+    p = g + torch.randn(300, 4) * 8
+    iou, nc = plain_iou(g, p), noise_calibrated_iou(g, p, tab)
+    assert torch.all(nc >= iou - 1e-6) and torch.all(nc <= 1)
+    o = torch.argsort(iou)
+    assert torch.all(nc[o][1:] >= nc[o][:-1] - 1e-6)  # never reorders boxes
+
+
+@pytest.mark.parametrize("mode", ["nctal", "ntta_sel", "ntta_nc"])
+def test_new_assigner_modes(mode):
+    torch.manual_seed(0)
+    na = 2100
+    anchors = torch.rand(na, 2) * 320
+    gts = torch.tensor([[[100.0, 50.0, 115.0, 200.0]]])
+    pd = gts.repeat(1, na, 1) + torch.randn(1, na, 4) * 5
+    args = dict(topk=10, num_classes=4, alpha=0.5, beta=6.0, stride=[8, 16, 32])
+    scores = torch.full((1, na, 4), 0.3)
+    out = LiNTAssigner(mode=mode, **args)(scores, pd, anchors, torch.zeros(1, 1, 1), gts, torch.ones(1, 1, 1))
+    fg, ts = out[3], out[2]
+    assert fg.sum() > 0 and 0 < ts.max() <= 1
+    if mode == "ntta_sel":  # target magnitude must equal plain IoU of the chosen anchors (no tolerance lift)
+        ref = LiNTAssigner(mode="iou", **args)(scores, pd, anchors, torch.zeros(1, 1, 1), gts, torch.ones(1, 1, 1))
+        assert ts.max() <= ref[2].max() + 1e-6 or fg.sum() == ref[3].sum()
+
+
+def test_lint_checkpoint_weights_survive_load_after_upgrade():
+    torch.manual_seed(0)
+    src = build("lint", weights=None, nc=4)
+    for n, p in src.named_parameters():
+        if ".dlrb." in n or ".sdi." in n:
+            p.data.normal_()
+    dst = build("lint", weights=None, nc=4)  # the trainer builds + upgrades first, then loads
+    dst.load(src, verbose=False)
+    a, b = dict(src.named_parameters()), dict(dst.named_parameters())
+    assert all(torch.equal(a[k], b[k]) for k in a if ".dlrb." in k or ".sdi." in k)

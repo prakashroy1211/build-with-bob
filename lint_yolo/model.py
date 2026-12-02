@@ -42,11 +42,15 @@ ARCH_PRESETS = {
 }
 
 ASSIGN_DEFAULTS = {"mode": "tal", "tau_s": 0.05, "tau_l": 0.20, "m0": 2.0, "nwd_c": 64.0, "inner_ratio": 1.2,
-                   "topk": 10}
+                   "nc_rho": 0.046, "nc_s0": 1.0, "nc_gamma": 0.10, "nc_power": 1.0, "topk": 10}
 
 
 def make_cfg(arch: str = "lint", assign: str = "ntta", **assign_kw) -> dict:
-    """Full LiNT configuration dict (architecture preset + assigner settings)."""
+    """Full LiNT configuration dict (architecture preset + assigner settings).
+
+    Knowledge distillation and class weighting use Ultralytics' own train() arguments
+    (`distill_model=<teacher.pt>`, `dis=<weight>`, `cls_pw=<0..1>`, Ultralytics >= 8.4), which wrap this model
+    and call its criterion, so they combine with every architecture and assigner here."""
     if arch not in ARCH_PRESETS:
         raise ValueError(f"unknown arch '{arch}', choose from {list(ARCH_PRESETS)}")
     a = dict(ASSIGN_DEFAULTS, mode=assign)
@@ -89,7 +93,8 @@ class LiNTDetectionModel(DetectionModel):
         base_kw = {k: getattr(old, k) for k in ("topk", "num_classes", "alpha", "beta", "eps", "stride", "topk2")
                    if k in accepted and hasattr(old, k)}
         loss.assigner = LiNTAssigner(mode=a["mode"], tau_s=a["tau_s"], tau_l=a["tau_l"], m0=a["m0"],
-                                     nwd_c=a["nwd_c"], inner_ratio=a["inner_ratio"], **base_kw)
+                                     nwd_c=a["nwd_c"], inner_ratio=a["inner_ratio"], nc_rho=a["nc_rho"],
+                                     nc_s0=a["nc_s0"], nc_gamma=a["nc_gamma"], nc_power=a["nc_power"], **base_kw)
         return loss
 
 

@@ -5,6 +5,18 @@
 > complexity figures, and the label-noise analysis below were computed in this repository and can be cited as is.
 > References marked *(verify)* must be checked against the original paper before submission.
 
+## Status after Phase A0 (seed 0) — read before writing
+
+* Supported so far (one seed; confirm with P1 seeds): the **LiNT architecture** improves test AP50 over YOLO11n by
+  +2.3 points (bootstrap 95 % CI above zero), with the gain concentrated on small (+7.5), medium (+4.2) and thin
+  (+8.7) damage, at +2.1 % parameters and +15 % FLOPs. At a validation-chosen precision of 0.80 it recalls 30.1 % of
+  damage vs 22.7 % for YOLO11n.
+* **Original NT-TAL (ET-IoU targets) is a partly negative result**: more small damage above threshold, but lower
+  precision and mAP50-95. Keep it in the paper as an analysed failure that motivates NC-TAL; do not claim it as an
+  improvement. NC-TAL / `ntta_nc` are untested (P3); write C2 only after P3.
+* Evaluation protocol fixed: NMS IoU 0.5 for every model; precision reported at validation-chosen targets.
+* Full numbers: `docs/RESULTS_PHASE_A0.md`.
+
 ## Title options
 
 1. **Found but Not Confident: Noise-Tolerant Assignment and Direction-Aware Re-parameterisation for Real-Time
@@ -51,8 +63,9 @@ re-parameterisation; YOLO; India; real-time inspection.
 6. *Contributions* (keep exactly these four, each backed by a section and a table):
    * **C1 Diagnosis:** first quantitative account of the confidence-ceiling effect for road damage, with annotation
      noise measured from duplicated labels in the dataset itself.
-   * **C2 NT-TAL:** an anisotropic edge-tolerant IoU for task-aligned assignment; closed form, zero inference cost,
-     drop-in for YOLOv8/YOLO11.
+   * **C2 Noise-aware assignment:** an analysis showing that a *saturating* tolerant IoU (NT-TAL) trades precision for
+     recall, and a monotone **noise-calibrated IoU (NC-TAL)** built from the measured noise ceiling. Zero inference
+     cost; drop-in for YOLOv8/YOLO11. *(Claim the gain only if Phase-2 P3 shows it.)*
    * **C3 DLRep/DLRB + SDI:** oriented line re-parameterisation that deploys as a plain depth-wise kernel, plus
      lossless stride-4 detail injection; pretrained-compatible by construction; +2.1 % parameters.
    * **C4 Data and protocol:** a label audit and cleaning log for RDD2022-India, relative-area and elongation
@@ -73,6 +86,14 @@ re-parameterisation; YOLO; India; real-time inspection.
 * **Learning with noisy boxes.** KL-Loss (He et al., CVPR 2019); learning from noisy anchors (Li et al., CVPR
   2020); OA-MIL (Liu et al., ECCV 2022). Contrast: they re-estimate boxes or reweight anchors; we change the
   quality measure that sets confidence targets, from a measured noise model.
+* **Strip / shape-aware road-damage detectors (closest work).** StripRFNet (Lin et al., arXiv 2510.16115, 2025):
+  YOLO11-based; strip receptive-field module (1×k / k×1 strip convolutions, strip pooling), shape perception and
+  small-scale enhancement modules; RDD2022 *(verify numbers)*. Contrast: our line branches are folded away at
+  deployment (zero extra cost), include diagonals, and are inserted without replacing pretrained layers.
+* **Real-time transformers.** RT-DETR; RF-DETR (Roboflow, arXiv 2511.09554, 2025): DINOv2 backbone, NAS-derived
+  variants; Nano/Small/Medium 30.5/32.1/33.7 M parameters at 384/512/576 px, 2.3–4.4 ms on a T4 with TensorRT FP16
+  *(vendor-reported)*. An independent micromobility benchmark (arXiv 2603.18192) found RF-DETR better overall but not
+  better than YOLO11 on small objects. Include RF-DETR-S as a baseline (Phase-2 P8) and report its parameters.
 * **Re-parameterisation and directional kernels.** ACNet (Ding et al., ICCV 2019), RepVGG (CVPR 2021), Diverse
   Branch Block (CVPR 2021), MobileOne (CVPR 2023); oriented 1D kernels (Kirchmeyer & Deng, ICCV 2023); strip
   pooling (Hou et al., CVPR 2020); LSKA *(verify)*; dynamic snake convolution for tubular structures (Qi et al.,
@@ -101,6 +122,10 @@ Copy `docs/EXPERIMENT_PLAN.md` §1 (fixed protocol). Hardware: Kaggle Tesla T4 (
 PyTorch `[version]`. Report seeds, epochs, image size, optimiser, augmentation, and that test is used once.
 
 ## 6. Results (tables to fill)
+
+Phase A0 values for Table 4 (seed 0 only; NMS 0.5; pycocotools AP50 on test; replace with 3-seed means):
+YOLO11n+TAL 0.335 / LiNT+TAL 0.358 / YOLO11n+NT-TAL 0.322 / LiNT+NT-TAL 0.332 (mAP50); relative-small AP50 0.170 /
+0.245 / 0.196 / 0.218.
 
 **Table 4: Main 2 × 2** (cleaned labels, test split, mean ± std over 3 seeds)
 
