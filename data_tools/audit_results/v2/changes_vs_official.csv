@@ -1,6 +1,5 @@
 split,image,action,old,new_class,case_id,reason
 train,India_000114,drop,D20 0.5035 0.8479 0.4319 0.2653,,T166,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
-train,India_000222,drop,D20 0.5215 0.7694 0.9569 0.2194,,G22,road band; the only damage is the longitudinal crack boxed separately (line 2)
 train,India_000369,drop,D20 0.3993 0.8347 0.7625 0.3028,,T71,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
 train,India_000498,drop,D20 0.4750 0.6757 0.9472 0.2764,,G24,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 train,India_000702,drop,D20 0.5875 0.8236 0.2667 0.2472,,T52,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
@@ -64,7 +63,7 @@ train,India_005678,drop,D20 0.4236 0.8542 0.8167 0.1861,,T79,large D20 box with 
 train,India_005680,drop,D20 0.4535 0.7535 0.9042 0.2542,,G64,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 train,India_005699,drop,D20 0.5403 0.7889 0.3889 0.2306,,T53,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
 train,India_005807,drop,D20 0.1750 0.8465 0.3472 0.2264,,T82,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
-train,India_005830,drop,D20 0.8931 0.8028 0.1917 0.1639,,P20,one diagonal crack labelled twice; keep the D00 box (line 2)
+train,India_005830,drop,D20 0.8931 0.8028 0.1917 0.1639,,P20,one diagonal crack labelled twice; its D00 box stays
 train,India_005949,drop,D20 0.4389 0.8257 0.8750 0.2847,,T110,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
 train,India_006026,drop,D20 0.4243 0.8146 0.8403 0.2069,,T140,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
 train,India_006058,drop,D20 0.3708 0.8514 0.6972 0.2333,,T75,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
@@ -88,7 +87,7 @@ train,India_006968,drop,D20 0.7396 0.7604 0.4819 0.2542,,T66,large D20 box with 
 train,India_007024,drop,D20 0.4736 0.8125 0.9444 0.1833,,G71,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 train,India_007037,drop,D20 0.4646 0.8104 0.9264 0.2597,,G72,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 train,India_007048,drop,D20 0.3493 0.8729 0.5625 0.1931,,T111,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
-train,India_007052,drop,D20 0.2590 0.8424 0.4903 0.3042,,P22,"faint linear cracks, no alligator pattern; keep the D00 box (line 1)"
+train,India_007052,drop,D20 0.2590 0.8424 0.4903 0.3042,,P22,"faint linear cracks, no alligator pattern; the D00 box on the same cracks stays"
 train,India_007171,drop,D20 0.6569 0.8000 0.1917 0.3194,,T170,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
 train,India_007178,drop,D20 0.4736 0.7854 0.8917 0.2097,,T98,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
 train,India_007275,drop,D20 0.5708 0.8632 0.4361 0.2486,,T14,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)

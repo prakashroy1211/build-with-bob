@@ -34,15 +34,15 @@ experiments have to be re-run on labels v2. Many "paint labelled as pothole" fin
    existing augmented boxes almost exactly: 191 of 192 boxes at IoU ≥ 0.9, the last at 0.79. The official
    potholes are carried into the augmented copies through the same warp (86 boxes).
 3. **Reviewed decisions** (`data_tools/audit_results/label_decisions_v2.csv`, one row per box, keyed by
-   coordinates). They are applied to **train and val only**, so the main test set stays exactly the official one.
+   coordinates; 172 removals plus one reversed decision kept for the record). They are applied to **train and val only**, so the main test set stays exactly the official one.
 
 | source of the decision | train | val | test (only in the "relabelled test" copy) |
 |---|---:|---:|---:|
-| D20 "road band" boxes over plain asphalt or windscreen reflections (group-box review) | 22 | 3 | 5 |
+| D20 "road band" boxes over plain asphalt or windscreen reflections (group-box review) | 21 | 3 | 5 |
 | D20 boxes with no crack texture (texture screening, then a visual check of every candidate: 173 train/val and 32 test candidates, 137 dropped) | 96 | 23 | 18 |
 | D20 zebra crossing or duplicate, D00 full-width duplicate (earlier flagged-box review) | 4 | 0 | 1 |
 | D40 box on a white painted mark (pothole review) | 1 (+2 augmented copies) | 0 | 0 |
-| **boxes changed** | **125** | **26** | **24** |
+| **boxes changed** | **124** | **26** | **24** |
 
 On top of this, the automatic fixes of `rdd_audit.py clean` merge one doubled annotation (val).
 
@@ -51,7 +51,7 @@ On top of this, the automatic fixes of `rdd_audit.py clean` merge one doubled an
 | split | images | D00 | D10 | D20 | D40 | images without boxes |
 |---|---:|---:|---:|---:|---:|---:|
 | old train | 5,456 | 1,171 | 150 | 1,452 | 977 *(not potholes)* | 3,166 |
-| **v2 train** | 5,456 | 1,170 | 150 | 1,331 | 2,319 | 3,180 |
+| **v2 train** | 5,456 | 1,170 | 150 | 1,332 | 2,319 | 3,179 |
 | old val | 1,172 | 223 | 11 | 307 | 202 *(not potholes)* | 707 |
 | **v2 val** | 1,172 | 223 | 11 | 281 | 505 | 704 |
 | old test | 1,166 | 229 | 7 | 286 | 201 *(not potholes)* | 725 |

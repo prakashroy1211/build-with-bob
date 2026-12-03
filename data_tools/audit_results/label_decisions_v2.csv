@@ -4,7 +4,7 @@ test,India_002689,D20,0.488889,0.845139,0.975000,0.259722,drop,,G10,group-box re
 test,India_004965,D20,0.479861,0.791667,0.956944,0.233333,drop,,G12,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 test,India_008186,D20,0.488889,0.843056,0.975000,0.261111,drop,,G15,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 test,India_009068,D20,0.474306,0.859722,0.929167,0.252778,drop,,G17,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
-train,India_000222,D20,0.521528,0.769444,0.956944,0.219444,drop,,G22,group-box review,road band; the only damage is the longitudinal crack boxed separately (line 2)
+train,India_000222,D20,0.521528,0.769444,0.956944,0.219444,keep,,G22,group-box review,"kept: the band holds a real longitudinal crack and no other v2 box covers it (the separate box seen earlier is official D44, dropped in v2)"
 train,India_000498,D20,0.475000,0.675694,0.947222,0.276389,drop,,G24,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 train,India_001357,D20,0.468056,0.850694,0.933333,0.226389,drop,,G30,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 train,India_002067,D20,0.465278,0.769444,0.927778,0.280556,drop,,G36,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
@@ -30,9 +30,9 @@ val,India_000164,D20,0.484722,0.780556,0.913889,0.188889,drop,,G96,group-box rev
 val,India_001322,D20,0.496528,0.820833,0.990278,0.269444,drop,,G101,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 val,India_006811,D20,0.486806,0.738194,0.970833,0.270833,drop,,G108,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
 train,India_002991,D20,0.501389,0.712500,0.986111,0.211111,drop,,P18,flagged-box review,same zebra crossing labelled as alligator crack; no damage
-train,India_005830,D20,0.893056,0.802778,0.191667,0.163889,drop,,P20,flagged-box review,one diagonal crack labelled twice; keep the D00 box (line 2)
-train,India_006129,D00,0.516667,0.804861,0.966667,0.237500,drop,,P21,flagged-box review,"full-width D00 box duplicating the individual crack boxes (lines 1, 2)"
-train,India_007052,D20,0.259028,0.842361,0.490278,0.304167,drop,,P22,flagged-box review,"faint linear cracks, no alligator pattern; keep the D00 box (line 1)"
+train,India_005830,D20,0.893056,0.802778,0.191667,0.163889,drop,,P20,flagged-box review,one diagonal crack labelled twice; its D00 box stays
+train,India_006129,D00,0.516667,0.804861,0.966667,0.237500,drop,,P21,flagged-box review,"full-width D00 box duplicating the two individual crack boxes, which stay"
+train,India_007052,D20,0.259028,0.842361,0.490278,0.304167,drop,,P22,flagged-box review,"faint linear cracks, no alligator pattern; the D00 box on the same cracks stays"
 test,India_007377,D20,0.373611,0.881250,0.744444,0.184722,drop,,P29,flagged-box review,zebra crossing labelled as alligator crack; no damage
 train,India_006121,D20,0.423611,0.599306,0.633333,0.401389,drop,,T1,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
 train,India_005302,D20,0.692361,0.871528,0.431944,0.215278,drop,,T3,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
