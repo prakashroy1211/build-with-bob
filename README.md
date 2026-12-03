@@ -24,8 +24,9 @@ weights are reused (verified: output identical to YOLO11n at initialisation).
 
 NMS IoU 0.5 instead of 0.7 adds 1.1–1.3 mAP50 to every model at no cost. NT-TAL (tolerant targets) raised
 small-object recall but lowered precision, so the main model uses standard TAL; its successor NC-TAL is in Phase 2.
-Next runs (seeds, distillation, NC-TAL, 800 px, multi-country pretraining, RF-DETR baseline):
-`kaggle/LiNT_YOLO_phase2.ipynb`.
+Next runs (seeds, distillation, NC-TAL, 800 px, multi-country pretraining, RF-DETR baseline, then `PC`: combine
+the changes that helped on validation into the final model and train YOLO11n with the same recipe):
+`kaggle/LiNT_YOLO_phase2.ipynb`. Proposed label fixes to check before `PC`: `docs/LABEL_REVIEW.md`.
 
 ## Read first
 
@@ -46,7 +47,7 @@ rate limits), audits and cleans the labels, trains the experiment matrix with fi
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q tests                                     # 17 fast checks (CPU, no data needed)
+python -m pytest -q tests                                     # 25 fast checks (CPU, no data needed)
 
 # dataset audit, review sheets, review template, cleaned copy
 python data_tools/rdd_audit.py audit    --root DATA/augmented --out audit
@@ -76,6 +77,8 @@ python scripts/analyze_errors.py predict --weights best.pt --data DATA/clean/dat
 python scripts/analyze_errors.py analyse --data DATA/clean/data.yaml --preds preds --out analysis.json
 # multi-country pretraining data (official RDD2022 VOC release, India excluded)
 python data_tools/rdd2022_to_yolo.py --root RDD2022 --out rdd2022_noindia
+# choose the final model's components from validation scores only (used by the notebook's PC phase)
+python scripts/select_components.py --results runs_lint/results.jsonl --project runs_lint --teacher teacher.pt
 # RF-DETR baseline on the same split and evaluator (pip install "rfdetr[train,loggers]")
 python scripts/rfdetr_baseline.py train --data DATA/clean/data.yaml --variant small --resolution 704 --out runs_rfdetr/s
 ```
@@ -86,8 +89,9 @@ python scripts/rfdetr_baseline.py train --data DATA/clean/data.yaml --variant sm
 lint_yolo/      modules.py (DLRepConv, DLRB, SDI), assign.py (NT-TAL + baselines), model.py (presets,
                 pretrained-safe upgrade), train.py (Ultralytics trainer), evaluate.py (stratified AP, bootstrap)
 data_tools/     rdd_audit.py (audit / review / template / clean); audit_results/ (outputs on the real data)
-scripts/        run_experiment.py, aggregate.py, benchmark.py, simulate_label_noise.py, make_figures.py
-kaggle/         end-to-end notebook
+scripts/        run_experiment.py, aggregate.py, select_components.py, analyze_errors.py, rfdetr_baseline.py,
+                benchmark.py, simulate_label_noise.py, make_figures.py
+kaggle/         Phase-A0 notebook and Phase-2 notebook (P1-P8, PC)
 docs/, paper/   audit report, method, experiment plan, manuscript draft
 figures/        architecture, re-parameterisation, label-noise ceiling
 tests/          unit and integration tests

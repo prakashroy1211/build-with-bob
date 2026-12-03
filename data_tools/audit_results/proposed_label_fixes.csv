@@ -1,0 +1,34 @@
+split,image,line,class,action,new_class,new_box,confidence,case_id,reason
+test,India_004675,1,D40,drop,,,high,1,"box covers a painted edge line, no pothole"
+train,India_001118,1,D40,relabel,D00,,medium,3,"thin crack along the road, not a pothole"
+test,India_006787,1,D40,drop,,,medium,4,box over painted road-edge line
+test,India_007543,2,D40,drop,,,high,5,box over painted edge line beside the kerb
+train,India_008655,1,D40,drop,,,high,6,box over a painted lane line
+train,India_001971,3,D40,drop,,,high,8,box over a white dashed lane marking
+test,India_006819,1,D40,drop,,,high,9,tall box along a painted lane line
+train,India_003717,5,D40,drop,,,high,10,box over painted edge marking at the kerb
+train,India_001601,1,D40,relabel,D00,,medium,12,"long crack running down the lane, not a pothole"
+train,India_002573,1,D40,drop,,,medium,13,"large box over faded tyre tracks, no pothole visible"
+train,India_009589,1,D40,drop,,,medium,14,"large box over faded tyre tracks, no pothole visible"
+train,India_003181,2,D40,drop,,,high,15,box over painted edge line beside the kerb
+test,India_007543,1,D40,drop,,,high,16,box over painted edge line beside the kerb
+train,India_002991,1,D40,drop,,,high,18,zebra crossing labelled as pothole; no damage
+train,India_002991,2,D20,drop,,,high,18,same zebra crossing labelled as alligator crack; no damage
+train,India_005830,1,D20,drop,,,high,20,one diagonal crack labelled twice; keep the D00 box (line 2)
+train,India_006129,3,D00,drop,,,high,21,"full-width D00 box duplicating the individual crack boxes (lines 1, 2)"
+train,India_007052,2,D20,drop,,,medium,22,"faint linear cracks, no alligator pattern; keep the D00 box (line 1)"
+test,India_000285,2,D40,drop,,,medium,28,full-width 'pothole' band duplicating the D20 box
+test,India_007377,1,D20,drop,,,high,29,zebra crossing labelled as alligator crack; no damage
+test,India_007377,2,D40,drop,,,high,29,zebra crossing labelled as pothole; no damage
+train,India_006327,2,D40,,,,unsure - please check,2,small pale patch; too small to judge
+train,India_004398,3,D40,,,,unsure - please check,7,pale road shoulder; could be real damage
+train,India_001971,1,D40,,,,unsure - please check,8,huge D40 box over the right lane with lane markings; probably not a pothole
+train,India_006319,1,D40,,,,unsure - please check,11,patchy surface near the bonnet; could be a real patch/pothole
+train,India_001888,1,D00,,,,unsure - please check,17,wide D00 at the road edge; orientation unclear
+train,India_004073,2,D00,,,,unsure - please check,19,wide D00 at the road edge; could be transverse (D10)
+train,India_007329,2,D00,,,,unsure - please check,23,wide D00; no clear crack visible
+train,India_007329_aug2,2,D00,,,,unsure - please check,24,augmented copy of case 23; decide the same way
+train,India_009213,1,D00,,,,unsure - please check,25,wide D00 near a pole shadow; check if it is a crack or the shadow
+val,India_001236,1,D00,,,,unsure - please check,26,wide D00 over patch edges; could be D10
+val,India_007817,1,D00,,,,unsure - please check,27,"wide D00; faint line, could be D10"
+test,India_009449,3,D00,,,,unsure - please check,30,wide D00 near the kerb; unclear

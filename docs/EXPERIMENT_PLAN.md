@@ -22,6 +22,19 @@ Phase A0 (seed 0) is done; results and the error analysis are in `RESULTS_PHASE_
 | P2 | dlrb_plain / dlrb_acnet / dlrb / sdi / lint_plus (+TAL) | which block matters | 12 |
 | P7 | LiNT+TAL with `cls_pw=0.5` | rare D10 | 2.5 |
 | P8 | RF-DETR-S at 704 px (`scripts/rfdetr_baseline.py`) | transformer baseline / teacher | 5 |
+| PC | final model = LiNT + every change that helped on **validation**, seeds 0-2; YOLO11n+TAL with the same recipe, seeds 0-2 | the paper's final model and its fair baseline | 15-20 |
+
+**PC selection rule** (`scripts/select_components.py`, decided before any test score is read): each candidate from
+P3/P4/P5b/P6/P7 is "LiNT + TAL + one change" at seed 0. A change is kept if its best validation mAP50 exceeds
+LiNT + TAL (seed 0) by more than max(0.005, seed-to-seed std of LiNT + TAL over seeds 0-2); of the assigners only the
+best is kept. The same-recipe baseline gets everything that is not LiNT's own (labels, resolution, teacher, class
+weights, pretraining), so the remaining gap is the architecture plus the assigner. If `DECISIONS` is set, both are
+trained on the reviewed labels (`docs/LABEL_REVIEW.md`; train/val only, test unchanged). Report the final model
+against both the same-recipe YOLO11n and plain LiNT + TAL (paired bootstrap per seed), and state in the paper that
+the changes were combined for the first time in PC (interactions are not guaranteed to be additive).
+
+Runs from earlier Kaggle versions are merged via `PREV_OUT`; Phase-A0 runs (evaluated at NMS 0.7) are re-evaluated
+once at NMS 0.5 without retraining, so every row in the tables uses one protocol.
 
 Report precision at validation-chosen precision targets (0.7 / 0.8) in addition to mAP, as in
 `RESULTS_PHASE_A0.md` §4.
