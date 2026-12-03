@@ -20,6 +20,12 @@ md(r"""
 End-to-end pipeline for the paper experiments. Turn on **GPU T4 x2** (or T4 x1) and **Internet** in the
 notebook settings.
 
+**Labels v2.** Class 3 of the Hugging Face dataset holds no potholes (it is the official D44/D01/D43/D11/D50 classes;
+the 3,187 official potholes are missing). Section 2 therefore replaces every label with the official RDD annotations
+(`data_tools/fixed_labels/india_labels_v2_official.zip`, built by `data_tools/rebuild_from_official.py`) and applies
+the reviewed decisions (`data_tools/audit_results/label_decisions_v2.csv`, train/val only). Results from runs on the
+old labels (Phase A0, folder `runs_lint`) are not comparable and are not merged. See `docs/LABEL_FIX_V2.md`.
+
 * One Kaggle session lasts at most 12 h, so the experiment matrix is split into **phases**. Run a phase, save
   the version (outputs persist), then attach the previous output as an input to continue: finished runs are
   skipped automatically (they are read from `results.jsonl`).
@@ -42,7 +48,7 @@ REPO_URL   = "https://github.com/prakashroy1211/build-with-bob.git"
 REPO_BRANCH= "claude/upbeat-hypatia-67vcos"
 HF_DATASET = "aiswarya9302/RDD_2022India_balanced_augmented"
 LOCAL_DATA = None           # e.g. "/kaggle/input/rdd2022-india-aug" to skip the download
-DECISIONS  = None           # path to your filled review_decisions_template.csv (manual label fixes), or None
+DECISIONS  = "data_tools/audit_results/label_decisions_v2.csv"   # reviewed label decisions (train/val), or None
 PREV_OUT   = None           # e.g. "/kaggle/input/lint-yolo-phase-a" (previous version's output) to resume
 WORK       = "/kaggle/working"
 """)
@@ -85,6 +91,18 @@ if not LOCAL_DATA and not (AUG / "train").exists():
     snapshot_download(HF_DATASET, repo_type="dataset", local_dir=str(AUG), token=token, max_workers=8)
 for sp in ("train", "val", "test"):
     print(sp, len(list((AUG / sp / "images").glob("*"))), "images")
+# labels v2: official annotations (correct class map) + the reviewed decisions; images stay the dataset's own
+LABELS_ZIP = REPO / "data_tools/fixed_labels/india_labels_v2_official.zip"
+def labels_v2(out, decisions):
+    if not (Path(out) / "data.yaml").exists():
+        cmd = [sys.executable, f"{REPO}/data_tools/rebuild_from_official.py", "apply", "--root", str(AUG),
+               "--labels-zip", str(LABELS_ZIP), "--out", str(out)]
+        if decisions:
+            cmd += ["--decisions", str(decisions if Path(decisions).is_absolute() else REPO / decisions)]
+        subprocess.run(cmd, check=True)
+    return Path(out)
+RAW = labels_v2(DATA / "rdd_v2", DECISIONS)            # reviewed labels (main experiments)
+RAW_OFF = labels_v2(DATA / "rdd_v2_official", None)    # official labels without the review (Phase E)
 """)
 
 md("""## 3. Label audit (read-only) and review sheets
@@ -95,8 +113,8 @@ set `DECISIONS`, and re-run section 4 to apply your manual fixes.""")
 code(r"""
 AUD = Path(WORK) / "audit"
 if not (AUD / "summary.md").exists():
-    !python {REPO}/data_tools/rdd_audit.py audit --root {AUG} --out {AUD}
-    !python {REPO}/data_tools/rdd_audit.py review --root {AUG} --audit {AUD} --max-per-issue 48
+    !python {REPO}/data_tools/rdd_audit.py audit --root {RAW} --out {AUD}
+    !python {REPO}/data_tools/rdd_audit.py review --root {RAW} --audit {AUD} --max-per-issue 48
     !python {REPO}/data_tools/rdd_audit.py template --audit {AUD}
 print(open(AUD / "summary.md").read())
 """)
@@ -104,19 +122,16 @@ print(open(AUD / "summary.md").read())
 md("""## 4. Cleaned dataset
 
 Automatic fixes only touch unambiguous problems: doubled annotation sets, same-class duplicates (IoU >= 0.85)
-and boxes outside the image. Everything else changes only through your `DECISIONS` file. Every change is
-logged in `changes.csv` (report it in the paper).""")
+and boxes outside the image. The reviewed decisions were applied in section 2 (`rdd_v2/changes_vs_official.csv`).
+Every automatic change is logged in `changes.csv` (report both in the paper).""")
 code(r"""
-CLEAN = DATA / "clean"
-if not (CLEAN / "data.yaml").exists():
-    dec = f"--decisions {DECISIONS}" if DECISIONS else ""
-    !python {REPO}/data_tools/rdd_audit.py clean --root {AUG} --out {CLEAN} {dec}
+CLEAN, CLEAN_OFF = DATA / "clean_v2", DATA / "clean_v2_official"
+for raw, out in ((RAW, CLEAN), (RAW_OFF, CLEAN_OFF)):
+    if not (out / "data.yaml").exists():
+        !python {REPO}/data_tools/rdd_audit.py clean --root {raw} --out {out}
 print(open(CLEAN / "changes.csv").read()[:3000])
-# yaml for evaluating on the ORIGINAL (uncleaned) labels as well
-(Path(WORK) / "data_original.yaml").write_text(
-    f"path: {AUG}\ntrain: train/images\nval: val/images\ntest: test/images\nnc: 4\nnames:\n"
-    "  0: D00_longitudinal_crack\n  1: D10_transverse_crack\n  2: D20_alligator_crack\n  3: D40_pothole\n")
-DATA_CLEAN = str(CLEAN / "data.yaml"); DATA_ORIG = str(Path(WORK) / "data_original.yaml")
+# DATA_ORIG: official labels without the review (Phase E trains on it; section 6 also evaluates on its test split)
+DATA_CLEAN = str(CLEAN / "data.yaml"); DATA_ORIG = str(CLEAN_OFF / "data.yaml")
 """)
 
 md("""## 5. Experiment matrix
@@ -132,9 +147,9 @@ PHASES = {
         ("lint_plus", "ntta", {})],
   # assigner comparison on the full architecture
   "C": [("lint", "iou", {}), ("lint", "nwd", {}), ("lint", "inner", {}), ("lint", "ntta_iso", {})],
-  # tolerance sensitivity (tau_s = 0.05 is measured from doubled annotations; tau_l is a free choice)
+  # tolerance sensitivity (tau_s = 0.05 and tau_l are settings; the doubled-annotation proxy is not a pothole measurement)
   "D": [("lint", "ntta", {"tau_l": 0.10}), ("lint", "ntta", {"tau_l": 0.30}), ("lint", "ntta", {"tau_s": 0.02})],
-  # effect of label cleaning: train on the original labels
+  # effect of the label review: train on the official labels without the reviewed decisions
   "E": [("yolo11", "tal", {"data": "orig"}), ("lint", "ntta", {"data": "orig"})],
   # other detectors with the default loss, and NT-TAL on YOLOv8n / YOLO11s (generality)
   "F": [("yolo11", "tal", {"weights": "yolov8n.pt"}), ("yolo11", "ntta", {"weights": "yolov8n.pt"}),
@@ -143,11 +158,11 @@ PHASES = {
 }
 cells = PHASES["A"] if PHASE == "A0" else PHASES[PHASE]
 seeds = [0] if PHASE in ("A0", "D") else SEEDS
-PROJECT = Path(WORK) / "runs_lint"
+PROJECT = Path(WORK) / "runs_v2"     # new folder: runs on the old labels (runs_lint) are not comparable
 PROJECT.mkdir(exist_ok=True)
 if PREV_OUT:  # resume: bring previous runs and results into this session
     for f in ("results.jsonl", "results.csv"):
-        src = Path(PREV_OUT) / "runs_lint" / f
+        src = Path(PREV_OUT) / "runs_v2" / f
         if src.exists() and not (PROJECT / f).exists():
             shutil.copy(src, PROJECT / f)
 done = set()
@@ -158,7 +173,7 @@ for arch, assign, opt in cells:
     for seed in seeds:
         w = opt.get("weights", "yolo11n.pt")
         tag = "" if w == "yolo11n.pt" else "_" + w.split(".")[0]
-        tag += "" if opt.get("data") != "orig" else "_origlabels"
+        tag += "" if opt.get("data") != "orig" else "_officiallabels"
         tag += "".join(f"_{k}{v}" for k, v in opt.items() if k.startswith("tau"))
         name = f"{arch}__{assign}{tag}__s{seed}__{IMGSZ}"
         if name in done:
@@ -186,11 +201,17 @@ for other in (f"yolo11__ntta__s0__{IMGSZ}", f"lint__tal__s0__{IMGSZ}", f"lint__n
         !python -m lint_yolo.evaluate compare --a {base} --b {f} --n-boot 1000 --out {PROJECT}/{other}_vs_base.json
 """)
 code(r"""
-# evaluate the main models also against the ORIGINAL test labels (comparability with earlier work)
-for run in (f"yolo11__tal__s0__{IMGSZ}", f"lint__ntta__s0__{IMGSZ}"):
+# supplementary: evaluate the main models also on a test split with the same review applied (the headline numbers
+# above use the official test labels)
+if DECISIONS and not (DATA / "rdd_v2_testrev" / "data.yaml").exists():
+    subprocess.run([sys.executable, f"{REPO}/data_tools/rebuild_from_official.py", "apply", "--root", str(AUG),
+                    "--labels-zip", str(LABELS_ZIP), "--out", str(DATA / "rdd_v2_testrev"), "--decision-splits", "train,val,test",
+                    "--decisions", str(DECISIONS if Path(DECISIONS).is_absolute() else REPO / DECISIONS)], check=True)
+DATA_TESTREV = str(DATA / "rdd_v2_testrev" / "data.yaml")
+for run in (f"yolo11__tal__s0__{IMGSZ}", f"lint__tal__s0__{IMGSZ}", f"lint__ntta__s0__{IMGSZ}"):
     wts = PROJECT / run / "weights" / "best.pt"
-    if wts.exists():
-        !python -m lint_yolo.evaluate run --weights {wts} --data {DATA_ORIG} --split test --imgsz {IMGSZ} --device 0 --out {PROJECT}/{run}/lint_eval_test_origlabels.json
+    if DECISIONS and wts.exists():
+        !python -m lint_yolo.evaluate run --weights {wts} --data {DATA_TESTREV} --split test --imgsz {IMGSZ} --device 0 --nms-iou 0.5 --out {PROJECT}/{run}/lint_eval_test_relabelled.json
 """)
 code(r"""
 # deployment speed on the T4 (FP16) and ONNX Runtime on CPU, fused models
@@ -200,7 +221,7 @@ if wts:
     !python {REPO}/scripts/benchmark.py --weights {" ".join(wts)} --device 0 --half --runs 300 --onnx --imgsz {IMGSZ} --out {PROJECT}/benchmark_t4.json
 """)
 code(r"""
-!cd {WORK} && zip -qr lint_results.zip runs_lint/results.* runs_lint/tables.md runs_lint/*_vs_base.json runs_lint/benchmark_t4.json audit/summary.md audit/flags.csv data/clean/changes.csv 2>/dev/null; ls -la {WORK}/lint_results.zip
+!cd {WORK} && zip -qr lint_results.zip runs_v2/results.* runs_v2/tables.md runs_v2/*_vs_base.json runs_v2/benchmark_t4.json audit/summary.md audit/flags.csv data/clean_v2/changes.csv data/rdd_v2/changes_vs_official.csv 2>/dev/null; ls -la {WORK}/lint_results.zip
 """)
 
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},

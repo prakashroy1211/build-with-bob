@@ -1,4 +1,10 @@
-# Phase A0 results and error analysis (seed 0)
+# Phase A0 results and error analysis (seed 0) — WITHDRAWN
+
+> **Do not use these numbers.** These models were trained and evaluated on the Hugging Face labels, whose class 3
+> "D40_pothole" contains no potholes (it is official D44 white-line blur, D01/D11 joints, D43, D50; the 3,187
+> official potholes are missing). See `LABEL_FIX_V2.md`. The protocol conclusions below (NMS IoU 0.5, threshold on
+> validation, paired bootstrap) are about evaluation, not about the labels, and are kept; every model comparison
+> must be re-done on labels v2.
 
 Four models trained on Kaggle (T4 × 2, 150 epochs, 640 px, cleaned labels, seed 0), then re-analysed on CPU from
 the saved checkpoints with `scripts/analyze_errors.py`. Raw numbers: `docs/results/phaseA0_error_analysis.json`.

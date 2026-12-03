@@ -1,4 +1,10 @@
-# Proposed label fixes (please verify)
+# Proposed label fixes (please verify) — superseded by labels v2
+
+> **Superseded.** This review was made on the old labels, before it was found that their class 3 holds no potholes
+> (`LABEL_FIX_V2.md`). Its D40 rows are moot (those boxes are not potholes and are gone in labels v2). Its D20/D00
+> drop decisions, the group-box review and the D20 screening were carried into
+> `data_tools/audit_results/label_decisions_v2.csv`, keyed by box coordinates. The `DECISIONS` setting described
+> below no longer exists; both notebooks apply `label_decisions_v2.csv` by default.
 
 File: `data_tools/audit_results/proposed_label_fixes.csv`. Each row is one box, referenced by its **original**
 line number in the label file. The `case_id` matches the numbered panels in

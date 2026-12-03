@@ -1,0 +1,174 @@
+split,image,class,xc,yc,w,h,action,new_class,case_id,source,reason
+test,India_001611,D20,0.526389,0.784028,0.925000,0.276389,drop,,G5,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+test,India_002689,D20,0.488889,0.845139,0.975000,0.259722,drop,,G10,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+test,India_004965,D20,0.479861,0.791667,0.956944,0.233333,drop,,G12,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+test,India_008186,D20,0.488889,0.843056,0.975000,0.261111,drop,,G15,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+test,India_009068,D20,0.474306,0.859722,0.929167,0.252778,drop,,G17,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_000222,D20,0.521528,0.769444,0.956944,0.219444,drop,,G22,group-box review,road band; the only damage is the longitudinal crack boxed separately (line 2)
+train,India_000498,D20,0.475000,0.675694,0.947222,0.276389,drop,,G24,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_001357,D20,0.468056,0.850694,0.933333,0.226389,drop,,G30,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_002067,D20,0.465278,0.769444,0.927778,0.280556,drop,,G36,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_002068,D20,0.507639,0.820139,0.984722,0.259722,drop,,G37,group-box review,"box covers a zebra crossing, not damage"
+train,India_002668,D20,0.463194,0.797222,0.923611,0.263889,drop,,G41,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_003203,D20,0.494444,0.822917,0.938889,0.256944,drop,,G46,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_003482,D20,0.477778,0.784722,0.944444,0.258333,drop,,G47,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_003739,D20,0.461111,0.754167,0.916667,0.266667,drop,,G50,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_004671,D20,0.461111,0.800000,0.919444,0.230556,drop,,G58,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_005680,D20,0.453472,0.753472,0.904167,0.254167,drop,,G64,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_007024,D20,0.473611,0.812500,0.944444,0.183333,drop,,G71,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_007037,D20,0.464583,0.810417,0.926389,0.259722,drop,,G72,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_007385,D20,0.488889,0.787500,0.958333,0.152778,drop,,G74,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_007682,D20,0.474306,0.829861,0.945833,0.254167,drop,,G78,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_007844,D20,0.456944,0.820833,0.902778,0.308333,drop,,G80,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_007920,D20,0.475000,0.815972,0.947222,0.215278,drop,,G81,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_008103,D20,0.465972,0.790278,0.929167,0.241667,drop,,G83,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_008266,D20,0.498611,0.848611,0.994444,0.205556,drop,,G86,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_008565,D20,0.490972,0.801389,0.915278,0.230556,drop,,G88,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_008918,D20,0.466667,0.778472,0.930556,0.240278,drop,,G91,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_009556,D20,0.472222,0.861111,0.938889,0.250000,drop,,G95,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+val,India_000164,D20,0.484722,0.780556,0.913889,0.188889,drop,,G96,group-box review,"box covers a zebra crossing, not damage"
+val,India_001322,D20,0.496528,0.820833,0.990278,0.269444,drop,,G101,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+val,India_006811,D20,0.486806,0.738194,0.970833,0.270833,drop,,G108,group-box review,road band over plain asphalt (windscreen reflection); no cracking at full resolution
+train,India_002991,D20,0.501389,0.712500,0.986111,0.211111,drop,,P18,flagged-box review,same zebra crossing labelled as alligator crack; no damage
+train,India_005830,D20,0.893056,0.802778,0.191667,0.163889,drop,,P20,flagged-box review,one diagonal crack labelled twice; keep the D00 box (line 2)
+train,India_006129,D00,0.516667,0.804861,0.966667,0.237500,drop,,P21,flagged-box review,"full-width D00 box duplicating the individual crack boxes (lines 1, 2)"
+train,India_007052,D20,0.259028,0.842361,0.490278,0.304167,drop,,P22,flagged-box review,"faint linear cracks, no alligator pattern; keep the D00 box (line 1)"
+test,India_007377,D20,0.373611,0.881250,0.744444,0.184722,drop,,P29,flagged-box review,zebra crossing labelled as alligator crack; no damage
+train,India_006121,D20,0.423611,0.599306,0.633333,0.401389,drop,,T1,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005302,D20,0.692361,0.871528,0.431944,0.215278,drop,,T3,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_004550,D20,0.638194,0.911111,0.343056,0.133333,drop,,T4,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007767,D20,0.543056,0.882639,0.408333,0.220833,drop,,T5,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_004193,D20,0.584722,0.791667,0.200000,0.222222,drop,,T6,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_004690,D20,0.438194,0.859722,0.645833,0.225000,drop,,T7,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008886,D20,0.605556,0.804861,0.461111,0.270833,drop,,T8,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_001913,D20,0.543056,0.868750,0.602778,0.195833,drop,,T9,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000952,D20,0.558333,0.865972,0.466667,0.209722,drop,,T11,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_009004,D20,0.531944,0.905556,0.402778,0.166667,drop,,T12,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007275,D20,0.570833,0.863194,0.436111,0.248611,drop,,T14,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000780,D20,0.429861,0.820139,0.648611,0.190278,drop,,T15,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_009000,D20,0.463194,0.624306,0.279167,0.273611,drop,,T17,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_002815,D20,0.650694,0.792361,0.484722,0.265278,drop,,T18,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006219,D20,0.529167,0.840278,0.477778,0.286111,drop,,T19,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006589,D20,0.560417,0.854167,0.445833,0.252778,drop,,T20,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008254,D20,0.368056,0.794444,0.733333,0.163889,drop,,T21,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000955,D20,0.218750,0.837500,0.406944,0.319444,drop,,T23,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_003111,D20,0.511111,0.850694,0.266667,0.281944,drop,,T24,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005291,D20,0.856250,0.788889,0.212500,0.163889,drop,,T27,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_008731,D20,0.527778,0.812500,0.516667,0.230556,drop,,T28,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007985,D20,0.484722,0.764583,0.502778,0.265278,drop,,T29,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_003075,D20,0.605556,0.809722,0.405556,0.247222,drop,,T30,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_006760,D20,0.513194,0.844444,0.326389,0.200000,drop,,T32,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006210,D20,0.550694,0.867361,0.323611,0.181944,drop,,T33,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008039,D20,0.447917,0.835417,0.754167,0.265278,drop,,T34,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005422,D20,0.519444,0.884722,0.369444,0.191667,drop,,T40,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_000919,D20,0.752083,0.845139,0.237500,0.190278,drop,,T43,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008654,D20,0.540972,0.853472,0.423611,0.276389,drop,,T44,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007964,D20,0.418750,0.770833,0.834722,0.213889,drop,,T45,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006582,D20,0.718056,0.764583,0.480556,0.220833,drop,,T46,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006594,D20,0.529167,0.844444,0.416667,0.252778,drop,,T49,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000702,D20,0.587500,0.823611,0.266667,0.247222,drop,,T52,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005699,D20,0.540278,0.788889,0.388889,0.230556,drop,,T53,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008846,D20,0.409722,0.874306,0.705556,0.234722,drop,,T54,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008706,D20,0.420833,0.801389,0.816667,0.194444,drop,,T56,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_003642,D20,0.468056,0.854861,0.330556,0.248611,drop,,T57,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005151,D20,0.603472,0.804167,0.609722,0.255556,drop,,T58,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_004718,D20,0.402083,0.822222,0.759722,0.241667,drop,,T59,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_002616,D20,0.463889,0.840278,0.527778,0.294444,drop,,T60,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_004830,D20,0.521528,0.761806,0.712500,0.468056,drop,,T62,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007439,D20,0.494444,0.864583,0.461111,0.212500,drop,,T63,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_000525,D20,0.403472,0.834722,0.798611,0.186111,drop,,T65,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006968,D20,0.739583,0.760417,0.481944,0.254167,drop,,T66,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000849,D20,0.393750,0.852083,0.779167,0.259722,drop,,T67,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_003153,D20,0.470139,0.788194,0.868056,0.243056,drop,,T68,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_005006,D20,0.560417,0.823611,0.423611,0.244444,drop,,T69,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000369,D20,0.399306,0.834722,0.762500,0.302778,drop,,T71,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_004721,D20,0.479861,0.818056,0.512500,0.244444,drop,,T72,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005423,D20,0.522917,0.802083,0.473611,0.204167,drop,,T73,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007906,D20,0.443750,0.787500,0.823611,0.230556,drop,,T74,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006058,D20,0.370833,0.851389,0.697222,0.233333,drop,,T75,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_009284,D20,0.474306,0.753472,0.404167,0.290278,drop,,T76,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005374,D20,0.649306,0.665972,0.426389,0.162500,drop,,T78,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005678,D20,0.423611,0.854167,0.816667,0.186111,drop,,T79,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007708,D20,0.406250,0.788889,0.795833,0.302778,drop,,T80,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_006398,D20,0.534028,0.834028,0.295833,0.259722,drop,,T81,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005807,D20,0.175000,0.846528,0.347222,0.226389,drop,,T82,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_005905,D20,0.438194,0.802083,0.873611,0.251389,drop,,T83,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_001160,D20,0.355556,0.818056,0.652778,0.252778,drop,,T85,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_007655,D20,0.449306,0.765278,0.895833,0.258333,drop,,T86,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_008061,D20,0.439583,0.748611,0.843056,0.277778,drop,,T87,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_001143,D20,0.448611,0.859722,0.508333,0.222222,drop,,T88,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006832,D20,0.681250,0.788194,0.193056,0.201389,drop,,T89,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_004703,D20,0.396528,0.770139,0.756944,0.234722,drop,,T90,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007999,D20,0.409722,0.818750,0.761111,0.276389,drop,,T92,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_008507,D20,0.435417,0.825000,0.681944,0.258333,drop,,T93,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008496,D20,0.454167,0.834028,0.888889,0.279167,drop,,T94,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_009880,D20,0.503472,0.831250,0.651389,0.273611,drop,,T95,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_000715,D20,0.371528,0.781944,0.740278,0.275000,drop,,T96,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007178,D20,0.473611,0.785417,0.891667,0.209722,drop,,T98,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_007497,D20,0.402083,0.853472,0.801389,0.231944,drop,,T101,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_001954,D20,0.612500,0.870833,0.355556,0.219444,drop,,T102,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005262,D20,0.454861,0.810417,0.709722,0.312500,drop,,T103,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006383,D20,0.409722,0.824306,0.797222,0.259722,drop,,T104,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_007431,D20,0.527083,0.863194,0.162500,0.273611,drop,,T106,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_009553,D20,0.741667,0.742361,0.288889,0.209722,drop,,T109,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005949,D20,0.438889,0.825694,0.875000,0.284722,drop,,T110,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007048,D20,0.349306,0.872917,0.562500,0.193056,drop,,T111,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_003164,D20,0.436806,0.837500,0.870833,0.258333,drop,,T113,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005214,D20,0.579861,0.822917,0.370833,0.298611,drop,,T114,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_003992,D20,0.402083,0.737500,0.801389,0.247222,drop,,T115,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_001709,D20,0.630556,0.754167,0.380556,0.200000,drop,,T117,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000922,D20,0.402778,0.794444,0.775000,0.305556,drop,,T121,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_004135,D20,0.640972,0.864583,0.651389,0.209722,drop,,T122,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_002729,D20,0.528472,0.768056,0.712500,0.344444,drop,,T123,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006643,D20,0.513194,0.736111,0.473611,0.202778,drop,,T124,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_004743,D20,0.156250,0.825000,0.309722,0.244444,drop,,T127,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000933,D20,0.418056,0.807639,0.813889,0.268056,drop,,T128,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_001123,D20,0.456944,0.813889,0.713889,0.275000,drop,,T129,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008574,D20,0.698611,0.780556,0.358333,0.227778,drop,,T130,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_008229,D20,0.370139,0.777778,0.695833,0.280556,drop,,T131,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007769,D20,0.377083,0.839583,0.751389,0.206944,drop,,T134,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_009164,D20,0.409028,0.852083,0.712500,0.237500,drop,,T137,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_001337,D20,0.423611,0.835417,0.802778,0.287500,drop,,T138,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006390,D20,0.403472,0.871528,0.687500,0.218056,drop,,T139,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006026,D20,0.424306,0.814583,0.840278,0.206944,drop,,T140,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_003948,D20,0.598611,0.742361,0.577778,0.231944,drop,,T141,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008928,D20,0.543750,0.845139,0.195833,0.229167,drop,,T142,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_007478,D20,0.603472,0.863194,0.384722,0.248611,drop,,T143,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_004092,D20,0.615972,0.759028,0.501389,0.215278,drop,,T144,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005233,D20,0.568056,0.867361,0.602778,0.220833,drop,,T146,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_005025,D20,0.641667,0.792361,0.652778,0.265278,drop,,T147,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+val,India_003831,D20,0.517361,0.848611,0.829167,0.233333,drop,,T148,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000788,D20,0.650000,0.877778,0.383333,0.236111,drop,,T149,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006885,D20,0.461806,0.827778,0.887500,0.277778,drop,,T150,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_004646,D20,0.650694,0.783333,0.595833,0.236111,drop,,T151,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006730,D20,0.400000,0.796528,0.744444,0.287500,drop,,T154,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_002013,D20,0.411806,0.718056,0.820833,0.283333,drop,,T155,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_003507,D20,0.661806,0.809028,0.426389,0.245833,drop,,T157,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006545,D20,0.407639,0.849306,0.720833,0.256944,drop,,T160,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_008313,D20,0.788194,0.780556,0.265278,0.313889,drop,,T162,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_004468,D20,0.482639,0.904861,0.720833,0.131944,drop,,T163,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_003980,D20,0.186806,0.862500,0.343056,0.252778,drop,,T164,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_000114,D20,0.503472,0.847917,0.431944,0.265278,drop,,T166,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_003652,D20,0.379861,0.838889,0.673611,0.297222,drop,,T167,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006375,D20,0.426389,0.775694,0.850000,0.273611,drop,,T168,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_007171,D20,0.656944,0.800000,0.191667,0.319444,drop,,T170,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_006194,D20,0.682639,0.802778,0.381944,0.222222,drop,,T171,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_005941,D20,0.673611,0.838889,0.438889,0.186111,drop,,X1,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_006825,D20,0.606250,0.763194,0.565278,0.209722,drop,,X4,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_000471,D20,0.602083,0.895833,0.270833,0.202778,drop,,X6,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_001668,D20,0.436806,0.854167,0.870833,0.266667,drop,,X8,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_007621,D20,0.447222,0.854167,0.372222,0.247222,drop,,X11,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_009793,D20,0.559722,0.745833,0.850000,0.244444,drop,,X12,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_006386,D20,0.439583,0.835417,0.876389,0.293056,drop,,X13,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_000455,D20,0.593056,0.775694,0.683333,0.251389,drop,,X15,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_002666,D20,0.490972,0.772222,0.876389,0.250000,drop,,X16,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_009666,D20,0.427778,0.815972,0.847222,0.270833,drop,,X17,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_003265,D20,0.466667,0.784722,0.894444,0.238889,drop,,X19,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_004274,D20,0.370833,0.822917,0.691667,0.337500,drop,,X24,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_008650,D20,0.440278,0.854861,0.852778,0.223611,drop,,X25,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_001446,D20,0.506944,0.820139,0.466667,0.254167,drop,,X26,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_006815,D20,0.380556,0.811806,0.658333,0.212500,drop,,X28,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_009815,D20,0.404167,0.818056,0.447222,0.227778,drop,,X29,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_002321,D20,0.652778,0.847917,0.425000,0.237500,drop,,X30,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+test,India_000892,D20,0.666667,0.829167,0.188889,0.191667,drop,,X31,D20 texture screening + visual check,large D20 box with no crack texture: plain asphalt / shadow / reflection (visual check)
+train,India_002404,D40,0.366667,0.665972,0.047222,0.040278,drop,,P5,pothole review (paint flag),"white painted mark on the road, not a pothole"

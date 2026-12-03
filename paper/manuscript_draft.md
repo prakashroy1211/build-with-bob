@@ -1,11 +1,21 @@
 # Manuscript draft
 
 > Status: **draft skeleton**. Everything marked `[R: ...]` is a result that must come from the Phase A–G runs in
-> `docs/EXPERIMENT_PLAN.md`. Do not fill placeholders with expected values. All dataset statistics, measured
-> complexity figures, and the label-noise analysis below were computed in this repository and can be cited as is.
+> `docs/EXPERIMENT_PLAN.md`. Do not fill placeholders with expected values. Measured complexity figures can be cited as is; dataset
+> statistics must come from labels v2 (`docs/LABEL_FIX_V2.md`), and the label-noise analysis needs a valid noise
+> estimate (see Status).
 > References marked *(verify)* must be checked against the original paper before submission.
 
-## Status after Phase A0 (seed 0) — read before writing
+## Status — read before writing
+
+* **Labels v2 (`docs/LABEL_FIX_V2.md`).** The dataset's class 3 held no potholes (official D44/D01/D43/D11/D50; the
+  official potholes were missing). All Phase A0 numbers below are withdrawn; re-run everything on labels v2.
+* **The "measured annotation noise" is not a pothole measurement.** The 10 "doubly annotated potholes" are D01 joint
+  + D44 white-line box pairs drawn over the same strip (`docs/DATASET_AUDIT.md` §4). Do not claim C1's noise
+  measurement or "τ_s measured" as written below; either measure noise with a small re-annotation study or present
+  ρ, τ_s as hyperparameters with a sensitivity analysis.
+
+### Earlier status after Phase A0 (seed 0, old labels, withdrawn)
 
 * Supported so far (one seed; confirm with P1 seeds): the **LiNT architecture** improves test AP50 over YOLO11n by
   +2.3 points (bootstrap 95 % CI above zero), with the gain concentrated on small (+7.5), medium (+4.2) and thin
@@ -31,8 +41,8 @@ lightweight detectors miss many small and thin defects. On the Indian subset of 
 misses are rarely localisation errors: most missed small defects are found with the correct class and an
 IoU ≥ 0.5, but with a confidence far below the operating threshold. We trace this "found but not confident"
 behaviour to the interaction between IoU-coupled classification targets in task-aligned label assignment and
-annotation noise. Using duplicated annotations present in the dataset, we measure a per-edge annotation noise of
-4.6 % of the box side, which caps the IoU, and hence the confidence target, that even a perfect detector can
+annotation noise. `[R: annotation-noise estimate from a re-annotation study, or rephrase; the duplicated-label
+estimate is not valid, see Status]` Annotation noise caps the IoU, and hence the confidence target, that even a perfect detector can
 reach, most severely for small and elongated cracks. We propose LiNT-YOLO, which (i) replaces IoU in the assigner
 with an anisotropic Edge-Tolerant IoU (NT-TAL) at zero inference cost, (ii) adds direction-aware re-parameterised
 depth-wise blocks whose horizontal, vertical and diagonal line branches fold into a single kernel after
@@ -62,7 +72,7 @@ re-parameterisation; YOLO; India; real-time inspection.
 5. *Insight.* IoU-coupled targets plus annotation noise create a confidence ceiling (Fig. noise ceiling).
 6. *Contributions* (keep exactly these four, each backed by a section and a table):
    * **C1 Diagnosis:** first quantitative account of the confidence-ceiling effect for road damage, with annotation
-     noise measured from duplicated labels in the dataset itself.
+     noise measured `[R: re-annotation study; the duplicated-label estimate is invalid, see Status]`.
    * **C2 Noise-aware assignment:** an analysis showing that a *saturating* tolerant IoU (NT-TAL) trades precision for
      recall, and a monotone **noise-calibrated IoU (NC-TAL)** built from the measured noise ceiling. Zero inference
      cost; drop-in for YOLOv8/YOLO11. *(Claim the gain only if Phase-2 P3 shows it.)*
@@ -101,20 +111,21 @@ re-parameterisation; YOLO; India; real-time inspection.
 
 ## 3. Dataset and label audit
 
-Use `docs/DATASET_AUDIT.md` (all numbers final). Suggested items:
+Use `docs/LABEL_FIX_V2.md` for the dataset and counts (labels v2), and `docs/DATASET_AUDIT.md` only for the D00/D10/D20
+findings (its D40 statistics describe the non-pothole boxes of the old labels). Suggested items:
 * **Table 1:** split composition and per-class counts.
 * **Table 2:** small-object counts under COCO vs relative-area definitions; elongation by class.
 * **Table 3:** label issues by split (doubled, cross-class, painted markings, group boxes, orientation),
   with handling.
 * **Fig. 2:** examples (cross-class, painted marking, group box).
-* **Box: measured annotation noise** (10 doubly annotated potholes: median edge disagreement 2 px, σ = 4.6 % of
-  side, inter-pass IoU 0.87, min 0.55).
+* **Box: annotation noise.** `[R: re-annotation study]` (the earlier "10 doubly annotated potholes" were joint/line
+  box pairs, not repeated pothole annotations; see Status).
 * **Cleaning protocol** and change log; train and test share capture routes (threat to validity).
 
 ## 4. Method
 
 Use `docs/METHOD.md` sections 2–6 (equations ready). Figures: architecture, re-parameterisation, noise ceiling.
-State α = 0.5, β = 6, k = 10 (Ultralytics defaults), τ_s = 0.05 (measured), τ_l = 0.20, m0 = 2 px, k = 7.
+State α = 0.5, β = 6, k = 10 (Ultralytics defaults), τ_s = 0.05 (hyperparameter; see Status), τ_l = 0.20, m0 = 2 px, k = 7.
 
 ## 5. Experimental setup
 
@@ -123,7 +134,7 @@ PyTorch `[version]`. Report seeds, epochs, image size, optimiser, augmentation, 
 
 ## 6. Results (tables to fill)
 
-Phase A0 values for Table 4 (seed 0 only; NMS 0.5; pycocotools AP50 on test; replace with 3-seed means):
+Withdrawn Phase A0 values (old labels, class 3 not potholes; for reference only, do not report):
 YOLO11n+TAL 0.335 / LiNT+TAL 0.358 / YOLO11n+NT-TAL 0.322 / LiNT+NT-TAL 0.332 (mAP50); relative-small AP50 0.170 /
 0.245 / 0.196 / 0.218.
 

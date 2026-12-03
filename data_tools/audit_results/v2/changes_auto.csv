@@ -1,0 +1,2 @@
+split,image,action,lines,old,new,reason
+val,India_000575,merge_doubled,1;2,3 0.470833 0.870139 0.119444 0.098611 | 3 0.465278 0.880556 0.111111 0.063889,3 0.468056 0.875348 0.115278 0.081250,label file repeats its own boxes

@@ -59,7 +59,7 @@ class LiNTTrainer(DetectionTrainer):
                 for attempt in range(3):
                     try:
                         api.upload_file(path_or_fileobj=str(f), repo_id=repo_id, repo_type="model",
-                                        path_in_repo=f"runs/{self.save_dir.name}/weights/{f.name}",
+                                        path_in_repo=f"{self.save_dir.parent.name}/{self.save_dir.name}/weights/{f.name}",
                                         commit_message=f"{self.save_dir.name}: {f.name} epoch {self.epoch}")
                         break
                     except Exception as e:  # network hiccup: retry, then give up quietly

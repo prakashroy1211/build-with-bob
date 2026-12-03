@@ -783,7 +783,7 @@ def main(argv=None):
     pa.add_argument("--d00-max-wh", type=float, default=3.0, help="flag D00 boxes wider than this x height")
     pa.add_argument("--d10-max-hw", type=float, default=2.0, help="flag D10 boxes taller than this x width")
     pa.add_argument("--min-side", type=float, default=4.0, help="px at native resolution")
-    pa.add_argument("--loose-pct", type=float, default=97.0, help="flag top (100-pct)% loosest boxes per class")
+    pa.add_argument("--loose-pct", type=float, default=97.0, help="flag top (100-pct)%% loosest boxes per class")
     pa.add_argument("--paint-frac", type=float, default=0.10, help="flag D40 boxes with this share of paint pixels")
     pa.add_argument("--hash-frac", type=float, default=0.03, help="max dHash distance as a fraction of bits")
     pa.add_argument("--skip-loose", action="store_true")

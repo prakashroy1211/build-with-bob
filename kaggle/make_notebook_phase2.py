@@ -15,30 +15,39 @@ def code(s):
 
 
 md(r"""
-# LiNT-YOLO, Phase 2: raising precision and accuracy
+# LiNT-YOLO, Phase 2: raising precision and accuracy (labels v2)
 
-Phase A0 (seed 0) results and the error analysis are in `docs/RESULTS_PHASE_A0.md`. Summary of what to run next,
-in priority order (GPU T4 x2, Internet on). Each phase skips runs that already finished (`results.jsonl`).
+**Labels v2 — every earlier result must be re-run.** Class 3 ("D40_pothole") of the Hugging Face dataset holds no
+potholes: it is the official D44 white-line blur, D01/D11 construction joints, D43 crosswalk blur and D50 manholes
+(1,372 boxes), and all 3,187 official potholes are missing. This notebook replaces every label with the official RDD
+annotations (standard 4-class mapping, `data_tools/fixed_labels/india_labels_v2_official.zip`) and applies the
+reviewed decisions (`data_tools/audit_results/label_decisions_v2.csv`, train/val only; the test labels stay
+official). Phase A0 results (`docs/RESULTS_PHASE_A0.md`, folder `runs_lint`) were on the old labels and are not
+merged. Details: `docs/LABEL_FIX_V2.md`.
+
+Run order (GPU T4 x2, Internet on). Each phase skips runs that already finished (`results.jsonl`).
 
 | PHASE | Runs | Why | ~GPU-h |
 |---|---|---|---|
-| `P1` seeds | YOLO11n+TAL and LiNT+TAL, seeds 1, 2 | the paper's main claim needs 3 seeds | 10 |
+| `P1` main | YOLO11n+TAL and LiNT+TAL, seeds 0, 1, 2 (needs two sessions) | the paper's main claim, 3 seeds | 15 |
 | `P5a` teacher | YOLO11m+TAL (seed 0) | teacher for distillation | 5 |
 | `P5b` distill | LiNT+TAL distilled from YOLO11m, seeds 0-2; YOLO11n+TAL distilled (seed 0) | precision at zero inference cost | 10 |
-| `P3` assigner v2 | LiNT + NC-TAL, LiNT + ntta_nc, LiNT + NC-TAL (power 0.5) | keep NT-TAL's small-object recall without its precision loss | 8 |
+| `P3` assigners | NT-TAL on YOLO11n and LiNT; LiNT + NC-TAL, ntta_nc, NC-TAL (power 0.5) | assigner table | 13 |
 | `P4` resolution | LiNT+TAL and YOLO11n+TAL trained at 800 px | small damage; only training-time resolution can help | 8 |
 | `P6` pretrain | RDD2022 without India (40 ep) -> fine-tune LiNT on India, seeds 0-2 | more D10 and small damage examples | 12 |
 | `P2` arch ablation | dlrb_plain / dlrb_acnet / dlrb / sdi / lint_plus (all +TAL) | which block matters (paper table) | 12 |
 | `P7` class weights | LiNT+TAL with cls_pw 0.5 | rare D10 | 2.5 |
+| `PL` label review | YOLO11n+TAL and LiNT+TAL (seed 0) on the official labels **without** the review | does the review help? | 5 |
 | `P8` RF-DETR | RF-DETR-S at 704 px | transformer baseline / possible teacher | 5 |
 | `PC` combine | final model = LiNT + every change that helped **on validation**, seeds 0-2, plus YOLO11n trained with the same recipe, seeds 0-2 | the paper's final model and its fair baseline | 15-20 |
 
-All evaluation uses **NMS IoU 0.5** (chosen on validation; removes duplicate false positives) for every model.
+All evaluation uses **NMS IoU 0.5** for every model. Headline numbers use the official test labels; `PC` also
+reports a supplementary "relabelled test" (the same review applied to test).
 
 **Resuming across Kaggle versions.** Kaggle stops a session after 12 h, so run one phase per version. Attach the
-previous versions' outputs and list them in `PREV_OUT`: their run folders and `results.jsonl` rows are merged, and
-finished runs are skipped. Runs that were evaluated with another NMS IoU (Phase A0 used 0.7) are re-evaluated once
-at `NMS_IOU`, without retraining.
+previous versions' outputs and list them in `PREV_OUT`: their `runs_v2` run folders and `results.jsonl` rows are
+merged and finished runs are skipped. With `HF_TOKEN` set, checkpoints are also uploaded to `HF_CKPT_REPO` under
+`runs_v2/<run>/` after every save.
 """)
 
 code(r"""
@@ -56,9 +65,8 @@ HF_DATASET = "aiswarya9302/RDD_2022India_balanced_augmented"
 HF_CKPT_REPO = "aiswarya9302/lint-yolo-checkpoints"   # checkpoints are uploaded here after every save (needs HF_TOKEN)
 RDD2022_ROOT = "/kaggle/input/rdd2022/RDD2022"        # attach an RDD2022 dataset for P6; folder with Japan/, Czech/ ...
 TEACHER    = None            # set to a trained teacher best.pt for P5b, or leave None to use P5a's output
-DECISIONS  = None            # reviewed label decisions, used by PC only, e.g.
-                             # "data_tools/audit_results/proposed_label_fixes.csv" after you have checked it
-PREV_OUT   = []              # earlier outputs to merge, e.g. ["/kaggle/input/lint-yolo-phase-a0", "/kaggle/input/lint-yolo-p1"]
+DECISIONS  = "data_tools/audit_results/label_decisions_v2.csv"   # reviewed label decisions (train/val); None = official labels only
+PREV_OUT   = []              # earlier v2 outputs to merge, e.g. ["/kaggle/input/lint-yolo-p1", "/kaggle/input/lint-yolo-p1b"]
 PC_MARGIN  = 0.005           # PC: a change must add at least this much validation mAP50 (raised to the seed std)
 PC_OVERRIDE= None            # PC: set a dict to choose by hand, e.g. {"arch": "lint", "assign": "nctal", "cls_pw": 0.5}
 PC_TAG     = "custom"        # PC: run-name tag used with PC_OVERRIDE
@@ -93,21 +101,30 @@ os.environ["PYTHONPATH"] = str(REPO) + os.pathsep + os.environ.get("PYTHONPATH",
 """)
 
 code(r"""
-DATA = Path(WORK) / "data"; AUG = DATA / "augmented"; CLEAN = DATA / "clean"; REVIEWED = DATA / "clean_reviewed"
-if not (AUG / "train").exists():
+DATA = Path(WORK) / "data"; AUG = DATA / "augmented"
+if not (AUG / "train").exists():   # images (and the split) come from the dataset; its labels are replaced below
     from huggingface_hub import snapshot_download
     snapshot_download(HF_DATASET, repo_type="dataset", local_dir=str(AUG), token=os.environ.get("HF_TOKEN"), max_workers=8)
-if not (CLEAN / "data.yaml").exists():   # automatic fixes only (doubled annotations merged); used by every phase
-    subprocess.run([sys.executable, f"{REPO}/data_tools/rdd_audit.py", "clean", "--root", str(AUG), "--out", str(CLEAN)], check=True)
-DATA_CLEAN = str(CLEAN / "data.yaml")
-DATA_REVIEWED = None                     # automatic fixes + your reviewed decisions (train/val only); used by PC
-if DECISIONS:
-    dec = Path(DECISIONS) if Path(DECISIONS).is_absolute() else REPO / DECISIONS
-    if not (REVIEWED / "data.yaml").exists():
-        subprocess.run([sys.executable, f"{REPO}/data_tools/rdd_audit.py", "clean", "--root", str(AUG), "--out", str(REVIEWED),
-                        "--decisions", str(dec)], check=True)
-    DATA_REVIEWED = str(REVIEWED / "data.yaml")
-PROJECT = Path(WORK) / "runs_lint"; PROJECT.mkdir(exist_ok=True)
+LABELS_ZIP = REPO / "data_tools/fixed_labels/india_labels_v2_official.zip"
+DEC = None if not DECISIONS else (Path(DECISIONS) if Path(DECISIONS).is_absolute() else REPO / DECISIONS)
+
+def build_data(tag, decisions, splits="train,val"):
+    # official labels (+ reviewed decisions on `splits`), then the automatic fixes (doubled annotations merged)
+    raw, clean = DATA / f"rdd_{tag}", DATA / f"clean_{tag}"
+    if not (clean / "data.yaml").exists():
+        cmd = [sys.executable, f"{REPO}/data_tools/rebuild_from_official.py", "apply", "--root", str(AUG),
+               "--labels-zip", str(LABELS_ZIP), "--out", str(raw), "--decision-splits", splits]
+        cmd += ["--decisions", str(decisions)] if decisions else []
+        subprocess.run(cmd, check=True)
+        subprocess.run([sys.executable, f"{REPO}/data_tools/rdd_audit.py", "clean", "--root", str(raw), "--out", str(clean)],
+                       check=True)
+        shutil.copy(raw / "changes_vs_official.csv", clean / "changes_vs_official.csv")   # log of the reviewed changes
+        shutil.rmtree(raw)   # the clean copy holds its own images and labels
+    return str(clean / "data.yaml")
+
+DATA_CLEAN = build_data("v2" if DEC else "v2_official", DEC)   # every phase trains and tests on this
+PROJECT = Path(WORK) / ("runs_v2" if DEC else "runs_v2_official"); PROJECT.mkdir(exist_ok=True)
+print("labels:", DATA_CLEAN, "| runs:", PROJECT)
 
 def read_rows():
     p = PROJECT / "results.jsonl"
@@ -115,24 +132,14 @@ def read_rows():
 def done_runs():
     return {r["run"] for r in read_rows()}
 
-def evaluate_only(r):
-    # re-evaluate a finished run at NMS_IOU without retraining (appends a fresh results row)
-    cmd = [sys.executable, f"{REPO}/scripts/run_experiment.py", "--skip-train", "--data", DATA_CLEAN, "--project", str(PROJECT),
-           "--name", r["run"], "--arch", r.get("arch", "lint"), "--assign", r.get("assign", "tal"), "--seed", str(r.get("seed", 0)),
-           "--imgsz", str(r.get("imgsz", IMGSZ)), "--device", DEVICE, "--nms-iou", str(NMS_IOU),
-           "--weights", r.get("base_weights") or "yolo11n.pt"]
-    if r.get("nc_power") is not None: cmd += ["--nc-power", str(r["nc_power"])]
-    if r.get("teacher"): cmd += ["--distill-model", r["teacher"]]   # only recorded, nothing is distilled here
-    if r.get("dis") is not None: cmd += ["--dis", str(r["dis"])]
-    if r.get("cls_pw"): cmd += ["--cls-pw", str(r["cls_pw"])]
-    print(" ".join(cmd)); subprocess.run(cmd, check=True)
-
-# merge earlier versions: copy their run folders, keep their rows, re-evaluate rows made with another NMS IoU
+# merge earlier v2 versions: copy their run folders and keep their rows (runs on the old labels are never merged)
 prev = [PREV_OUT] if isinstance(PREV_OUT, (str, Path)) else list(PREV_OUT or [])
-seen, stale = done_runs(), []
+seen = done_runs()
 for d in prev:
-    src = Path(d) / "runs_lint" if (Path(d) / "runs_lint").exists() else Path(d)
-    for rd in (sorted(x for x in src.iterdir() if x.is_dir()) if src.exists() else []):
+    src = Path(d) / PROJECT.name
+    if not src.exists():
+        print(f"[skip] {d}: no {PROJECT.name}/ folder (runs on the old labels are not comparable)"); continue
+    for rd in sorted(x for x in src.iterdir() if x.is_dir()):
         if not (PROJECT / rd.name).exists():
             shutil.copytree(rd, PROJECT / rd.name)
     j = src / "results.jsonl"
@@ -140,14 +147,9 @@ for d in prev:
         if not l.strip(): continue
         r = json.loads(l)
         if r["run"] in seen: continue
+        if not (str(r.get("data", "")).startswith("clean_v2") or r["run"].startswith("pretrain_")): continue
         seen.add(r["run"])
-        if (abs(float(r.get("nms_iou", 0.7)) - NMS_IOU) > 1e-9 and not r["run"].startswith("pretrain_")
-                and (PROJECT / r["run"] / "weights" / "best.pt").exists()):
-            stale.append(r)
-        else:
-            with open(PROJECT / "results.jsonl", "a") as fh: fh.write(json.dumps(r) + "\n")
-for r in stale:
-    evaluate_only(r)
+        with open(PROJECT / "results.jsonl", "a") as fh: fh.write(json.dumps(r) + "\n")
 
 def fetch_weights(name):
     # best.pt of a finished run: local (or merged from PREV_OUT) first, then the Hugging Face checkpoint repo
@@ -156,7 +158,7 @@ def fetch_weights(name):
     if HF_CKPT_REPO and os.environ.get("HF_TOKEN"):
         from huggingface_hub import hf_hub_download
         try:
-            return hf_hub_download(HF_CKPT_REPO, f"runs/{name}/weights/best.pt", repo_type="model",
+            return hf_hub_download(HF_CKPT_REPO, f"{PROJECT.name}/{name}/weights/best.pt", repo_type="model",
                                    token=os.environ["HF_TOKEN"], local_dir=str(Path(WORK) / "hf_ckpt"))
         except Exception as e:
             print(f"{name}: no checkpoint on {HF_CKPT_REPO} ({type(e).__name__})")
@@ -177,8 +179,8 @@ def run(name, **kw):
 
 md("## Phases")
 code(r"""
-if PHASE == "P1":   # seeds for the main comparison
-    for s in (1, 2):
+if PHASE == "P1":   # main comparison, 3 seeds (seed by seed, so a stopped session leaves complete pairs)
+    for s in (0, 1, 2):
         run(f"yolo11__tal__s{s}__{IMGSZ}", arch="yolo11", seed=s)
         run(f"lint__tal__s{s}__{IMGSZ}", arch="lint", seed=s)
 
@@ -192,7 +194,9 @@ if PHASE == "P5b":  # distillation into the nano students (teacher not deployed)
         run(f"lint__tal_kd__s{s}__{IMGSZ}", arch="lint", seed=s, distill_model=t, dis=6.0)
     run(f"yolo11__tal_kd__s0__{IMGSZ}", arch="yolo11", distill_model=t, dis=6.0)
 
-if PHASE == "P3":   # assigner v2
+if PHASE == "P3":   # assigners: NT-TAL (the paper's first version) and its noise-calibrated variants
+    run(f"yolo11__ntta__s0__{IMGSZ}", arch="yolo11", assign="ntta")
+    run(f"lint__ntta__s0__{IMGSZ}", assign="ntta")
     run(f"lint__nctal__s0__{IMGSZ}", assign="nctal")
     run(f"lint__ntta_nc__s0__{IMGSZ}", assign="ntta_nc")
     run(f"lint__nctal_ncp0.5__s0__{IMGSZ}", assign="nctal", nc_power=0.5)
@@ -207,6 +211,12 @@ if PHASE == "P7":
 if PHASE == "P2":   # architecture components, all with TAL
     for arch in ("dlrb_plain", "dlrb_acnet", "dlrb", "sdi", "lint_plus"):
         run(f"{arch}__tal__s0__{IMGSZ}", arch=arch)
+
+if PHASE == "PL":   # effect of the label review: same models on the official labels without the decisions
+    assert DEC, "PL compares against the reviewed labels: keep DECISIONS set"
+    off = build_data("v2_official", None)   # same images and official test labels; train/val without the review
+    run(f"yolo11__tal_officiallabels__s0__{IMGSZ}", arch="yolo11", data=off)
+    run(f"lint__tal_officiallabels__s0__{IMGSZ}", arch="lint", data=off)
 """)
 
 md("""### P6: multi-country pretraining (attach an RDD2022 dataset with the original Pascal VOC folders)
@@ -249,11 +259,13 @@ md("""### PC: combine the changes that helped, then train the final model and it
 1. **Select on validation only.** Each candidate from P3/P4/P5b/P6/P7 is "LiNT + TAL + one change" (seed 0). A
    change is kept if its best validation mAP50 beats LiNT + TAL (seed 0) by more than `PC_MARGIN` or the seed-to-seed
    std of LiNT + TAL (from P1), whichever is larger; of the assigners only the best is kept. Test scores are never
-   used, so the final test numbers stay unbiased. The decision is saved to `runs_lint/pc_selection.json`.
-2. **Final model**: LiNT with the selected changes, seeds 0-2, on the reviewed labels if `DECISIONS` is set.
+   used, so the final test numbers stay unbiased. The decision is saved to `runs_v2/pc_selection.json`.
+2. **Final model**: LiNT with the selected changes, seeds 0-2 (same labels as every other phase).
 3. **Fair baseline**: YOLO11n + TAL with the *same recipe* (same labels, resolution, teacher, class weights and
    pretraining), seeds 0-2, so the gain attributed to LiNT is not a gain from the recipe.
 4. Paired bootstrap of each final seed against the same-recipe baseline and against LiNT + TAL (same seed).
+5. Supplementary: final models and baselines are also evaluated on a test split with the same review applied
+   (`lint_eval_test_relabelled.json`).
 
 Selected changes are trained together for the first time here; if they interact badly, the final model can score
 below its parts. Check the seed-0 result first, and use `PC_OVERRIDE` to drop a component if needed.""")
@@ -282,19 +294,18 @@ if PHASE == "PC":
             g = "" if t["gain_vs_ref"] is None else f"{t['gain_vs_ref']:+.4f}"
             print(f"{t['group']:<14}{t['run']:<34}{v:<9}{g:<9}{'KEEP' if t['passes'] else ''}")
         chosen, tag = sel["chosen"], sel["tag"]
-    labels = DATA_REVIEWED or DATA_CLEAN
-    rev = "_rev" if DATA_REVIEWED else ""
+    labels = DATA_CLEAN
     sz = int(chosen.get("imgsz", IMGSZ))
-    final = lambda s: f"final__{tag}{rev}__s{s}__{sz}"
+    final = lambda s: f"final__{tag}__s{s}__{sz}"
     print("\nfinal model:", chosen, "| labels:", labels)
 
     # same recipe for YOLO11n: everything except LiNT's own parts (architecture and assigner)
     recipe = {k: v for k, v in chosen.items() if k in ("imgsz", "batch", "distill_model", "dis", "cls_pw")}
-    btags = [t for t in tag.split("_") if t not in ("nctal", "nttanc", "nctal05")] if PC_OVERRIDE is None else [tag]
+    btags = [t for t in tag.split("_") if t not in ("ntta", "nctal", "nttanc", "nctal05")] if PC_OVERRIDE is None else [tag]
     if "weights" in chosen:          # pretraining was selected: the baseline is pretrained the same way
         recipe["weights"] = pretrain("yolo11")
-    plain = not rev and all(k in ("imgsz",) and v == IMGSZ for k, v in recipe.items())
-    base = lambda s: f"yolo11__tal__s{s}__{IMGSZ}" if plain else f"base_yolo11__{'_'.join(btags) or 'tal'}{rev}__s{s}__{sz}"
+    plain = all(k in ("imgsz",) and v == IMGSZ for k, v in recipe.items())
+    base = lambda s: f"yolo11__tal__s{s}__{IMGSZ}" if plain else f"base_yolo11__{'_'.join(btags) or 'tal'}__s{s}__{sz}"
     print("same-recipe baseline:", recipe or "default", "->", base(0))
 
     for s in PC_SEEDS:               # seed by seed, so a stopped session still leaves complete pairs
@@ -309,6 +320,19 @@ if PHASE == "PC":
                 print(f"\n### {final(s)} {label}")
                 subprocess.run([sys.executable, "-m", "lint_yolo.evaluate", "compare", "--a", str(b), "--b", str(f),
                                 "--n-boot", "1000", "--out", str(f.parent / f"{label}.json")], check=True)
+
+    if DEC:   # supplementary: the same review applied to the test split
+        testrev = build_data("v2_testrev", DEC, "train,val,test")
+        for r in [final(s) for s in PC_SEEDS] + [base(s) for s in PC_SEEDS] + [f"lint__tal__s{s}__{IMGSZ}" for s in PC_SEEDS]:
+            w, out = PROJECT / r / "weights" / "best.pt", PROJECT / r / "lint_eval_test_relabelled.json"
+            if w.exists() and not out.exists():
+                rs = int(r.split("__")[-1])
+                subprocess.run([sys.executable, "-m", "lint_yolo.evaluate", "run", "--weights", str(w), "--data", testrev,
+                                "--split", "test", "--imgsz", str(rs), "--device", DEVICE.split(",")[0],
+                                "--nms-iou", str(NMS_IOU), "--out", str(out)], check=True)
+            if out.exists():
+                m = json.loads(out.read_text())
+                print(f"{r:<40} relabelled test: {json.dumps(m.get('ap_relative', {}).get('all', {}))}")
 """)
 
 md("## Tables and significance")
@@ -325,7 +349,7 @@ for f in sorted(glob.glob(str(PROJECT / "*" / "lint_eval_test.json"))):
         !python -m lint_yolo.evaluate compare --a {base} --b {f} --n-boot 1000 --out {Path(f).parent}/vs_baseline.json
 """)
 code(r"""
-!cd {WORK} && zip -qr phase2_results.zip runs_lint/results.* runs_lint/tables.md runs_lint/pc_selection.json runs_lint/*/vs_*.json runs_lint/*/lint_eval_test.json 2>/dev/null; ls -la {WORK}/phase2_results.zip
+!cd {WORK} && zip -qr phase2_results.zip {PROJECT.name}/results.* {PROJECT.name}/tables.md {PROJECT.name}/pc_selection.json {PROJECT.name}/*/vs_*.json {PROJECT.name}/*/lint_eval_test*.json 2>/dev/null; ls -la {WORK}/phase2_results.zip
 """)
 
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},

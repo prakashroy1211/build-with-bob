@@ -134,7 +134,8 @@ def noise_ceiling_table(rho: float = 0.046, s0: float = 1.0, gamma: float = 0.10
 
     Grid over the short side s (px, log-spaced 2..1000) and the aspect ratio a = long/short (log-spaced 1..40).
     Per-edge Gaussian noise: sigma = rho*short + s0 across the box, (rho + gamma*e)*long + s0 along it,
-    e = 1 - 1/a.  rho = 0.046 was measured on RDD2022-India (doubly annotated potholes).
+    e = 1 - 1/a.  rho = 0.046 comes from 10 overlapping D01/D44 box pairs in RDD2022-India (a rough proxy for
+    box-placement noise, not a measurement on damage boxes; docs/DATASET_AUDIT.md section 4), so treat it as a setting.
     Returns (log_s grid, log_a grid, table[len(log_a), len(log_s)]) as torch tensors.
     """
     import numpy as np

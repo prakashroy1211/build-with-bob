@@ -1,5 +1,10 @@
 # RDD2022-India (targeted D10 augmentation): label audit
 
+> **Read `LABEL_FIX_V2.md` first.** This audit was run on the Hugging Face labels. Their class 3 "D40_pothole" turned
+> out to be the official D44/D01/D43/D11/D50 classes, not potholes, so every D40 statistic and "paint labelled as
+> pothole" finding below describes those non-pothole boxes. The D00/D10/D20 findings still hold. Labels v2 uses the
+> official classes.
+
 All numbers below were computed from the dataset files
 (`aiswarya9302/RDD_2022India_balanced_augmented`, revision `13a0760`) with
 `data_tools/rdd_audit.py`. Raw outputs: `data_tools/audit_results/`. The counts reproduce the project's own
@@ -78,8 +83,9 @@ Visual checks (contact sheets in `docs/figures/`):
 
 ## 4. Annotation noise, measured
 
-The five doubled-annotation files contain 10 potholes annotated twice. Their disagreement gives a rare direct
-estimate of annotation noise in this dataset:
+> **Correction (labels v2).** The official annotations show that these 10 pairs are not two annotation passes over potholes: each pair is one D01 construction-joint box and one D44 white-line box drawn over the same painted strip (two different official objects). Their disagreement is at best a rough proxy for box-placement noise, measured on non-damage classes, and must not be described as measured pothole annotation noise. Treat ρ = 0.046 and τ_s = 0.05 as hyperparameters (sensitivity in the tolerance phase), or measure the noise properly: have a person re-draw about 100 boxes per class without seeing the originals and compare.
+
+The five doubled-annotation files contain 10 boxes annotated twice (see the correction above). Their disagreement:
 
 | quantity | value |
 |---|---|

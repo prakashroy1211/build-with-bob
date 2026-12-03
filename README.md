@@ -15,21 +15,24 @@ Measured (fused, 640 px): **2.65 M parameters, 7.4 GFLOPs** vs YOLO11n 2.60 M / 
 (project's P2 variant: 10.3 GFLOPs). Every new block starts as the identity, so all COCO-pretrained YOLO11n
 weights are reused (verified: output identical to YOLO11n at initialisation).
 
-## Latest results (Phase A0, seed 0 — see `docs/RESULTS_PHASE_A0.md`)
+## Labels v2 (important)
 
-| test, NMS IoU 0.5 | mAP50 | small AP50 | thin AP50 | recall at precision 0.80 | params | GFLOPs |
-|---|---|---|---|---|---|---|
-| YOLO11n + TAL | 0.335 | 0.170 | 0.303 | 0.227 | 2.60 M | 6.4 |
-| **LiNT + TAL** | **0.358** | **0.245** | **0.390** | **0.301** | 2.65 M | 7.4 |
+The Hugging Face dataset's class 3 "D40_pothole" holds **no potholes**: it is the official D44 white-line blur,
+D01/D11 construction joints, D43 crosswalk blur and D50 manholes, and all 3,187 official potholes are missing
+(checked box by box against the official RDD annotations). Labels v2 rebuilds every label from the official
+annotations (standard 4-class mapping), keeps the dataset's images, split and augmented copies, and applies a
+reviewed list of decisions to train/val (mostly D20 boxes over plain road). Both Kaggle notebooks use it.
+Details, counts and what is still to verify: `docs/LABEL_FIX_V2.md`.
 
-NMS IoU 0.5 instead of 0.7 adds 1.1–1.3 mAP50 to every model at no cost. NT-TAL (tolerant targets) raised
-small-object recall but lowered precision, so the main model uses standard TAL; its successor NC-TAL is in Phase 2.
-Next runs (seeds, distillation, NC-TAL, 800 px, multi-country pretraining, RF-DETR baseline, then `PC`: combine
-the changes that helped on validation into the final model and train YOLO11n with the same recipe):
-`kaggle/LiNT_YOLO_phase2.ipynb`. Proposed label fixes to check before `PC`: `docs/LABEL_REVIEW.md`.
+**The Phase A0 results (`docs/RESULTS_PHASE_A0.md`) were trained and scored on the wrong pothole class and are
+withdrawn.** Everything is re-run on labels v2 with `kaggle/LiNT_YOLO_phase2.ipynb` (P1 first: YOLO11n + TAL and
+LiNT + TAL, seeds 0-2; then distillation, assigners, 800 px, pretraining, the label-review ablation, RF-DETR, and
+`PC`, which combines the changes that helped on validation into the final model and trains YOLO11n with the same
+recipe).
 
 ## Read first
 
+* `docs/LABEL_FIX_V2.md`: the class-mapping error, labels v2 and the reviewed decisions.
 * `docs/DATASET_AUDIT.md`: label problems found in RDD2022-India (doubled annotations, cross-class conflicts,
   painted markings labelled as potholes, road-band boxes) and measured annotation noise.
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
@@ -40,20 +43,25 @@ the changes that helped on validation into the final model and train YOLO11n wit
 
 Open `kaggle/LiNT_YOLO_kaggle.ipynb` (regenerate with `python kaggle/make_notebook.py`), set `PHASE`, and run
 all. It clones this branch, downloads the dataset from Hugging Face (add an `HF_TOKEN` Kaggle secret to avoid
-rate limits), audits and cleans the labels, trains the experiment matrix with fixed seeds, and writes
-`runs_lint/results.jsonl`, `tables.md`, bootstrap comparisons and a T4 benchmark.
+rate limits), replaces the labels with labels v2, audits them, trains the experiment matrix with fixed seeds, and
+writes `runs_v2/results.jsonl`, `tables.md`, bootstrap comparisons and a T4 benchmark. The Phase-2 notebook
+(`kaggle/LiNT_YOLO_phase2.ipynb`, `python kaggle/make_notebook_phase2.py`) is the one to run next.
 
 ## Run locally
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q tests                                     # 25 fast checks (CPU, no data needed)
+python -m pytest -q tests                                     # 28 fast checks (CPU, no data needed)
 
-# dataset audit, review sheets, review template, cleaned copy
-python data_tools/rdd_audit.py audit    --root DATA/augmented --out audit
-python data_tools/rdd_audit.py review   --root DATA/augmented --audit audit
-python data_tools/rdd_audit.py template --audit audit         # fill 'action' for manual fixes
-python data_tools/rdd_audit.py clean    --root DATA/augmented --out DATA/clean [--decisions audit/review_decisions_template.csv]
+# labels v2: official annotations + reviewed decisions (images and split from DATA/augmented)
+python data_tools/rebuild_from_official.py apply --root DATA/augmented \
+    --labels-zip data_tools/fixed_labels/india_labels_v2_official.zip \
+    --decisions data_tools/audit_results/label_decisions_v2.csv --out DATA/rdd_v2
+# dataset audit, review sheets, review template, automatic fixes
+python data_tools/rdd_audit.py audit    --root DATA/rdd_v2 --out audit
+python data_tools/rdd_audit.py review   --root DATA/rdd_v2 --audit audit
+python data_tools/rdd_audit.py template --audit audit
+python data_tools/rdd_audit.py clean    --root DATA/rdd_v2 --out DATA/clean
 
 # one experiment cell: architecture x assigner x seed (trains, validates, stratified test evaluation)
 python scripts/run_experiment.py --data DATA/clean/data.yaml --arch lint --assign ntta --seed 0 --device 0
@@ -88,7 +96,8 @@ python scripts/rfdetr_baseline.py train --data DATA/clean/data.yaml --variant sm
 ```
 lint_yolo/      modules.py (DLRepConv, DLRB, SDI), assign.py (NT-TAL + baselines), model.py (presets,
                 pretrained-safe upgrade), train.py (Ultralytics trainer), evaluate.py (stratified AP, bootstrap)
-data_tools/     rdd_audit.py (audit / review / template / clean); audit_results/ (outputs on the real data)
+data_tools/     rebuild_from_official.py (labels v2), fixed_labels/ (official 4-class labels, zip),
+                rdd_audit.py (audit / review / template / clean); audit_results/ (decisions, audit outputs)
 scripts/        run_experiment.py, aggregate.py, select_components.py, analyze_errors.py, rfdetr_baseline.py,
                 benchmark.py, simulate_label_noise.py, make_figures.py
 kaggle/         Phase-A0 notebook and Phase-2 notebook (P1-P8, PC)
@@ -101,7 +110,8 @@ tests/          unit and integration tests
 
 * **Done and verified (CPU):** modules and exact re-parameterisation, pretrained-safe integration with
   Ultralytics (train, fuse, val, ONNX), evaluator, dataset audit on the real data, smoke training runs.
-* **Done (GPU, Kaggle):** Phase A0, seed 0 (four models); CPU error analysis of those checkpoints.
-* **To run (GPU):** Phase 2 (`docs/EXPERIMENT_PLAN.md`). No improvement is claimed as final until it holds over three
+* **Done (GPU, Kaggle):** Phase A0, seed 0 (four models), **withdrawn**: trained on the wrong pothole class.
+* **Done (CPU):** labels v2 (official classes, reviewed decisions), checked against the official annotations.
+* **To run (GPU):** Phase 2 on labels v2 (`docs/EXPERIMENT_PLAN.md`). No improvement is claimed as final until it holds over three
   seeds. `scripts/rfdetr_baseline.py` is written against rfdetr 1.12.1's API but has not been executed yet (no GPU
   here); the notebook runs a 1-epoch smoke test first.

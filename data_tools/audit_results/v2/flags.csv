@@ -1,0 +1,811 @@
+split,image,issue,lines,classes,metric,detail,action
+train,India_000043,GROUP_BOX,6,D20,0.2175,"648x174px, 21.8% of image",review
+train,India_000102,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000209,GROUP_BOX,1,D20,0.276,"698x205px, 27.6% of image",review
+train,India_000274,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000343,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000432,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000436,GROUP_BOX,2,D20,0.22,"683x167px, 22.0% of image",review
+train,India_000511,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000556,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000560,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000592,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000592,GROUP_BOX,1,D20,0.2663,"719x192px, 26.6% of image",review
+train,India_000659,GROUP_BOX,1,D20,0.1773,"718x128px, 17.7% of image",review
+train,India_000745,GROUP_BOX,2,D40,0.3047,"718x220px, 30.5% of image",review
+train,India_000811,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000811,GROUP_BOX,2,D20,0.2098,"659x165px, 21.0% of image",review
+train,India_000862_aug1,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000862_aug1,OUT_OF_BOUNDS_SUBPIXEL,4,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_000891,GROUP_BOX,1,D20,0.2644,"672x204px, 26.4% of image",review
+train,India_000893,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001094_aug2,OUT_OF_BOUNDS_SUBPIXEL,2,D10,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001133_aug2,OUT_OF_BOUNDS_SUBPIXEL,1,D10,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001141,OUT_OF_BOUNDS_SUBPIXEL,4,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001145,OUT_OF_BOUNDS_SUBPIXEL,4,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001187,GROUP_BOX,1,D20,0.252,"650x201px, 25.2% of image",review
+train,India_001251,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001276,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001401,CROSS_CLASS,3;4,D40;D20,0.9672,IoU 0.967,review: keep/relabel/drop
+train,India_001566_aug1,OUT_OF_BOUNDS_SUBPIXEL,5,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001596,GROUP_BOX,1,D20,0.2407,"650x192px, 24.1% of image",review
+train,India_001630,GROUP_BOX,1,D20,0.247,"660x194px, 24.7% of image",review
+train,India_001657,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_001776,GROUP_BOX,1,D20,0.4882,"705x359px, 48.8% of image",review
+train,India_001888,ORIENT_MISMATCH,1,D00,3.0,D00 box is 3.0x wider than tall (looks transverse),review: D10?
+train,India_001932,GROUP_BOX,2,D20,0.2925,"648x234px, 29.2% of image",review
+train,India_002046,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002069,CROSS_CLASS,1;3,D20;D40,0.9213,IoU 0.921,review: keep/relabel/drop
+train,India_002089,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002099,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002107,GROUP_BOX,2,D20,0.2562,"664x200px, 25.6% of image",review
+train,India_002219,GROUP_BOX,1,D20,0.1824,"666x142px, 18.2% of image",review
+train,India_002301,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002349,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002404_aug1,OUT_OF_BOUNDS_SUBPIXEL,3,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002449,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002553,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002594,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002594,OUT_OF_BOUNDS_SUBPIXEL,3,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002725,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002775,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002777,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002849,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_002973,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003034,GROUP_BOX,1,D20,0.2091,"695x156px, 20.9% of image",review
+train,India_003110,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003168,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003185,GROUP_BOX,1,D20,0.1792,"683x136px, 17.9% of image",review
+train,India_003353,GROUP_BOX,2,D40,0.2514,"716x182px, 25.1% of image",review
+train,India_003378,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003443,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003565,CROSS_CLASS,1;11,D20;D40,0.7327,IoU 0.733,review: keep/relabel/drop
+train,India_003624,OUT_OF_BOUNDS_SUBPIXEL,5,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003632,GROUP_BOX,1,D20,0.4008,"490x424px, 40.1% of image",review
+train,India_003654,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003654,GROUP_BOX,1,D20,0.5434,"706x399px, 54.3% of image",review
+train,India_003951,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_003975,OUT_OF_BOUNDS_SUBPIXEL,5,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004073,ORIENT_MISMATCH,2,D00,3.8413,D00 box is 3.8x wider than tall (looks transverse),review: D10?
+train,India_004297,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004297,GROUP_BOX,2,D20,0.1997,"651x159px, 20.0% of image",review
+train,India_004366,GROUP_BOX,1,D20,0.4242,"411x535px, 42.4% of image",review
+train,India_004398,GROUP_BOX,8,D20,0.3835,"700x284px, 38.3% of image",review
+train,India_004421,GROUP_BOX,1,D20,0.446,"507x456px, 44.6% of image",review
+train,India_004450,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004509,GROUP_BOX,1,D20,0.2721,"675x209px, 27.2% of image",review
+train,India_004512,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004556,CROSS_CLASS,1;2,D40;D20,0.9248,IoU 0.925,review: keep/relabel/drop
+train,India_004612,GROUP_BOX,1,D20,0.4113,"629x339px, 41.1% of image",review
+train,India_004658,GROUP_BOX,1,D20,0.2399,"676x184px, 24.0% of image",review
+train,India_004689,GROUP_BOX,1,D20,0.208,"674x160px, 20.8% of image",review
+train,India_004755,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004815,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_004882,CROSS_CLASS,2;3,D40;D00,0.8936,IoU 0.894,review: keep/relabel/drop
+train,India_005047,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005053,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005123,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005138,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005150,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005163,OUT_OF_BOUNDS_SUBPIXEL,3,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005402,GROUP_BOX,1,D20,0.3724,"702x275px, 37.2% of image",review
+train,India_005412,GROUP_BOX,2,D20,0.4052,"627x335px, 40.5% of image",review
+train,India_005415,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005526,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005526,GROUP_BOX,2,D20,0.4186,"507x428px, 41.9% of image",review
+train,India_005595,GROUP_BOX,1,D20,0.2617,"714x190px, 26.2% of image",review
+train,India_005595,OUT_OF_BOUNDS_SUBPIXEL,4,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005702,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005751,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005755,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005882,GROUP_BOX,5,D20,0.47,"648x376px, 47.0% of image",review
+train,India_005921,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_005921,GROUP_BOX,1,D20,0.422,"516x424px, 42.2% of image",review
+train,India_006014,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006087,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006108,GROUP_BOX,1,D20,0.1994,"713x145px, 19.9% of image",review
+train,India_006165_aug2,OUT_OF_BOUNDS_SUBPIXEL,1,D10,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006229,GROUP_BOX,1,D20,0.2822,"717x204px, 28.2% of image",review
+train,India_006401,OUT_OF_BOUNDS_SUBPIXEL,5,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006619_aug1,OUT_OF_BOUNDS_SUBPIXEL,4,D10,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006619_aug2,OUT_OF_BOUNDS_SUBPIXEL,3,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006619_aug2,OUT_OF_BOUNDS_SUBPIXEL,5,D10,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006640,CROSS_CLASS,2;5,D40;D20,0.9544,IoU 0.954,review: keep/relabel/drop
+train,India_006668,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006967,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006967_aug2,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_006973,OUT_OF_BOUNDS_SUBPIXEL,5,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007116_aug1,OUT_OF_BOUNDS_SUBPIXEL,2,D10,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007132_aug2,OUT_OF_BOUNDS_SUBPIXEL,1,D10,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007189,CROSS_CLASS,2;5,D00;D40,0.709,IoU 0.709,review: keep/relabel/drop
+train,India_007189,CROSS_CLASS,3;4,D00;D40,0.7583,IoU 0.758,review: keep/relabel/drop
+train,India_007189_aug1,CROSS_CLASS,2;5,D00;D40,0.7106,IoU 0.711,review: keep/relabel/drop
+train,India_007189_aug1,CROSS_CLASS,3;4,D00;D40,0.7585,IoU 0.758,review: keep/relabel/drop
+train,India_007189_aug2,CROSS_CLASS,2;5,D00;D40,0.7109,IoU 0.711,review: keep/relabel/drop
+train,India_007189_aug2,CROSS_CLASS,3;4,D00;D40,0.7585,IoU 0.758,review: keep/relabel/drop
+train,India_007279,GROUP_BOX,1,D20,0.2068,"710x151px, 20.7% of image",review
+train,India_007329,ORIENT_MISMATCH,2,D00,3.2,D00 box is 3.2x wider than tall (looks transverse),review: D10?
+train,India_007329_aug2,ORIENT_MISMATCH,2,D00,3.1753,D00 box is 3.2x wider than tall (looks transverse),review: D10?
+train,India_007359,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007420,OUT_OF_BOUNDS_SUBPIXEL,3,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007513,GROUP_BOX,1,D20,0.4549,"591x399px, 45.5% of image",review
+train,India_007555,GROUP_BOX,1,D20,0.2399,"658x189px, 24.0% of image",review
+train,India_007565,GROUP_BOX,1,D20,0.4814,"597x418px, 48.1% of image",review
+train,India_007618,OUT_OF_BOUNDS_SUBPIXEL,3,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007718,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_007740,GROUP_BOX,1,D20,0.1967,"718x142px, 19.7% of image",review
+train,India_007997,GROUP_BOX,1,D20,0.5496,"629x453px, 55.0% of image",review
+train,India_008043,OUT_OF_BOUNDS_SUBPIXEL,3,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008090,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008105,GROUP_BOX,5,D20,0.2942,"716x213px, 29.4% of image",review
+train,India_008139,GROUP_BOX,1,D20,0.2849,"710x208px, 28.5% of image",review
+train,India_008285,OUT_OF_BOUNDS_SUBPIXEL,3,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008297,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008304,OUT_OF_BOUNDS_SUBPIXEL,3,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008333,OUT_OF_BOUNDS_SUBPIXEL,2,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008425,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008670,GROUP_BOX,3,D40,0.2293,"695x171px, 22.9% of image",review
+train,India_008703,OUT_OF_BOUNDS_SUBPIXEL,3,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008798,GROUP_BOX,1,D20,0.1989,"674x153px, 19.9% of image",review
+train,India_008800,GROUP_BOX,1,D20,0.224,"708x164px, 22.4% of image",review
+train,India_008801_aug2,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008940,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_008952,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009009,GROUP_BOX,7,D20,0.2693,"691x202px, 26.9% of image",review
+train,India_009039,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009039,GROUP_BOX,1,D20,0.222,"685x168px, 22.2% of image",review
+train,India_009097,OUT_OF_BOUNDS_SUBPIXEL,6,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009159,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009171,CROSS_CLASS,1;8,D20;D40,0.8961,IoU 0.896,review: keep/relabel/drop
+train,India_009184,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009213,ORIENT_MISMATCH,1,D00,3.4595,D00 box is 3.5x wider than tall (looks transverse),review: D10?
+train,India_009268,OUT_OF_BOUNDS_SUBPIXEL,4,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009269,OUT_OF_BOUNDS_SUBPIXEL,3,D00,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009303,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009304,GROUP_BOX,1,D20,0.2481,"684x188px, 24.8% of image",review
+train,India_009318,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009406,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009421,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009439,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+train,India_009691,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_000384,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_000575,DOUBLED_ANNOTATION,1;2,D40;D40,0.5907,line 2 repeats line 1 (IoU 0.59),auto: merge
+val,India_000576,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+val,India_000914,GROUP_BOX,7,D20,0.2714,"670x210px, 27.1% of image",review
+val,India_001175,GROUP_BOX,1,D20,0.2175,"709x159px, 21.7% of image",review
+val,India_001230,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_001230,OUT_OF_BOUNDS_SUBPIXEL,3,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_001236,ORIENT_MISMATCH,3,D00,3.218,D00 box is 3.2x wider than tall (looks transverse),review: D10?
+val,India_001314,GROUP_BOX,1,D20,0.4606,"667x358px, 46.1% of image",review
+val,India_001773,GROUP_BOX,1,D20,0.23,"655x182px, 23.0% of image",review
+val,India_003231,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_004511,CROSS_CLASS,1;3,D20;D40,0.9073,IoU 0.907,review: keep/relabel/drop
+val,India_004914,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+val,India_004982,GROUP_BOX,1,D20,0.3608,"654x286px, 36.1% of image",review
+val,India_005016,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_005135,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_005245,GROUP_BOX,6,D20,0.4923,"703x363px, 49.2% of image",review
+val,India_005619,GROUP_BOX,1,D20,0.2024,"664x158px, 20.2% of image",review
+val,India_006238,OUT_OF_BOUNDS_SUBPIXEL,3,D20,0.0004,exceeds image by 0.000px,auto: clip
+val,India_006239,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_006250,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_006316,CROSS_CLASS,1;2,D20;D40,0.9452,IoU 0.945,review: keep/relabel/drop
+val,India_007153,OUT_OF_BOUNDS_SUBPIXEL,2,D10,0.0004,exceeds image by 0.000px,auto: clip
+val,India_007616,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+val,India_007817,ORIENT_MISMATCH,1,D00,4.0256,D00 box is 4.0x wider than tall (looks transverse),review: D10?
+val,India_007817,GROUP_BOX,2,D20,0.3109,"707x228px, 31.1% of image",review
+val,India_007824,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+val,India_008017,CROSS_CLASS,2;5,D00;D40,0.939,IoU 0.939,review: keep/relabel/drop
+val,India_008597,GROUP_BOX,1,D20,0.6681,"704x492px, 66.8% of image",review
+val,India_008636,GROUP_BOX,1,D20,0.4742,"601x409px, 47.4% of image",review
+val,India_009294,GROUP_BOX,1,D20,0.5925,"662x464px, 59.3% of image",review
+val,India_009376,GROUP_BOX,3,D20,0.1823,"680x139px, 18.2% of image",review
+val,India_009628,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_000285,GROUP_BOX,1,D20,0.127,"686x96px, 12.7% of image",review
+test,India_000466,GROUP_BOX,1,D20,0.4425,"632x363px, 44.3% of image",review
+test,India_001037,CROSS_CLASS,2;3,D20;D40,0.7743,IoU 0.774,review: keep/relabel/drop
+test,India_001321,GROUP_BOX,1,D20,0.296,"717x214px, 29.6% of image",review
+test,India_001611,GROUP_BOX,1,D20,0.2557,"666x199px, 25.6% of image",review
+test,India_001659,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_001679,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_002207,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_002207,GROUP_BOX,2,D20,0.2617,"649x209px, 26.2% of image",review
+test,India_002262,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_002262,GROUP_BOX,1,D20,0.2413,"669x187px, 24.1% of image",review
+test,India_002480,GROUP_BOX,2,D20,0.2377,"677x182px, 23.8% of image",review
+test,India_002689,GROUP_BOX,1,D20,0.2532,"702x187px, 25.3% of image",review
+test,India_003312,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_003941,CROSS_CLASS,3;4,D40;D00,0.9203,IoU 0.920,review: keep/relabel/drop
+test,India_003941,CROSS_CLASS,5;6,D00;D40,0.9114,IoU 0.911,review: keep/relabel/drop
+test,India_003943,OUT_OF_BOUNDS_SUBPIXEL,3,D00,0.0004,exceeds image by 0.000px,auto: clip
+test,India_004293,OUT_OF_BOUNDS_SUBPIXEL,2,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_004293,GROUP_BOX,2,D20,0.3228,"712x235px, 32.3% of image",review
+test,India_004430,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+test,India_004965,GROUP_BOX,1,D20,0.2233,"689x168px, 22.3% of image",review
+test,India_005210,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_005446,GROUP_BOX,1,D40,0.331,"709x242px, 33.1% of image",review
+test,India_006433,OUT_OF_BOUNDS_SUBPIXEL,7,D40,0.0004,exceeds image by 0.000px,auto: clip
+test,India_006491,OUT_OF_BOUNDS_SUBPIXEL,1,D20,0.0004,exceeds image by 0.000px,auto: clip
+test,India_006595,CROSS_CLASS,2;3,D40;D00,0.8744,IoU 0.874,review: keep/relabel/drop
+test,India_006787,GROUP_BOX,5,D20,0.3476,"715x252px, 34.8% of image",review
+test,India_007342,CROSS_CLASS,3;4,D00;D40,0.8601,IoU 0.860,review: keep/relabel/drop
+test,India_007362,GROUP_BOX,6,D20,0.2785,"694x208px, 27.8% of image",review
+test,India_007810,OUT_OF_BOUNDS_SUBPIXEL,2,D40,0.0004,exceeds image by 0.000px,auto: clip
+test,India_008186,GROUP_BOX,1,D20,0.2546,"702x188px, 25.5% of image",review
+test,India_008355,OUT_OF_BOUNDS_SUBPIXEL,1,D00,0.0004,exceeds image by 0.000px,auto: clip
+test,India_008821,OUT_OF_BOUNDS_SUBPIXEL,1,D40,0.0004,exceeds image by 0.000px,auto: clip
+test,India_008982,GROUP_BOX,1,D20,0.5764,"651x459px, 57.6% of image",review
+test,India_009068,GROUP_BOX,1,D20,0.2349,"669x182px, 23.5% of image",review
+test,India_009272,GROUP_BOX,4,D20,0.4189,"567x383px, 41.9% of image",review
+test,India_009436,OUT_OF_BOUNDS_SUBPIXEL,3,D40,0.0004,exceeds image by 0.000px,auto: clip
+test,India_009449,ORIENT_MISMATCH,3,D00,3.8684,D00 box is 3.9x wider than tall (looks transverse),review: D10?
+test,India_009750,GROUP_BOX,1,D20,0.3675,"648x294px, 36.7% of image",review
+train,India_000043,PAINT_IN_POTHOLE,7,D40,0.152,15% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000052,PAINT_IN_POTHOLE,4,D40,0.1341,13% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000103,PAINT_IN_POTHOLE,1,D40,0.1282,13% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000115,PAINT_IN_POTHOLE,2,D40,0.2471,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000115_aug1,PAINT_IN_POTHOLE,2,D40,0.5152,52% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000383,PAINT_IN_POTHOLE,1,D40,0.2793,28% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000383,PAINT_IN_POTHOLE,3,D40,0.2376,24% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000383,PAINT_IN_POTHOLE,4,D40,0.1258,13% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000383,PAINT_IN_POTHOLE,6,D40,0.4903,49% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000392,PAINT_IN_POTHOLE,1,D40,0.7106,71% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000448,PAINT_IN_POTHOLE,1,D40,0.1169,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000448,PAINT_IN_POTHOLE,3,D40,0.3304,33% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000470,PAINT_IN_POTHOLE,1,D40,0.4468,45% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000470,PAINT_IN_POTHOLE,6,D40,0.1602,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000595,PAINT_IN_POTHOLE,3,D40,0.2235,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000669,PAINT_IN_POTHOLE,4,D40,0.1149,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000685,PAINT_IN_POTHOLE,1,D40,0.2243,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000685,PAINT_IN_POTHOLE,2,D40,0.1518,15% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000724,PAINT_IN_POTHOLE,1,D40,0.2052,21% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000797,PAINT_IN_POTHOLE,1,D40,0.2071,21% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000822,PAINT_IN_POTHOLE,2,D40,0.3987,40% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000855,PAINT_IN_POTHOLE,4,D40,0.3032,30% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000935,PAINT_IN_POTHOLE,1,D40,0.2211,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000944,PAINT_IN_POTHOLE,2,D40,0.2849,28% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000994,PAINT_IN_POTHOLE,4,D40,0.8409,84% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000994,PAINT_IN_POTHOLE,5,D40,0.3761,38% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000994,PAINT_IN_POTHOLE,6,D40,0.4475,45% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000994,PAINT_IN_POTHOLE,8,D40,0.5452,55% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000996,PAINT_IN_POTHOLE,3,D40,0.2254,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001056,PAINT_IN_POTHOLE,2,D40,0.2606,26% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001056,PAINT_IN_POTHOLE,3,D40,0.6357,64% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001122,PAINT_IN_POTHOLE,3,D40,0.229,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001145,PAINT_IN_POTHOLE,8,D40,0.1244,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001145,PAINT_IN_POTHOLE,9,D40,0.12,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001176,PAINT_IN_POTHOLE,1,D40,0.1101,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001180,PAINT_IN_POTHOLE,1,D40,0.3185,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001266_aug2,PAINT_IN_POTHOLE,2,D40,0.3864,39% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001294,PAINT_IN_POTHOLE,2,D40,0.3699,37% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001294,PAINT_IN_POTHOLE,3,D40,0.1406,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001385,PAINT_IN_POTHOLE,4,D40,0.3189,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001388,PAINT_IN_POTHOLE,2,D40,0.1749,17% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001465,PAINT_IN_POTHOLE,2,D40,0.1108,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001465,PAINT_IN_POTHOLE,3,D40,0.1558,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001491,PAINT_IN_POTHOLE,2,D40,0.3932,39% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001507,PAINT_IN_POTHOLE,2,D40,0.1431,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001553,PAINT_IN_POTHOLE,1,D40,0.6733,67% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001596,PAINT_IN_POTHOLE,6,D40,0.3206,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001736,PAINT_IN_POTHOLE,6,D40,0.3793,38% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001787,PAINT_IN_POTHOLE,2,D40,0.6277,63% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001821,PAINT_IN_POTHOLE,3,D40,0.5244,52% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001888,PAINT_IN_POTHOLE,6,D40,0.2729,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001890,PAINT_IN_POTHOLE,3,D40,0.1973,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001904,PAINT_IN_POTHOLE,2,D40,0.4061,41% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_001977,PAINT_IN_POTHOLE,1,D40,0.1378,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002047,PAINT_IN_POTHOLE,1,D40,0.1053,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002119,PAINT_IN_POTHOLE,1,D40,0.1384,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002124,PAINT_IN_POTHOLE,3,D40,0.1703,17% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002124,PAINT_IN_POTHOLE,4,D40,0.3864,39% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002319,PAINT_IN_POTHOLE,1,D40,0.5427,54% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002404,PAINT_IN_POTHOLE,1,D40,0.1127,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002404,PAINT_IN_POTHOLE,2,D40,0.3236,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002404,PAINT_IN_POTHOLE,6,D40,0.1307,13% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002404_aug2,PAINT_IN_POTHOLE,1,D40,0.1541,15% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002404_aug2,PAINT_IN_POTHOLE,2,D40,0.3875,39% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002404_aug2,PAINT_IN_POTHOLE,6,D40,0.163,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002496,PAINT_IN_POTHOLE,3,D40,0.3661,37% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002499,PAINT_IN_POTHOLE,2,D40,0.6226,62% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002516,PAINT_IN_POTHOLE,1,D40,0.2916,29% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002667,PAINT_IN_POTHOLE,1,D40,0.1174,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002793,PAINT_IN_POTHOLE,5,D40,0.1304,13% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002795,PAINT_IN_POTHOLE,3,D40,0.1373,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002832,PAINT_IN_POTHOLE,2,D40,0.172,17% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002875,PAINT_IN_POTHOLE,1,D40,0.1225,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002877,PAINT_IN_POTHOLE,5,D40,0.3575,36% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002972,PAINT_IN_POTHOLE,1,D40,0.1204,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002972,PAINT_IN_POTHOLE,2,D40,0.1447,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002972,PAINT_IN_POTHOLE,4,D40,0.147,15% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_002972,PAINT_IN_POTHOLE,6,D40,0.6772,68% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003006,PAINT_IN_POTHOLE,1,D40,0.5358,54% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003085,PAINT_IN_POTHOLE,2,D40,0.7782,78% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003150,PAINT_IN_POTHOLE,2,D40,0.274,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003161,PAINT_IN_POTHOLE,1,D40,0.1572,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003168,PAINT_IN_POTHOLE,2,D40,0.2571,26% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003214,PAINT_IN_POTHOLE,2,D40,0.4304,43% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003262,PAINT_IN_POTHOLE,1,D40,0.4896,49% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003262,PAINT_IN_POTHOLE,4,D40,0.6154,62% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003278,PAINT_IN_POTHOLE,1,D40,0.1606,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003323,PAINT_IN_POTHOLE,3,D40,0.1701,17% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003365,PAINT_IN_POTHOLE,4,D40,0.1379,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003365,PAINT_IN_POTHOLE,6,D40,0.3401,34% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003373,PAINT_IN_POTHOLE,1,D40,0.5171,52% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003411,PAINT_IN_POTHOLE,2,D40,0.2011,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003411,PAINT_IN_POTHOLE,4,D40,0.2289,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003411,PAINT_IN_POTHOLE,7,D40,0.507,51% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003411,PAINT_IN_POTHOLE,8,D40,0.7441,74% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003412,PAINT_IN_POTHOLE,2,D40,0.2882,29% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003433,PAINT_IN_POTHOLE,3,D40,0.1897,19% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003561,PAINT_IN_POTHOLE,1,D40,0.109,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003697,PAINT_IN_POTHOLE,2,D40,0.2346,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003806,PAINT_IN_POTHOLE,2,D40,0.1685,17% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003878,PAINT_IN_POTHOLE,2,D40,0.7156,72% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003878,PAINT_IN_POTHOLE,3,D40,0.5888,59% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003925,PAINT_IN_POTHOLE,2,D40,0.6586,66% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003925,PAINT_IN_POTHOLE,3,D40,0.3122,31% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003975,PAINT_IN_POTHOLE,1,D40,0.1223,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_003980,PAINT_IN_POTHOLE,1,D40,0.3703,37% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004178,PAINT_IN_POTHOLE,1,D40,0.9188,92% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004185,PAINT_IN_POTHOLE,1,D40,0.251,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004285,PAINT_IN_POTHOLE,3,D40,0.3839,38% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004321,PAINT_IN_POTHOLE,1,D40,0.8887,89% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004321,PAINT_IN_POTHOLE,2,D40,0.1826,18% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004321,PAINT_IN_POTHOLE,5,D40,0.2469,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004345,PAINT_IN_POTHOLE,4,D40,0.1167,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004345,PAINT_IN_POTHOLE,5,D40,0.2304,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004434,PAINT_IN_POTHOLE,6,D40,0.1172,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004449,PAINT_IN_POTHOLE,1,D40,0.1048,10% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004542,PAINT_IN_POTHOLE,2,D40,0.2561,26% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004542,PAINT_IN_POTHOLE,4,D40,0.5997,60% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004586,PAINT_IN_POTHOLE,3,D40,0.6698,67% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004755,PAINT_IN_POTHOLE,5,D40,0.2604,26% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004755,PAINT_IN_POTHOLE,6,D40,0.2468,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004837,PAINT_IN_POTHOLE,1,D40,0.9025,90% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004863,PAINT_IN_POTHOLE,1,D40,0.4684,47% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004899,PAINT_IN_POTHOLE,1,D40,0.1821,18% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004908,PAINT_IN_POTHOLE,1,D40,0.2981,30% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004984,PAINT_IN_POTHOLE,2,D40,0.7127,71% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_004984,PAINT_IN_POTHOLE,4,D40,0.143,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005122,PAINT_IN_POTHOLE,3,D40,0.1378,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005260,PAINT_IN_POTHOLE,1,D40,0.3335,33% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005260,PAINT_IN_POTHOLE,2,D40,0.4613,46% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005350,PAINT_IN_POTHOLE,3,D40,0.4919,49% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005420,PAINT_IN_POTHOLE,4,D40,0.4011,40% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005455,PAINT_IN_POTHOLE,1,D40,0.4251,43% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005455,PAINT_IN_POTHOLE,3,D40,0.1438,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005472,PAINT_IN_POTHOLE,1,D40,0.7143,71% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005472,PAINT_IN_POTHOLE,2,D40,0.52,52% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005510,PAINT_IN_POTHOLE,1,D40,0.2472,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005550,PAINT_IN_POTHOLE,5,D40,0.1648,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005595,PAINT_IN_POTHOLE,5,D40,0.1283,13% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005643,PAINT_IN_POTHOLE,1,D40,0.2179,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005656,PAINT_IN_POTHOLE,1,D40,0.2419,24% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005656,PAINT_IN_POTHOLE,2,D40,0.9889,99% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005656,PAINT_IN_POTHOLE,4,D40,0.3175,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005743,PAINT_IN_POTHOLE,4,D40,0.1208,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_005900,PAINT_IN_POTHOLE,2,D40,0.3667,37% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006045,PAINT_IN_POTHOLE,4,D40,0.1832,18% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006103,PAINT_IN_POTHOLE,1,D40,0.2735,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006117,PAINT_IN_POTHOLE,1,D40,0.1958,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006212,PAINT_IN_POTHOLE,2,D40,0.4594,46% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006212,PAINT_IN_POTHOLE,3,D40,0.2445,24% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006212,PAINT_IN_POTHOLE,4,D40,0.9246,92% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006368,PAINT_IN_POTHOLE,5,D40,0.1726,17% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006368,PAINT_IN_POTHOLE,6,D40,0.3488,35% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006378,PAINT_IN_POTHOLE,3,D40,0.271,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006411,PAINT_IN_POTHOLE,2,D40,0.109,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006465,PAINT_IN_POTHOLE,6,D40,0.3511,35% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006619_aug1,PAINT_IN_POTHOLE,2,D40,0.4364,44% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006619_aug2,PAINT_IN_POTHOLE,2,D40,0.3556,36% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006707,PAINT_IN_POTHOLE,4,D40,0.1206,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006707,PAINT_IN_POTHOLE,5,D40,0.5501,55% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006707,PAINT_IN_POTHOLE,6,D40,0.8385,84% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006710,PAINT_IN_POTHOLE,1,D40,0.3517,35% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006710,PAINT_IN_POTHOLE,2,D40,0.9833,98% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006739,PAINT_IN_POTHOLE,2,D40,0.2218,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006767,PAINT_IN_POTHOLE,3,D40,0.6914,69% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006767,PAINT_IN_POTHOLE,5,D40,0.1554,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006767_aug1,PAINT_IN_POTHOLE,3,D40,0.6832,68% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006767_aug1,PAINT_IN_POTHOLE,5,D40,0.1397,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006767_aug2,PAINT_IN_POTHOLE,3,D40,0.5066,51% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006768,PAINT_IN_POTHOLE,1,D40,0.1977,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006768,PAINT_IN_POTHOLE,2,D40,0.8812,88% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006768,PAINT_IN_POTHOLE,3,D40,0.9706,97% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006768,PAINT_IN_POTHOLE,4,D40,0.5601,56% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006873,PAINT_IN_POTHOLE,1,D40,0.1903,19% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006910,PAINT_IN_POTHOLE,1,D40,0.1821,18% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006912,PAINT_IN_POTHOLE,2,D40,0.4734,47% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006995,PAINT_IN_POTHOLE,3,D40,0.2085,21% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_006998,PAINT_IN_POTHOLE,1,D40,0.1539,15% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007002,PAINT_IN_POTHOLE,4,D40,0.2141,21% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007071,PAINT_IN_POTHOLE,6,D40,0.272,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007113,PAINT_IN_POTHOLE,1,D40,0.1122,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007147,PAINT_IN_POTHOLE,2,D40,0.9805,98% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007147,PAINT_IN_POTHOLE,3,D40,0.6121,61% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007147,PAINT_IN_POTHOLE,4,D40,0.7707,77% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007147,PAINT_IN_POTHOLE,5,D40,0.2313,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007147,PAINT_IN_POTHOLE,6,D40,0.635,63% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007168,PAINT_IN_POTHOLE,2,D40,0.1596,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007259,PAINT_IN_POTHOLE,2,D40,0.287,29% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007299,PAINT_IN_POTHOLE,2,D40,0.4281,43% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007308,PAINT_IN_POTHOLE,5,D40,0.3092,31% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007329,PAINT_IN_POTHOLE,3,D40,0.1818,18% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007329,PAINT_IN_POTHOLE,4,D40,0.2033,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007329_aug1,PAINT_IN_POTHOLE,3,D40,0.6756,68% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007329_aug1,PAINT_IN_POTHOLE,4,D40,0.7804,78% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007329_aug2,PAINT_IN_POTHOLE,3,D40,0.3501,35% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007329_aug2,PAINT_IN_POTHOLE,4,D40,0.4892,49% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007418,PAINT_IN_POTHOLE,3,D40,0.1355,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007420,PAINT_IN_POTHOLE,2,D40,0.1045,10% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007420,PAINT_IN_POTHOLE,4,D40,0.3033,30% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007464,PAINT_IN_POTHOLE,1,D40,0.2334,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007637_aug1,PAINT_IN_POTHOLE,4,D40,0.2528,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007637_aug1,PAINT_IN_POTHOLE,5,D40,0.3122,31% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007651,PAINT_IN_POTHOLE,2,D40,0.2486,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007745,PAINT_IN_POTHOLE,4,D40,0.1432,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007766,PAINT_IN_POTHOLE,3,D40,0.1458,15% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007766,PAINT_IN_POTHOLE,4,D40,0.8831,88% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007766,PAINT_IN_POTHOLE,6,D40,0.3632,36% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007766,PAINT_IN_POTHOLE,7,D40,0.7536,75% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007766,PAINT_IN_POTHOLE,8,D40,0.9002,90% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007806,PAINT_IN_POTHOLE,2,D40,0.1989,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007861,PAINT_IN_POTHOLE,4,D40,0.168,17% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007863,PAINT_IN_POTHOLE,3,D40,0.5009,50% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007893,PAINT_IN_POTHOLE,2,D40,0.379,38% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007991,PAINT_IN_POTHOLE,1,D40,0.2313,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_007991,PAINT_IN_POTHOLE,2,D40,0.4912,49% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008022,PAINT_IN_POTHOLE,7,D40,0.3456,35% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008025,PAINT_IN_POTHOLE,1,D40,0.3186,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008027,PAINT_IN_POTHOLE,2,D40,0.2952,30% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008029,PAINT_IN_POTHOLE,2,D40,0.3835,38% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008094,PAINT_IN_POTHOLE,5,D40,0.1415,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008099,PAINT_IN_POTHOLE,1,D40,0.5243,52% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008183,PAINT_IN_POTHOLE,3,D40,0.1388,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008183,PAINT_IN_POTHOLE,5,D40,0.3946,39% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008241,PAINT_IN_POTHOLE,3,D40,0.2553,26% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008282,PAINT_IN_POTHOLE,1,D40,0.2975,30% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008367,PAINT_IN_POTHOLE,2,D40,0.1282,13% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008367,PAINT_IN_POTHOLE,3,D40,0.4709,47% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008386,PAINT_IN_POTHOLE,4,D40,0.3522,35% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008682,PAINT_IN_POTHOLE,4,D40,0.2678,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008728,PAINT_IN_POTHOLE,3,D40,0.1154,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008728,PAINT_IN_POTHOLE,4,D40,0.1149,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008852,PAINT_IN_POTHOLE,3,D40,0.2401,24% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008881,PAINT_IN_POTHOLE,3,D40,0.1285,13% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008881_aug1,PAINT_IN_POTHOLE,1,D40,0.5374,54% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008881_aug1,PAINT_IN_POTHOLE,2,D40,0.8502,85% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008881_aug1,PAINT_IN_POTHOLE,3,D40,0.9979,100% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008881_aug1,PAINT_IN_POTHOLE,4,D40,0.4998,50% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008944,PAINT_IN_POTHOLE,1,D40,0.1977,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008957,PAINT_IN_POTHOLE,4,D40,0.1267,13% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_008984,PAINT_IN_POTHOLE,1,D40,0.1831,18% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009009,PAINT_IN_POTHOLE,6,D40,0.2736,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009171,PAINT_IN_POTHOLE,3,D40,0.1064,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009279,PAINT_IN_POTHOLE,2,D40,0.3266,33% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009337_aug2,PAINT_IN_POTHOLE,2,D40,0.6053,61% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009381,PAINT_IN_POTHOLE,2,D40,0.5407,54% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009441,PAINT_IN_POTHOLE,2,D40,0.3156,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009478,PAINT_IN_POTHOLE,2,D40,0.1094,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009517,PAINT_IN_POTHOLE,2,D40,0.816,82% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009605,PAINT_IN_POTHOLE,2,D40,0.5277,53% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009667,PAINT_IN_POTHOLE,1,D40,0.1387,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009735,PAINT_IN_POTHOLE,2,D40,0.2598,26% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009785,PAINT_IN_POTHOLE,1,D40,0.4162,42% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009792,PAINT_IN_POTHOLE,3,D40,0.4224,42% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_009841,PAINT_IN_POTHOLE,2,D40,0.2548,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_000067,PAINT_IN_POTHOLE,2,D40,0.3883,39% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_000914,PAINT_IN_POTHOLE,3,D40,0.1527,15% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001271,PAINT_IN_POTHOLE,1,D40,0.2096,21% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001381,PAINT_IN_POTHOLE,1,D40,0.1366,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001381,PAINT_IN_POTHOLE,5,D40,0.173,17% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001381,PAINT_IN_POTHOLE,6,D40,0.2466,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001381,PAINT_IN_POTHOLE,9,D40,0.2475,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001381,PAINT_IN_POTHOLE,10,D40,0.7072,71% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001588,PAINT_IN_POTHOLE,7,D40,0.3876,39% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001687,PAINT_IN_POTHOLE,1,D40,0.2204,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001737,PAINT_IN_POTHOLE,2,D40,0.7317,73% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001817,PAINT_IN_POTHOLE,3,D40,0.3039,30% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001852,PAINT_IN_POTHOLE,1,D40,0.268,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_001852,PAINT_IN_POTHOLE,3,D40,0.6205,62% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_002523,PAINT_IN_POTHOLE,3,D40,0.2166,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_002678,PAINT_IN_POTHOLE,2,D40,0.5098,51% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_002772,PAINT_IN_POTHOLE,5,D40,0.303,30% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_002804,PAINT_IN_POTHOLE,2,D40,0.2488,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003018,PAINT_IN_POTHOLE,3,D40,0.3151,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003048,PAINT_IN_POTHOLE,1,D40,0.1136,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003056,PAINT_IN_POTHOLE,1,D40,0.2782,28% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003056,PAINT_IN_POTHOLE,2,D40,0.4974,50% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003056,PAINT_IN_POTHOLE,6,D40,0.2889,29% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003103,PAINT_IN_POTHOLE,5,D40,0.1602,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003152,PAINT_IN_POTHOLE,2,D40,0.3718,37% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003231,PAINT_IN_POTHOLE,3,D40,0.5243,52% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003362,PAINT_IN_POTHOLE,2,D40,0.1411,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003424,PAINT_IN_POTHOLE,4,D40,0.2852,29% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003490,PAINT_IN_POTHOLE,1,D40,0.1187,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003567,PAINT_IN_POTHOLE,1,D40,0.7017,70% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003567,PAINT_IN_POTHOLE,2,D40,0.3939,39% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003567,PAINT_IN_POTHOLE,4,D40,0.9468,95% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003879,PAINT_IN_POTHOLE,1,D40,0.2806,28% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_003879,PAINT_IN_POTHOLE,2,D40,0.2903,29% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_004342,PAINT_IN_POTHOLE,2,D40,0.4962,50% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_004633,PAINT_IN_POTHOLE,1,D40,0.1224,12% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_004639,PAINT_IN_POTHOLE,3,D40,0.1765,18% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_004686,PAINT_IN_POTHOLE,3,D40,0.5835,58% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_004710,PAINT_IN_POTHOLE,1,D40,0.2257,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_004719,PAINT_IN_POTHOLE,2,D40,0.2261,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_004719,PAINT_IN_POTHOLE,3,D40,0.6636,66% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_005016,PAINT_IN_POTHOLE,4,D40,0.5156,52% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_006536,PAINT_IN_POTHOLE,2,D40,0.2063,21% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_006536,PAINT_IN_POTHOLE,3,D40,0.2624,26% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_006945,PAINT_IN_POTHOLE,1,D40,0.3243,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_007101,PAINT_IN_POTHOLE,2,D40,0.1064,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_007852,PAINT_IN_POTHOLE,4,D40,0.3764,38% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_008597,PAINT_IN_POTHOLE,2,D40,0.2811,28% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_008597,PAINT_IN_POTHOLE,3,D40,0.191,19% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_008597,PAINT_IN_POTHOLE,4,D40,0.1026,10% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_008597,PAINT_IN_POTHOLE,8,D40,0.3496,35% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_008636,PAINT_IN_POTHOLE,4,D40,0.9214,92% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_009148,PAINT_IN_POTHOLE,1,D40,0.201,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_009148,PAINT_IN_POTHOLE,5,D40,0.1451,15% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_009638,PAINT_IN_POTHOLE,2,D40,0.2737,27% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_009656,PAINT_IN_POTHOLE,2,D40,0.3217,32% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+val,India_009656,PAINT_IN_POTHOLE,3,D40,0.2313,23% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_000352,PAINT_IN_POTHOLE,4,D40,0.6466,65% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_000361,PAINT_IN_POTHOLE,4,D40,0.2156,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_000705,PAINT_IN_POTHOLE,2,D40,0.1059,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_001156,PAINT_IN_POTHOLE,4,D40,0.1602,16% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_002376,PAINT_IN_POTHOLE,2,D40,0.4974,50% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_002376,PAINT_IN_POTHOLE,3,D40,0.8568,86% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_002376,PAINT_IN_POTHOLE,4,D40,0.3666,37% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_003384,PAINT_IN_POTHOLE,4,D40,0.5409,54% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_003384,PAINT_IN_POTHOLE,6,D40,0.7676,77% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_003973,PAINT_IN_POTHOLE,2,D40,0.3134,31% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_004029,PAINT_IN_POTHOLE,2,D40,0.1495,15% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_004340,PAINT_IN_POTHOLE,3,D40,0.2542,25% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_004657,PAINT_IN_POTHOLE,1,D40,0.1105,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_004705,PAINT_IN_POTHOLE,1,D40,0.723,72% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_005067,PAINT_IN_POTHOLE,1,D40,0.344,34% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_005343,PAINT_IN_POTHOLE,2,D40,0.1418,14% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_005938,PAINT_IN_POTHOLE,2,D40,0.6132,61% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_006004,PAINT_IN_POTHOLE,1,D40,0.3805,38% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_006322,PAINT_IN_POTHOLE,2,D40,0.4262,43% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_006433,PAINT_IN_POTHOLE,4,D40,0.2418,24% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_006938,PAINT_IN_POTHOLE,1,D40,0.2201,22% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_006977,PAINT_IN_POTHOLE,2,D40,0.1678,17% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_006977,PAINT_IN_POTHOLE,3,D40,0.214,21% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_006977,PAINT_IN_POTHOLE,6,D40,0.1025,10% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007066,PAINT_IN_POTHOLE,2,D40,0.4359,44% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007066,PAINT_IN_POTHOLE,3,D40,0.8187,82% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007123,PAINT_IN_POTHOLE,1,D40,0.3145,31% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007123,PAINT_IN_POTHOLE,2,D40,0.4508,45% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007644,PAINT_IN_POTHOLE,4,D40,0.4849,48% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007672,PAINT_IN_POTHOLE,1,D40,0.102,10% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007749,PAINT_IN_POTHOLE,5,D40,0.1066,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007749,PAINT_IN_POTHOLE,6,D40,0.545,54% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_007900,PAINT_IN_POTHOLE,2,D40,0.3584,36% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_008233,PAINT_IN_POTHOLE,3,D40,0.2946,29% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_008317,PAINT_IN_POTHOLE,2,D40,0.3033,30% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_008317,PAINT_IN_POTHOLE,3,D40,0.3126,31% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_008317,PAINT_IN_POTHOLE,4,D40,0.3272,33% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_008389,PAINT_IN_POTHOLE,1,D40,0.2008,20% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_008639,PAINT_IN_POTHOLE,2,D40,0.6165,62% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_008639,PAINT_IN_POTHOLE,3,D40,0.3663,37% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_008639,PAINT_IN_POTHOLE,4,D40,0.8191,82% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_009173,PAINT_IN_POTHOLE,2,D40,0.3004,30% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_009436,PAINT_IN_POTHOLE,6,D40,0.2933,29% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_009458,PAINT_IN_POTHOLE,1,D40,0.1106,11% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_009586,PAINT_IN_POTHOLE,3,D40,0.2422,24% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+test,India_009794,PAINT_IN_POTHOLE,1,D40,0.3069,31% of the D40 box is bright paint-like pixels (lane line / crossing?),review: drop or relabel
+train,India_000011,LOOSE_BOX,1,D00,4.116,looseness 4.12 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_000316,LOOSE_BOX,1,D40,8.759,looseness 8.76 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_000383,LOOSE_BOX,3,D40,7.205,looseness 7.20 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_000472,LOOSE_BOX,3,D40,19.608,looseness 19.61 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_000472,LOOSE_BOX,4,D40,15.714,looseness 15.71 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_000537,LOOSE_BOX,2,D40,10.366,looseness 10.37 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_000609,LOOSE_BOX,2,D00,4.385,looseness 4.38 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_000848,LOOSE_BOX,3,D20,5.968,looseness 5.97 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_000994,LOOSE_BOX,1,D20,3.127,looseness 3.13 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_001004,LOOSE_BOX,7,D00,4.821,looseness 4.82 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001042,LOOSE_BOX,1,D20,2.947,looseness 2.95 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_001165,LOOSE_BOX,1,D20,4.679,looseness 4.68 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_001181,LOOSE_BOX,4,D40,9.706,looseness 9.71 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_001552,LOOSE_BOX,6,D20,3.434,looseness 3.43 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_001655,LOOSE_BOX,2,D20,3.079,looseness 3.08 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_001657,LOOSE_BOX,2,D00,4.731,looseness 4.73 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001812,LOOSE_BOX,4,D40,10.13,looseness 10.13 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_001836,LOOSE_BOX,1,D20,3.03,looseness 3.03 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_001842,LOOSE_BOX,1,D00,4.333,looseness 4.33 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001865,LOOSE_BOX,3,D00,4.32,looseness 4.32 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001914,LOOSE_BOX,1,D00,4.5,looseness 4.50 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001963,LOOSE_BOX,1,D00,4.489,looseness 4.49 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_001969,LOOSE_BOX,3,D40,9.322,looseness 9.32 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002085,LOOSE_BOX,1,D40,7.2,looseness 7.20 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002087,LOOSE_BOX,1,D40,7.983,looseness 7.98 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002209,LOOSE_BOX,1,D20,4.471,looseness 4.47 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_002305,LOOSE_BOX,2,D40,8.889,looseness 8.89 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002341,LOOSE_BOX,1,D40,7.461,looseness 7.46 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002400,LOOSE_BOX,2,D00,11.579,looseness 11.58 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002404,LOOSE_BOX,2,D40,7.589,looseness 7.59 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002404,LOOSE_BOX,4,D00,5.538,looseness 5.54 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002404_aug1,LOOSE_BOX,4,D00,4.991,looseness 4.99 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002404_aug2,LOOSE_BOX,2,D40,7.2,looseness 7.20 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002404_aug2,LOOSE_BOX,4,D00,6.239,looseness 6.24 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002447,LOOSE_BOX,2,D40,10.857,looseness 10.86 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002449,LOOSE_BOX,1,D20,3.243,looseness 3.24 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_002562,LOOSE_BOX,5,D40,7.197,looseness 7.20 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002582,LOOSE_BOX,1,D20,4.322,looseness 4.32 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_002594,LOOSE_BOX,2,D20,3.2,looseness 3.20 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_002681,LOOSE_BOX,2,D40,8.378,looseness 8.38 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_002821,LOOSE_BOX,1,D00,5.229,looseness 5.23 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002895,LOOSE_BOX,1,D20,3.18,looseness 3.18 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_002895,LOOSE_BOX,3,D00,4.632,looseness 4.63 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_002939,LOOSE_BOX,4,D40,9.1,looseness 9.10 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_003138,LOOSE_BOX,1,D20,3.012,looseness 3.01 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_003334,LOOSE_BOX,1,D40,7.437,looseness 7.44 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_003433,LOOSE_BOX,2,D40,9.978,looseness 9.98 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_003539_aug1,LOOSE_BOX,1,D10,4.916,looseness 4.92 >= 97.0th pct of class (4.71),review (heuristic)
+train,India_003616,LOOSE_BOX,1,D20,4.285,looseness 4.29 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_003733,LOOSE_BOX,2,D20,5.095,looseness 5.10 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_003738,LOOSE_BOX,1,D20,3.424,looseness 3.42 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_003774,LOOSE_BOX,6,D00,4.203,looseness 4.20 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_003882,LOOSE_BOX,1,D00,8.159,looseness 8.16 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_003883,LOOSE_BOX,1,D40,19.899,looseness 19.90 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_003925,LOOSE_BOX,3,D40,8.75,looseness 8.75 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_004003,LOOSE_BOX,1,D40,8.744,looseness 8.74 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_004110,LOOSE_BOX,1,D40,10.952,looseness 10.95 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_004191,LOOSE_BOX,1,D00,5.413,looseness 5.41 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_004249,LOOSE_BOX,2,D20,4.098,looseness 4.10 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_004449,LOOSE_BOX,2,D40,7.875,looseness 7.88 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_004449,LOOSE_BOX,3,D40,10.5,looseness 10.50 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_004572,LOOSE_BOX,2,D10,5.137,looseness 5.14 >= 97.0th pct of class (4.71),review (heuristic)
+train,India_004572_aug1,LOOSE_BOX,2,D10,4.89,looseness 4.89 >= 97.0th pct of class (4.71),review (heuristic)
+train,India_004627,LOOSE_BOX,1,D40,8.594,looseness 8.59 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_004755,LOOSE_BOX,6,D40,9.2,looseness 9.20 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_004882,LOOSE_BOX,1,D20,3.021,looseness 3.02 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_004907,LOOSE_BOX,3,D00,11.379,looseness 11.38 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_004954,LOOSE_BOX,1,D00,4.329,looseness 4.33 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_005040,LOOSE_BOX,4,D00,9.265,looseness 9.26 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_005104,LOOSE_BOX,3,D20,3.074,looseness 3.07 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_005280,LOOSE_BOX,2,D40,11.667,looseness 11.67 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_005289,LOOSE_BOX,2,D40,11.023,looseness 11.02 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_005389,LOOSE_BOX,1,D20,6.124,looseness 6.12 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_005519,LOOSE_BOX,3,D40,7.234,looseness 7.23 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_005546,LOOSE_BOX,2,D40,9.786,looseness 9.79 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_005563,LOOSE_BOX,1,D20,4.772,looseness 4.77 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_005564,LOOSE_BOX,2,D40,13.255,looseness 13.26 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_005746,LOOSE_BOX,1,D20,6.548,looseness 6.55 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_005746,LOOSE_BOX,2,D20,5.679,looseness 5.68 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_005781,LOOSE_BOX,3,D40,9.073,looseness 9.07 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_005781,LOOSE_BOX,9,D40,7.083,looseness 7.08 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_005810,LOOSE_BOX,1,D40,9.123,looseness 9.12 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_005859,LOOSE_BOX,2,D20,3.999,looseness 4.00 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_005870,LOOSE_BOX,3,D20,3.098,looseness 3.10 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_005917,LOOSE_BOX,1,D00,4.553,looseness 4.55 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_005971,LOOSE_BOX,2,D20,3.431,looseness 3.43 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_006058,LOOSE_BOX,2,D00,6.222,looseness 6.22 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_006255_aug2,LOOSE_BOX,3,D10,5.072,looseness 5.07 >= 97.0th pct of class (4.71),review (heuristic)
+train,India_006342,LOOSE_BOX,3,D00,5.444,looseness 5.44 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_006342,LOOSE_BOX,4,D40,7.298,looseness 7.30 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006378,LOOSE_BOX,3,D40,8.819,looseness 8.82 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006388,LOOSE_BOX,2,D40,9.052,looseness 9.05 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006395,LOOSE_BOX,4,D20,5.268,looseness 5.27 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_006466,LOOSE_BOX,1,D40,8.643,looseness 8.64 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006469,LOOSE_BOX,3,D40,19.492,looseness 19.49 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006519,LOOSE_BOX,1,D20,3.272,looseness 3.27 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_006627,LOOSE_BOX,3,D00,7.033,looseness 7.03 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_006647,LOOSE_BOX,2,D40,14.385,looseness 14.38 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006707,LOOSE_BOX,5,D40,7.213,looseness 7.21 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006707,LOOSE_BOX,7,D40,9.347,looseness 9.35 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006768,LOOSE_BOX,4,D40,7.912,looseness 7.91 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006789,LOOSE_BOX,1,D20,3.049,looseness 3.05 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_006862,LOOSE_BOX,8,D40,7.692,looseness 7.69 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_006998,LOOSE_BOX,1,D40,7.159,looseness 7.16 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_007000,LOOSE_BOX,4,D00,4.217,looseness 4.22 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_007147,LOOSE_BOX,2,D40,8.143,looseness 8.14 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_007172,LOOSE_BOX,2,D20,3.144,looseness 3.14 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_007185,LOOSE_BOX,1,D40,12.536,looseness 12.54 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_007211,LOOSE_BOX,2,D40,7.407,looseness 7.41 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_007214,LOOSE_BOX,3,D20,9.366,looseness 9.37 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_007390,LOOSE_BOX,1,D20,5.457,looseness 5.46 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_007398,LOOSE_BOX,3,D00,8.198,looseness 8.20 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_007404,LOOSE_BOX,1,D40,12.15,looseness 12.15 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_007558,LOOSE_BOX,2,D00,5.841,looseness 5.84 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_007579,LOOSE_BOX,4,D40,10.333,looseness 10.33 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_007604,LOOSE_BOX,2,D40,7.623,looseness 7.62 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_007650,LOOSE_BOX,3,D40,20.359,looseness 20.36 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_007706,LOOSE_BOX,4,D40,8.048,looseness 8.05 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_007706,LOOSE_BOX,6,D20,4.946,looseness 4.95 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_007716,LOOSE_BOX,2,D00,5.384,looseness 5.38 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_007809,LOOSE_BOX,1,D20,3.332,looseness 3.33 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_007912,LOOSE_BOX,1,D20,3.209,looseness 3.21 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_007912,LOOSE_BOX,2,D40,7.138,looseness 7.14 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008022,LOOSE_BOX,7,D40,8.547,looseness 8.55 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008182,LOOSE_BOX,1,D20,3.264,looseness 3.26 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_008204,LOOSE_BOX,1,D00,8.522,looseness 8.52 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_008223,LOOSE_BOX,5,D20,9.404,looseness 9.40 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_008244,LOOSE_BOX,3,D40,7.511,looseness 7.51 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008282,LOOSE_BOX,1,D40,10.0,looseness 10.00 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008367,LOOSE_BOX,1,D40,7.657,looseness 7.66 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008386,LOOSE_BOX,4,D40,11.974,looseness 11.97 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008437,LOOSE_BOX,3,D00,4.731,looseness 4.73 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_008512,LOOSE_BOX,1,D40,9.665,looseness 9.66 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008540,LOOSE_BOX,1,D00,4.456,looseness 4.46 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_008572,LOOSE_BOX,1,D40,10.383,looseness 10.38 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008662,LOOSE_BOX,2,D40,7.101,looseness 7.10 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008728,LOOSE_BOX,2,D20,3.618,looseness 3.62 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_008734,LOOSE_BOX,1,D00,5.072,looseness 5.07 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_008881,LOOSE_BOX,5,D20,4.789,looseness 4.79 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_008881_aug1,LOOSE_BOX,5,D20,4.996,looseness 5.00 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_008881_aug2,LOOSE_BOX,5,D20,4.789,looseness 4.79 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_008927,LOOSE_BOX,3,D40,7.864,looseness 7.86 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_008957,LOOSE_BOX,1,D40,10.326,looseness 10.33 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_009041,LOOSE_BOX,5,D40,8.2,looseness 8.20 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_009122,LOOSE_BOX,1,D40,10.092,looseness 10.09 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_009138,LOOSE_BOX,2,D40,9.282,looseness 9.28 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_009151,LOOSE_BOX,1,D40,7.415,looseness 7.42 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_009214,LOOSE_BOX,3,D00,8.943,looseness 8.94 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_009240,LOOSE_BOX,1,D20,2.942,looseness 2.94 >= 97.0th pct of class (2.90),review (heuristic)
+train,India_009505,LOOSE_BOX,1,D00,5.0,looseness 5.00 >= 97.0th pct of class (4.00),review (heuristic)
+train,India_009510,LOOSE_BOX,1,D40,12.95,looseness 12.95 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_009742,LOOSE_BOX,3,D40,11.207,looseness 11.21 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_009752,LOOSE_BOX,1,D40,7.375,looseness 7.37 >= 97.0th pct of class (7.04),review (heuristic)
+train,India_009785,LOOSE_BOX,1,D40,7.826,looseness 7.83 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_000384,LOOSE_BOX,3,D20,6.218,looseness 6.22 >= 97.0th pct of class (2.90),review (heuristic)
+val,India_000482,LOOSE_BOX,2,D00,4.221,looseness 4.22 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_000576,LOOSE_BOX,1,D20,3.197,looseness 3.20 >= 97.0th pct of class (2.90),review (heuristic)
+val,India_000605,LOOSE_BOX,1,D20,3.579,looseness 3.58 >= 97.0th pct of class (2.90),review (heuristic)
+val,India_000895,LOOSE_BOX,1,D20,2.924,looseness 2.92 >= 97.0th pct of class (2.90),review (heuristic)
+val,India_001338,LOOSE_BOX,4,D40,9.436,looseness 9.44 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_001367,LOOSE_BOX,1,D40,7.376,looseness 7.38 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_001687,LOOSE_BOX,6,D20,5.601,looseness 5.60 >= 97.0th pct of class (2.90),review (heuristic)
+val,India_001996,LOOSE_BOX,2,D40,10.328,looseness 10.33 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_002247,LOOSE_BOX,1,D40,12.488,looseness 12.49 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_002523,LOOSE_BOX,1,D40,9.731,looseness 9.73 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_003567,LOOSE_BOX,5,D40,9.537,looseness 9.54 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_003841,LOOSE_BOX,1,D10,4.714,looseness 4.71 >= 97.0th pct of class (4.71),review (heuristic)
+val,India_004195,LOOSE_BOX,2,D00,5.266,looseness 5.27 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_004719,LOOSE_BOX,2,D40,11.378,looseness 11.38 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_004914,LOOSE_BOX,3,D00,7.84,looseness 7.84 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_005016,LOOSE_BOX,3,D40,13.245,looseness 13.25 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_005693,LOOSE_BOX,3,D00,4.309,looseness 4.31 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_005697,LOOSE_BOX,2,D40,9.962,looseness 9.96 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_006310,LOOSE_BOX,1,D20,2.913,looseness 2.91 >= 97.0th pct of class (2.90),review (heuristic)
+val,India_006367,LOOSE_BOX,3,D40,18.0,looseness 18.00 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_006495,LOOSE_BOX,1,D00,4.875,looseness 4.88 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_006495,LOOSE_BOX,2,D00,6.183,looseness 6.18 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_006592,LOOSE_BOX,2,D20,3.611,looseness 3.61 >= 97.0th pct of class (2.90),review (heuristic)
+val,India_006677,LOOSE_BOX,1,D40,10.146,looseness 10.15 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_007492,LOOSE_BOX,1,D20,2.963,looseness 2.96 >= 97.0th pct of class (2.90),review (heuristic)
+val,India_008144,LOOSE_BOX,2,D00,7.173,looseness 7.17 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_008322,LOOSE_BOX,1,D00,5.846,looseness 5.85 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_008322,LOOSE_BOX,2,D00,4.435,looseness 4.43 >= 97.0th pct of class (4.00),review (heuristic)
+val,India_008694,LOOSE_BOX,5,D40,15.372,looseness 15.37 >= 97.0th pct of class (7.04),review (heuristic)
+val,India_009065,LOOSE_BOX,1,D40,8.125,looseness 8.13 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_000665,LOOSE_BOX,1,D20,2.994,looseness 2.99 >= 97.0th pct of class (2.90),review (heuristic)
+test,India_001167,LOOSE_BOX,1,D40,7.5,looseness 7.50 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_001287,LOOSE_BOX,9,D40,11.05,looseness 11.05 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_001722,LOOSE_BOX,8,D20,5.02,looseness 5.02 >= 97.0th pct of class (2.90),review (heuristic)
+test,India_001722,LOOSE_BOX,10,D00,4.404,looseness 4.40 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_001744,LOOSE_BOX,2,D40,9.0,looseness 9.00 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_001744,LOOSE_BOX,3,D40,8.295,looseness 8.29 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_001902,LOOSE_BOX,1,D40,10.138,looseness 10.14 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_002395,LOOSE_BOX,3,D40,7.075,looseness 7.07 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_002544,LOOSE_BOX,1,D20,3.361,looseness 3.36 >= 97.0th pct of class (2.90),review (heuristic)
+test,India_002673,LOOSE_BOX,1,D40,7.044,looseness 7.04 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_002726,LOOSE_BOX,1,D00,5.585,looseness 5.58 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_003033,LOOSE_BOX,1,D00,4.139,looseness 4.14 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_003300,LOOSE_BOX,1,D20,3.356,looseness 3.36 >= 97.0th pct of class (2.90),review (heuristic)
+test,India_003742,LOOSE_BOX,1,D00,5.365,looseness 5.37 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_006977,LOOSE_BOX,1,D40,12.308,looseness 12.31 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_007123,LOOSE_BOX,1,D40,7.704,looseness 7.70 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_007123,LOOSE_BOX,2,D40,7.714,looseness 7.71 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_007615,LOOSE_BOX,1,D00,4.0,looseness 4.00 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_007672,LOOSE_BOX,1,D40,7.622,looseness 7.62 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_007900,LOOSE_BOX,1,D40,9.286,looseness 9.29 >= 97.0th pct of class (7.04),review (heuristic)
+test,India_007998,LOOSE_BOX,6,D20,3.738,looseness 3.74 >= 97.0th pct of class (2.90),review (heuristic)
+test,India_008237,LOOSE_BOX,2,D00,6.184,looseness 6.18 >= 97.0th pct of class (4.00),review (heuristic)
+test,India_008307,LOOSE_BOX,1,D10,9.22,looseness 9.22 >= 97.0th pct of class (4.71),review (heuristic)
+test,India_008802,LOOSE_BOX,1,D20,3.048,looseness 3.05 >= 97.0th pct of class (2.90),review (heuristic)
+test,India_009119,LOOSE_BOX,1,D20,3.041,looseness 3.04 >= 97.0th pct of class (2.90),review (heuristic)
+train|test,India_008124|India_005874,NEAR_DUP_IMAGE,,,6.0,dHash distance 6/256,report; evaluate also on leak-free test

@@ -23,6 +23,7 @@ import statistics
 from pathlib import Path
 
 CANDIDATES = [  # (group, run name pattern, run_experiment arguments, tag)
+    ("assigner", "lint__ntta__s0__{sz}", {"assign": "ntta"}, "ntta"),
     ("assigner", "lint__nctal__s0__{sz}", {"assign": "nctal"}, "nctal"),
     ("assigner", "lint__ntta_nc__s0__{sz}", {"assign": "ntta_nc"}, "nttanc"),
     ("assigner", "lint__nctal_ncp0.5__s0__{sz}", {"assign": "nctal", "nc_power": 0.5}, "nctal05"),

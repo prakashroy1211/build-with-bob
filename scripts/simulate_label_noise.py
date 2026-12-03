@@ -7,9 +7,10 @@ classification (confidence) target of the object.
 Noise model (per box edge, Gaussian, in pixels at the model input size):
     sigma_short = rho * short + s0          for the two edges across the box
     sigma_long  = (rho + gamma * e) * long + s0   for the two edges along it
-with e = 1 - short/long (elongation).  rho = 0.046 is measured on
-RDD2022-India itself: five label files repeat their pothole boxes (two
-annotation passes were kept); the implied per-edge noise is 4.6 % of the side.
+with e = 1 - short/long (elongation).  rho = 0.046 is a rough proxy from
+RDD2022-India: five label files hold overlapping D01 (joint) and D44 (white
+line) boxes on the same strip, whose disagreement implies 4.6 % of the side.
+It is not a measurement on damage boxes (docs/DATASET_AUDIT.md section 4).
 gamma models extra end-point ambiguity of elongated cracks (not measurable
 from the data; varied in the figure), s0 = 1 px placement/quantisation noise.
 

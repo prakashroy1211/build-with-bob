@@ -20,7 +20,8 @@ From the project's own experiments on RDD2022-India (YOLO11n/s, YOLOv8n, YOLO26n
    (32.1 → 29.1 %); CrossConv replacing 3 × 3 convolutions lowered it further (→ 23.9 %); a custom RSDD model
    trained without transferring pretrained weights reached mAP50 ≈ 0.09–0.12.
 4. **The labels are noisy in ways that cap IoU** (doubled annotations, group boxes, painted markings, ambiguous
-   crack end-points); measured per-edge noise ≈ 4.6 % of the box side (see `DATASET_AUDIT.md`).
+   crack end-points); a rough proxy gives per-edge noise ≈ 4.6 % of the box side (`DATASET_AUDIT.md` §4; it comes
+   from joint/line box pairs, not repeated pothole annotations, so treat it as a hyperparameter until measured).
 
 Design rules that follow: (a) never degrade pretrained features: add residual branches that start as the
 identity; (b) give the network a crack-shaped inductive bias without extra inference cost; (c) fix the
@@ -56,7 +57,7 @@ costs about as much as one IoU. Tolerances are anisotropic:
     e = 1 − short/long                                   (elongation)
     m_long  = (τ_s + (τ_l − τ_s)·e) · long + m0          (edges at the ends of the box)
     m_short =  τ_s · short + m0                          (edges along the box)
-    each capped at 0.45 × the side; τ_s = 0.05 (measured), τ_l = 0.20, m0 = 2 px.
+    each capped at 0.45 × the side; τ_s = 0.05 (from the rough noise proxy; a hyperparameter), τ_l = 0.20, m0 = 2 px.
 
 Properties (unit-tested): ET-IoU ≥ IoU; ET-IoU = IoU when τ_s = τ_l = m0 = 0; ET-IoU = 1 when all predicted edges
 are within tolerance. The **box regression loss is unchanged** (CIoU + DFL against the original box), so
@@ -81,7 +82,7 @@ because each edge is clipped separately, so it can reorder boxes.
 
     NC-IoU(b, g) = min(1, IoU(b, g) / c(g)^κ)
 
-where c(g) is the expected IoU between a box and a noisy annotation of it under the **measured** noise model
+where c(g) is the expected IoU between a box and a noisy annotation of it under the assumed noise model
 (σ = 4.6 % of the side + 1 px, extra end-point noise along elongated boxes), tabulated over short side and aspect
 ratio. NC-IoU is a monotone rescaling of IoU: a better box never gets a lower target. It lifts small and thin
 objects most (their ceiling c is lowest) and leaves large compact boxes almost unchanged (c ≈ 0.85). κ = 1 by

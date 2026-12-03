@@ -1,8 +1,14 @@
 # Experiment plan (paper-grade protocol)
 
-## Phase 2 (current) — after the Phase A0 results
+## Phase 2 (current) — on labels v2
 
-Phase A0 (seed 0) is done; results and the error analysis are in `RESULTS_PHASE_A0.md`. Decisions taken from it:
+**Labels v2.** The Hugging Face labels' class 3 holds no potholes (`LABEL_FIX_V2.md`), so Phase A0 is withdrawn and
+every run below is (re-)trained on labels v2: official 4-class annotations, reviewed decisions on train/val
+(`label_decisions_v2.csv`), official test labels. Runs go to a new folder, `runs_v2`; nothing from `runs_lint` is
+merged. The model choices below came from Phase A0. They are kept as the starting plan, but the P1/P3 results on
+labels v2 decide them again.
+
+Decisions taken from Phase A0 (`RESULTS_PHASE_A0.md`):
 
 * **Evaluation protocol:** NMS IoU **0.5** for every model (raised validation and test mAP50 of all four models by
   1.1–1.3 points and removed ~85 % of duplicate false positives). `run_experiment.py --nms-iou 0.5` is the default.
@@ -14,13 +20,14 @@ Phase A0 (seed 0) is done; results and the error analysis are in `RESULTS_PHASE_
 
 | PHASE | runs | question | ≈ GPU-h |
 |---|---|---|---:|
-| P1 | YOLO11n+TAL, LiNT+TAL, seeds 1 and 2 | is the LiNT gain larger than seed noise? | 10 |
+| P1 | YOLO11n+TAL, LiNT+TAL, seeds 0, 1 and 2 (two Kaggle sessions) | is the LiNT gain larger than seed noise? | 15 |
 | P5a, P5b | YOLO11m teacher; LiNT+TAL and YOLO11n+TAL distilled from it (Ultralytics `distill_model`, `dis=6`) | precision/accuracy at zero inference cost | 15 |
-| P3 | LiNT + `nctal`, + `ntta_nc`, + `nctal` with `nc_power=0.5` | keep NT-TAL's recall gain without its precision loss | 8 |
+| P3 | NT-TAL on YOLO11n and LiNT; LiNT + `nctal`, + `ntta_nc`, + `nctal` with `nc_power=0.5` | assigner table; keep NT-TAL's recall gain without its precision loss | 13 |
 | P4 | LiNT+TAL and YOLO11n+TAL **trained** at 800 px | small damage (inference-only upscaling hurt) | 8 |
 | P6 | pretrain on RDD2022 without India (40 ep), fine-tune on India (3 seeds) | D10 and small damage have too few examples | 12 |
 | P2 | dlrb_plain / dlrb_acnet / dlrb / sdi / lint_plus (+TAL) | which block matters | 12 |
 | P7 | LiNT+TAL with `cls_pw=0.5` | rare D10 | 2.5 |
+| PL | YOLO11n+TAL and LiNT+TAL (seed 0) on the official labels without the review | does the label review help? (same official test) | 5 |
 | P8 | RF-DETR-S at 704 px (`scripts/rfdetr_baseline.py`) | transformer baseline / teacher | 5 |
 | PC | final model = LiNT + every change that helped on **validation**, seeds 0-2; YOLO11n+TAL with the same recipe, seeds 0-2 | the paper's final model and its fair baseline | 15-20 |
 
@@ -28,13 +35,12 @@ Phase A0 (seed 0) is done; results and the error analysis are in `RESULTS_PHASE_
 P3/P4/P5b/P6/P7 is "LiNT + TAL + one change" at seed 0. A change is kept if its best validation mAP50 exceeds
 LiNT + TAL (seed 0) by more than max(0.005, seed-to-seed std of LiNT + TAL over seeds 0-2); of the assigners only the
 best is kept. The same-recipe baseline gets everything that is not LiNT's own (labels, resolution, teacher, class
-weights, pretraining), so the remaining gap is the architecture plus the assigner. If `DECISIONS` is set, both are
-trained on the reviewed labels (`docs/LABEL_REVIEW.md`; train/val only, test unchanged). Report the final model
+weights, pretraining), so the remaining gap is the architecture plus the assigner. Both use labels v2, like every
+other phase. PC also evaluates them on a supplementary "relabelled test" (the same review applied to test). Report the final model
 against both the same-recipe YOLO11n and plain LiNT + TAL (paired bootstrap per seed), and state in the paper that
 the changes were combined for the first time in PC (interactions are not guaranteed to be additive).
 
-Runs from earlier Kaggle versions are merged via `PREV_OUT`; Phase-A0 runs (evaluated at NMS 0.7) are re-evaluated
-once at NMS 0.5 without retraining, so every row in the tables uses one protocol.
+Runs from earlier Kaggle versions on labels v2 are merged via `PREV_OUT` (only their `runs_v2` folders).
 
 Report precision at validation-chosen precision targets (0.7 / 0.8) in addition to mAP, as in
 `RESULTS_PHASE_A0.md` §4.
