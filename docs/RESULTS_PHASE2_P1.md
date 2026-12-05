@@ -129,7 +129,7 @@ precision you need, and report the recall at that threshold together with the PR
 | step | what | why | Kaggle time, 2 × T4 (estimate) |
 |---|---|---|---|
 | 0 | re-evaluate the six checkpoints (cell above); free Hugging Face storage | numbers you can publish | < 1 h |
-| 1 | `P6`: pretrain YOLO11n on other countries (RDD2020 Japan + Czech by default; RDD2022 without India if attached), 40 epochs, fine-tune on India, seeds 0-2 | more training data for every class, including D10 and small damage; the largest expected gain | about 4-5 h + 3 × 2.2 h |
+| 1 | `P6`: pretrain YOLO11n on the other RDD2022 countries (or RDD2020 Japan + Czech when nothing is attached), 40 epochs, fine-tune on India, seeds 0-2 | more training data for every class, including D10 and small damage; the largest expected gain | about 4-5 h + 3 × 2.2 h |
 | 2 | `P5a` + `P5b`: teacher YOLO11m, then distil into YOLO11n | the student keeps nano speed | about 4 h + 3 × 2.5 h |
 | 3 | `P3`: NC-TAL / NT-TAL assigners on YOLO11n | targets the "seen but not trusted" failure, no inference cost | 2.2 h per run |
 | 4 | YOLO11s (9.4 M parameters, 21.4 GFLOPs) next to YOLO11n | still real-time on a T4 or Jetson Orin-class device; a bigger model is a reliable gain | 3 × about 3 h |
@@ -156,24 +156,38 @@ seed noise. LiNT also builds at the s size (9.60 M parameters, 24.7 GFLOPs, vs 9
   * Licence: CC BY-SA 4.0. Same four classes (D00, D10, D20, D40) and Pascal VOC XML boxes as India.
 
   **Where to get them.** The GitHub repository github.com/sekilab/RoadDamageDetector holds no zip files; its README
-  links to zips on Amazon S3, and those links now return "Access Denied" (checked 2026-12-05). Two working options:
-  1. *Default, no manual step:* the official RDD2020 `train.zip` (Japan 10,506 images, Czech 2,829 images), from its
-     Hugging Face copy `ShixuanAn/RDD2020`. If `/kaggle/input/rdd2022/RDD2022` is not attached, phase `P6`
-     downloads it, extracts Japan and Czech, and pretrains on them (run name `pretrain_<arch>__tal__rdd2020_jpcz`).
+  links to zips on Amazon S3, and those links now return "Access Denied" (checked 2026-12-05). Phase `P6` looks
+  under `/kaggle/input` and uses, in this order:
+  1. *RDD2022 in the official Pascal VOC folders* (`<Country>/train/annotations/xmls`), for example the official
+     figshare record (doi:10.6084/m9.figshare.21431547, linked from the RDD2022 paper) uploaded as a Kaggle dataset.
+     Run name `pretrain_<arch>__tal__rdd2022_noindia`.
+  2. *A YOLO-format re-split of RDD2022*, such as the Kaggle dataset `aliabdelmenam/rdd-2022` (folder
+     `RDD_SPLIT/{train,val,test}/{images,labels}`, file names `<Country>_<id>`). It holds the official RDD2022
+     training images: its image count per country over the three splits equals the official training set (Japan
+     10,506, Czech 2,829, Norway 8,161, United States 4,805, China 4,378, India 7,706). Its class ids are
+     0 = D00, 1 = D10, 2 = D20, 4 = D40 and 3 = other marks (white-line blur, manholes, repairs): Czech's per-id box
+     counts, scaled from its train split to all its images (983, 397, 182, 192 for ids 0, 1, 2, 4), agree with the
+     official Czech XML counts (D00 988, D10 399, D20 161, D40 197) within sampling error, id 3 never occurs in Czech, Norway or United States, and India's id 4
+     matches the 3,187 official potholes. `data_tools/rddsplit_to_pretrain.py` keeps ids 0/1/2/4, drops id 3, uses all
+     three splits of `P6_COUNTRIES` (default Japan, Czech, Norway, United_States, China_MotorBike), never India, and
+     stops if id 3 shows up in Czech, Norway or United States. Run name `pretrain_<arch>__tal__rdd2022split_noindia`.
+     In the paper, cite RDD2022 for these images; the Kaggle copy is only a re-packaging of them.
+  3. *Nothing attached:* the official RDD2020 `train.zip` (Japan 10,506 images, Czech 2,829 images) is downloaded
+     from its Hugging Face copy `ShixuanAn/RDD2020` (cite RDD2020). Run name `pretrain_<arch>__tal__rdd2020_jpcz`.
      Converted Czech alone gives 1,502 training images with 948 D00, 378 D10, 158 D20 and 193 D40 boxes after the
      converter's filtering; its 378 training D10 boxes alone are more than India's 150.
-  2. *Full RDD2022 (adds United States, Norway, China):* download it from the official figshare record
-     (doi:10.6084/m9.figshare.21431547, linked from the RDD2022 paper), upload it to Kaggle as a dataset, and attach
-     it at `/kaggle/input/rdd2022/RDD2022`. `P6` then uses `P6_COUNTRIES` (default Japan, Czech, United_States,
-     China_MotorBike) and the run name ends in `rdd2022_noindia`.
 
-  India is never used for pretraining, so no India test image is seen. China_Drone (top-down) is left out. Do not
-  use unofficial merged copies such as `dronefreak/RDD2022` on Hugging Face: they mix India into a new random split
-  and are not the published release. `P6_ARCHS` (default `["yolo11"]`) sets which models are pretrained. Only a
-  pretraining run that finished (listed in `results.jsonl`) is used for fine-tuning; a half-finished one is trained
-  again. The converter reads both layouts (`<Country>/train/annotations/xmls` and `<Country>/annotations/xmls`),
-  also one folder deeper, and skips macOS `__MACOSX` / `._` files. Set `LOCAL_REPO` in the notebook to an attached
-  Kaggle copy of this repository if you do not use a `GITHUB_TOKEN` secret.
+  India is never used for pretraining, so no India image is seen before fine-tuning. China_Drone (top-down) is
+  left out. `P6_ARCHS` (default `["yolo11"]`) sets which models are pretrained. Only a pretraining run that finished
+  (listed in `results.jsonl`) is used for fine-tuning; a half-finished one is trained again. The pretraining images
+  are deleted after pretraining to free disk. The VOC converter reads both layouts (`<Country>/train/annotations/xmls`
+  and `<Country>/annotations/xmls`), also one folder deeper, and skips macOS `__MACOSX` / `._` files.
+
+  **Kaggle notes.** Kaggle unpacks every `.zip` inside an uploaded dataset into a folder of the same name; the label
+  rebuild reads `india_labels_v2_official/` directly, so nothing has to be re-zipped. The repository copy and the
+  RDD2022 copy are found under `/kaggle/input` automatically (`LOCAL_REPO`, `RDD2022_ROOT` override this). With the
+  `HF_TOKEN` secret, each finished run's `results.jsonl` row and evaluation files go to `HF_CKPT_REPO`, and a new
+  session skips the finished runs, so a phase stopped by the 12-hour limit continues by running the notebook again.
 * **Optional external test set:** the "Indian Roads Dataset" on Kaggle (4,000+ Indian road images, YOLO format,
   three classes including potholes and speed-breakers). Use it only to test pothole generalisation, after checking
   its licence and label quality. That has not been checked here.

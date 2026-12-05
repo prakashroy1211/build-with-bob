@@ -34,7 +34,7 @@ Run order (GPU T4 x2, Internet on). Each phase skips runs that already finished 
 | `P5b` distill | LiNT+TAL distilled from YOLO11m, seeds 0-2; YOLO11n+TAL distilled (seed 0) | precision at zero inference cost | 10 |
 | `P3` assigners | NT-TAL on YOLO11n and LiNT; LiNT + NC-TAL, ntta_nc, NC-TAL (power 0.5) | assigner table | 13 |
 | `P4` resolution | LiNT+TAL and YOLO11n+TAL trained at 800 px | small damage; only training-time resolution can help | 8 |
-| `P6` pretrain | RDD2022 without India (40 ep) -> fine-tune on India, seeds 0-2, for each arch in `P6_ARCHS` (default YOLO11n) | more D10 and small damage examples | 12 per arch |
+| `P6` pretrain | other countries of RDD2022 / RDD2020, never India (40 ep) -> fine-tune on India, seeds 0-2, for each arch in `P6_ARCHS` (default YOLO11n) | more D10 and small damage examples | 10 per arch |
 | `P2` arch ablation | dlrb_plain / dlrb_acnet / dlrb / sdi / lint_plus (all +TAL) | which block matters (paper table) | 12 |
 | `P7` class weights | LiNT+TAL with cls_pw 0.5 | rare D10 | 2.5 |
 | `PL` label review | YOLO11n+TAL and LiNT+TAL (seed 0) on the official labels **without** the review | does the review help? | 5 |
@@ -44,15 +44,21 @@ Run order (GPU T4 x2, Internet on). Each phase skips runs that already finished 
 All evaluation uses **NMS IoU 0.5** for every model. Headline numbers use the official test labels; `PC` also
 reports a supplementary "relabelled test" (the same review applied to test).
 
-**Resuming across Kaggle versions.** Kaggle stops a session after 12 h, so run one phase per version. Attach the
-previous versions' outputs and list them in `PREV_OUT`: their `runs_v2` run folders and `results.jsonl` rows are
-merged and finished runs are skipped. With `HF_TOKEN` set, checkpoints are also uploaded to `HF_CKPT_REPO` under
-`runs_v2/<run>/` every 20 minutes and at the end of each run (`LINT_HF_EVERY_MIN`).
+**Resuming across Kaggle sessions.** Kaggle stops a session after 12 h. With the `HF_TOKEN` secret set, every
+finished run's `results.jsonl` row and evaluation files are saved to `HF_CKPT_REPO` (`runs_v2/`), and checkpoints are
+saved there every 20 minutes and at the end of each run. A new session downloads these at the start and skips the
+finished runs, so after a stop you simply run the notebook again (a run that was cut off starts again). Outputs of
+older versions (for example P1) can still be attached and listed in `PREV_OUT`; they are merged and then saved to
+the Hub too.
+
+**Found automatically under `/kaggle/input`:** the attached copy of this repository (`LOCAL_REPO`) and, for `P6`, an
+attached RDD2022 copy (`RDD2022_ROOT`). Kaggle unpacks the labels zip of the repository into a folder; that folder is
+read directly.
 """)
 
 code(r"""
 # ---------------- CONFIG ----------------
-PHASE      = "P1"
+PHASE      = "P6"            # which experiment to run (table above); P1 is done
 EPOCHS     = 150
 IMGSZ      = 640
 BATCH      = 32
@@ -62,15 +68,16 @@ NMS_IOU    = 0.5
 REPO_URL   = "https://github.com/prakashroy1211/build-with-bob.git"
 REPO_BRANCH= "claude/upbeat-hypatia-67vcos"
 HF_DATASET = "aiswarya9302/RDD_2022India_balanced_augmented"
-HF_CKPT_REPO = "aiswarya9302/lint-yolo-checkpoints"   # checkpoints are backed up here every 20 min + at the end (needs HF_TOKEN)
-RDD2022_ROOT = "/kaggle/input/rdd2022/RDD2022"        # P6: attached RDD2022 copy with Japan/, Czech/ ...; if missing,
-                                                     #     the official RDD2020 archive (Japan + Czech) is downloaded
+HF_CKPT_REPO = "aiswarya9302/lint-yolo-checkpoints"   # checkpoints + finished results are kept here (needs HF_TOKEN)
+LOCAL_REPO = None            # attached Kaggle copy of this repository; None = found under /kaggle/input automatically
+RDD2022_ROOT = None          # P6 pretraining data; None = found under /kaggle/input automatically, either the official
+                             #   Pascal VOC folders (<Country>/train/annotations/xmls) or a YOLO re-split (RDD_SPLIT/train/...).
+                             #   Nothing attached -> the official RDD2020 archive (Japan + Czech) is downloaded.
 P6_ARCHS   = ["yolo11"]      # P6: architectures to pretrain + fine-tune, e.g. ["yolo11", "lint"]
-P6_COUNTRIES = ["Japan", "Czech", "United_States", "China_MotorBike"]   # P6: add "Norway" if disk and time allow
-LOCAL_REPO = None            # path of an attached Kaggle dataset holding this repository (instead of git clone)
+P6_COUNTRIES = ["Japan", "Czech", "Norway", "United_States", "China_MotorBike"]   # never India; China_Drone is top-down
 TEACHER    = None            # set to a trained teacher best.pt for P5b, or leave None to use P5a's output
 DECISIONS  = "data_tools/audit_results/label_decisions_v2.csv"   # reviewed label decisions (train/val); None = official labels only
-PREV_OUT   = []              # earlier v2 outputs to merge, e.g. ["/kaggle/input/lint-yolo-p1", "/kaggle/input/lint-yolo-p1b"]
+PREV_OUT   = []              # optional: attached outputs of older versions, e.g. ["/kaggle/input/lint-yolo-p1"]
 PC_MARGIN  = 0.005           # PC: a change must add at least this much validation mAP50 (raised to the seed std)
 PC_OVERRIDE= None            # PC: set a dict to choose by hand, e.g. {"arch": "lint", "assign": "nctal", "cls_pw": 0.5}
 PC_TAG     = "custom"        # PC: run-name tag used with PC_OVERRIDE
@@ -80,7 +87,7 @@ WORK       = "/kaggle/working"
 
 code(r"""
 !pip -q install ultralytics==8.4.223 pycocotools onnxruntime huggingface_hub
-import os, sys, json, subprocess, shutil
+import os, sys, json, subprocess, shutil, time
 from pathlib import Path
 try:
     from kaggle_secrets import UserSecretsClient
@@ -92,15 +99,35 @@ except Exception:
     pass
 if os.environ.get("HF_TOKEN") and HF_CKPT_REPO:
     os.environ["LINT_HF_REPO_ID"] = HF_CKPT_REPO   # LiNTTrainer backs up last/best every 20 min + at the end
+else:
+    print("WARNING: no HF_TOKEN secret: checkpoints and results stay in this session only")
+
+def subdirs(d):
+    try: return sorted(Path(e.path) for e in os.scandir(d) if e.is_dir())
+    except OSError: return []
+
+def find_dir(test, root="/kaggle/input", max_depth=5):
+    # first folder under `root` (breadth-first, at most max_depth levels down) for which test(folder) is true
+    level = [Path(root)] if Path(root).is_dir() else []
+    for depth in range(max_depth + 1):
+        for d in level:
+            if test(d): return d
+        if depth < max_depth: level = [c for d in level for c in subdirs(d)]
+    return None
 """)
 
 code(r"""
 REPO = Path(WORK) / "build-with-bob"
-if not REPO.exists() and LOCAL_REPO:
-    shutil.copytree(LOCAL_REPO, REPO)
+if not REPO.exists():
+    src = Path(LOCAL_REPO) if LOCAL_REPO else find_dir(lambda d: (d / "lint_yolo" / "model.py").exists())
+    if src and src.exists():
+        print("repository: copied from", src)
+        shutil.copytree(src, REPO)
 if not REPO.exists():
     url = REPO_URL.replace("https://", f"https://{os.environ['GITHUB_TOKEN']}@") if os.environ.get("GITHUB_TOKEN") else REPO_URL
     subprocess.run(["git", "clone", "-b", REPO_BRANCH, "--depth", "1", url, str(REPO)], check=True)
+assert (REPO / "data_tools" / "rddsplit_to_pretrain.py").exists(), (
+    f"{REPO} is an older copy of the repository: upload the latest branch as a new version of your Kaggle dataset")
 sys.path.insert(0, str(REPO))
 os.environ["PYTHONPATH"] = str(REPO) + os.pathsep + os.environ.get("PYTHONPATH", "")
 !cd {REPO} && python -m pytest -q tests -p no:cacheprovider
@@ -111,7 +138,7 @@ DATA = Path(WORK) / "data"; AUG = DATA / "augmented"
 if not (AUG / "train").exists():   # images (and the split) come from the dataset; its labels are replaced below
     from huggingface_hub import snapshot_download
     snapshot_download(HF_DATASET, repo_type="dataset", local_dir=str(AUG), token=os.environ.get("HF_TOKEN"), max_workers=8)
-LABELS_ZIP = REPO / "data_tools/fixed_labels/india_labels_v2_official.zip"
+LABELS_ZIP = REPO / "data_tools/fixed_labels/india_labels_v2_official.zip"   # or the folder Kaggle unpacks it into
 DEC = None if not DECISIONS else (Path(DECISIONS) if Path(DECISIONS).is_absolute() else REPO / DECISIONS)
 
 def build_data(tag, decisions, splits="train,val"):
@@ -138,24 +165,72 @@ def read_rows():
 def done_runs():
     return {r["run"] for r in read_rows()}
 
-# merge earlier v2 versions: copy their run folders and keep their rows (runs on the old labels are never merged)
-prev = [PREV_OUT] if isinstance(PREV_OUT, (str, Path)) else list(PREV_OUT or [])
-seen = done_runs()
-for d in prev:
+def merge_rows(path):
+    # add the finished-run rows of another results.jsonl (v2-label and pretraining runs only; old labels never)
+    if not Path(path).exists(): return
+    seen = done_runs()
+    with open(PROJECT / "results.jsonl", "a") as fh:
+        for l in open(path):
+            if not l.strip(): continue
+            r = json.loads(l)
+            if r["run"] in seen: continue
+            if not (str(r.get("data", "")).startswith("clean_v2") or r["run"].startswith("pretrain_")): continue
+            seen.add(r["run"]); fh.write(json.dumps(r) + "\n")
+
+def hub_on():
+    return bool(HF_CKPT_REPO and os.environ.get("HF_TOKEN"))
+
+def hub_pull(evals=True):
+    # rows and evaluation files of runs finished in earlier sessions, from HF_CKPT_REPO
+    if not hub_on(): return
+    from huggingface_hub import snapshot_download
+    pats = [f"{PROJECT.name}/results.jsonl"] + ([f"{PROJECT.name}/*/lint_eval_*.json"] if evals else [])
+    try:
+        d = Path(snapshot_download(HF_CKPT_REPO, repo_type="model", token=os.environ["HF_TOKEN"], allow_patterns=pats,
+                                   local_dir=str(Path(WORK) / "hub_sync"))) / PROJECT.name
+    except Exception as e:
+        print(f"no results on {HF_CKPT_REPO} yet ({type(e).__name__})"); return
+    merge_rows(d / "results.jsonl")
+    for f in d.glob("*/lint_eval_*.json"):
+        t = PROJECT / f.parent.name / f.name
+        if not t.exists():
+            t.parent.mkdir(exist_ok=True); shutil.copy(f, t)
+
+def hub_push(name):
+    # after a finished run: results.jsonl and evaluation files not yet on the Hub, in one commit
+    if not hub_on(): return
+    from huggingface_hub import CommitOperationAdd, HfApi
+    hub_pull(evals=False)   # keep rows that another session added meanwhile
+    api = HfApi(token=os.environ["HF_TOKEN"])
+    try:
+        api.create_repo(HF_CKPT_REPO, repo_type="model", private=True, exist_ok=True)
+        have = set(api.list_repo_files(HF_CKPT_REPO, repo_type="model"))
+    except Exception:
+        have = set()
+    ops = [CommitOperationAdd(path_in_repo=f"{PROJECT.name}/results.jsonl", path_or_fileobj=str(PROJECT / "results.jsonl"))]
+    for f in sorted(PROJECT.glob("*/lint_eval_*.json")):
+        rp = f"{PROJECT.name}/{f.parent.name}/{f.name}"
+        if f.parent.name == name or rp not in have:
+            ops.append(CommitOperationAdd(path_in_repo=rp, path_or_fileobj=str(f)))
+    for attempt in range(3):
+        try:
+            api.create_commit(repo_id=HF_CKPT_REPO, repo_type="model", operations=ops, commit_message=f"{name}: results")
+            print(f"results of {name} saved to {HF_CKPT_REPO}"); return
+        except Exception as e:
+            print(f"results upload failed ({type(e).__name__}: {e})"); time.sleep(30 * (attempt + 1))
+    print("results of", name, "are only in this session's output")
+
+# older versions attached in PREV_OUT: copy their run folders and rows; then the results kept on the Hub
+for d in ([PREV_OUT] if isinstance(PREV_OUT, (str, Path)) else list(PREV_OUT or [])):
     src = Path(d) / PROJECT.name
     if not src.exists():
         print(f"[skip] {d}: no {PROJECT.name}/ folder (runs on the old labels are not comparable)"); continue
-    for rd in sorted(x for x in src.iterdir() if x.is_dir()):
+    for rd in subdirs(src):
         if not (PROJECT / rd.name).exists():
             shutil.copytree(rd, PROJECT / rd.name)
-    j = src / "results.jsonl"
-    for l in (open(j) if j.exists() else []):
-        if not l.strip(): continue
-        r = json.loads(l)
-        if r["run"] in seen: continue
-        if not (str(r.get("data", "")).startswith("clean_v2") or r["run"].startswith("pretrain_")): continue
-        seen.add(r["run"])
-        with open(PROJECT / "results.jsonl", "a") as fh: fh.write(json.dumps(r) + "\n")
+    merge_rows(src / "results.jsonl")
+hub_pull()
+print("finished runs:", sorted(done_runs()) or "none")
 
 def fetch_weights(name):
     # best.pt of a finished run: local (or merged from PREV_OUT) first, then the Hugging Face checkpoint repo
@@ -181,6 +256,7 @@ def run(name, **kw):
         if v is None: continue
         cmd += [f"--{k.replace('_', '-')}", str(v)]
     print(" ".join(cmd)); subprocess.run(cmd, check=True)
+    hub_push(name)
 """)
 
 md("## Phases")
@@ -226,14 +302,43 @@ if PHASE == "PL":   # effect of the label review: same models on the official la
 """)
 
 md("""### P6: multi-country pretraining, then fine-tuning on India
-Pretraining data, in order of preference:
-1. an attached RDD2022 copy at `RDD2022_ROOT` (official Pascal VOC folders), countries `P6_COUNTRIES`;
-2. otherwise the official **RDD2020** archive (Arya et al., *Data in Brief* 36, 107133, 2021), Japan + Czech
-   (13,335 labelled images, same four classes), downloaded from its Hugging Face copy `ShixuanAn/RDD2020`
-   (the official S3 links in github.com/sekilab/RoadDamageDetector return "Access Denied").
+Pretraining data (never India), found automatically, in this order:
+1. an attached RDD2022 copy in the official Pascal VOC folders (`<Country>/train/annotations/xmls`);
+2. an attached YOLO-format re-split of RDD2022 (a folder such as `RDD_SPLIT/{train,val,test}/{images,labels}`, file
+   names `<Country>_<id>`), converted by `data_tools/rddsplit_to_pretrain.py`: all three splits of `P6_COUNTRIES`, ids
+   0/1/2/4 -> D00/D10/D20/D40, id 3 (other marks) dropped; the script stops if the ids do not follow that mapping;
+3. nothing attached: the official **RDD2020** archive (Arya et al., *Data in Brief* 36, 107133, 2021), Japan + Czech,
+   downloaded from its Hugging Face copy `ShixuanAn/RDD2020` (the S3 links of github.com/sekilab/RoadDamageDetector
+   return "Access Denied").
 
-India is excluded from pretraining, so no India validation/test image is seen before fine-tuning.""")
+Cite RDD2022 (Arya et al., *Geoscience Data Journal* 11(4), 2024) for 1-2 and RDD2020 for 3. Only a pretraining run
+that finished is fine-tuned from; the pretraining images are deleted afterwards to free disk.""")
 code(r"""
+PRE_TAGS = {"voc": "rdd2022_noindia", "split": "rdd2022split_noindia", "rdd2020": "rdd2020_jpcz"}
+
+def is_voc(d):
+    return any((d / c / "train/annotations/xmls").is_dir() or any((s / c / "train/annotations/xmls").is_dir() for s in subdirs(d))
+               for c in P6_COUNTRIES)
+
+def is_split(d):
+    lab = d / "train" / "labels"
+    return lab.is_dir() and any(next(lab.glob(f"{c}_*.txt"), None) for c in P6_COUNTRIES)
+
+def find_pretrain_data():
+    # (kind, folder): kind is "voc", "split" or "rdd2020" (downloaded, folder None)
+    if RDD2022_ROOT:
+        r = Path(RDD2022_ROOT)
+        assert r.exists(), f"RDD2022_ROOT {r} does not exist"
+        if is_voc(r): return "voc", r
+        d = find_dir(is_split, root=r, max_depth=3)
+        assert d, f"{r}: neither <Country>/train/annotations/xmls nor <split>/labels/<Country>_*.txt found"
+        return "split", d
+    d = find_dir(is_voc)
+    if d: return "voc", d
+    d = find_dir(is_split)
+    if d: return "split", d
+    return "rdd2020", None
+
 def fetch_rdd2020():
     # official RDD2020 train.zip -> train/Japan.zip, train/Czech.zip -> <Country>/{images,annotations/xmls}
     import zipfile
@@ -252,23 +357,35 @@ def fetch_rdd2020():
                 inner.unlink()
     return dst
 
-def pretrain_source():
-    if Path(RDD2022_ROOT).exists():
-        return Path(RDD2022_ROOT), list(P6_COUNTRIES), "rdd2022_noindia"
-    print(f"{RDD2022_ROOT} not found: using the official RDD2020 archive (Japan + Czech) for pretraining")
-    return fetch_rdd2020(), ["Japan", "Czech"], "rdd2020_jpcz"
+def finished_pretrain(arch):
+    # best.pt of a pretraining run that finished (any data source); a half-finished one is never used
+    for tag in PRE_TAGS.values():
+        n = f"pretrain_{arch}__tal__{tag}"
+        if n in done_runs():
+            w = fetch_weights(n)
+            assert w, f"{n} finished, but its best.pt is neither in this session nor on {HF_CKPT_REPO}"
+            print("pretrained weights:", n, "->", w); return w
+    return None
 
 def pretrain(arch):
     # 40 epochs on the other countries (never India); returns the checkpoint to fine-tune from
-    root, countries, tag = pretrain_source()
-    name = f"pretrain_{arch}__tal__{tag}"
-    if name not in done_runs():   # a half-finished pretraining (e.g. its periodic backup) is never fine-tuned from
-        PRE = Path(WORK) / tag
-        if not (PRE / "data.yaml").exists():
-            subprocess.run([sys.executable, f"{REPO}/data_tools/rdd2022_to_yolo.py", "--root", str(root), "--out", str(PRE),
-                            "--countries", *countries, "--val-frac", "0.05"], check=True)
-        run(name, arch=arch, data=str(PRE / "data.yaml"), epochs=40, test_split="val")
-    return fetch_weights(name)
+    w = finished_pretrain(arch)
+    if w: return w
+    kind, root = find_pretrain_data()
+    tag = PRE_TAGS[kind]; name = f"pretrain_{arch}__tal__{tag}"; PRE = Path(WORK) / tag
+    print(f"pretraining data: {kind}, {root or 'official RDD2020 archive (download)'} -> {PRE}")
+    if not (PRE / "data.yaml").exists():
+        if kind == "split":
+            cmd = [sys.executable, f"{REPO}/data_tools/rddsplit_to_pretrain.py", "--root", str(root), "--countries", *P6_COUNTRIES]
+        elif kind == "voc":
+            cmd = [sys.executable, f"{REPO}/data_tools/rdd2022_to_yolo.py", "--root", str(root), "--countries", *P6_COUNTRIES]
+        else:
+            cmd = [sys.executable, f"{REPO}/data_tools/rdd2022_to_yolo.py", "--root", str(fetch_rdd2020()), "--countries", "Japan", "Czech"]
+        subprocess.run(cmd + ["--out", str(PRE), "--val-frac", "0.05"], check=True)
+    run(name, arch=arch, data=str(PRE / "data.yaml"), epochs=40, test_split="val")
+    for d in (PRE, Path(WORK) / "rdd2020_src"):   # free disk: the pretraining images are not needed any more
+        shutil.rmtree(d, ignore_errors=True)
+    return finished_pretrain(arch)
 
 if PHASE == "P6":
     for arch in P6_ARCHS:
@@ -312,7 +429,7 @@ if PHASE == "PC":
         print("components chosen by hand:", chosen)
     else:
         teacher = TEACHER or fetch_weights(f"teacher_yolo11m__tal__s0__{IMGSZ}")
-        pre_lint = fetch_weights("pretrain_lint__tal__rdd2022_noindia") or fetch_weights("pretrain_lint__tal__rdd2020_jpcz")
+        pre_lint = finished_pretrain("lint")
         cmd = [sys.executable, f"{REPO}/scripts/select_components.py", "--results", str(PROJECT / "results.jsonl"),
                "--project", str(PROJECT), "--imgsz", str(IMGSZ), "--margin", str(PC_MARGIN)]
         cmd += ["--teacher", teacher] if teacher else []

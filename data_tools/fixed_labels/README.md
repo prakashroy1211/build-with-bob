@@ -12,3 +12,6 @@ India release). Why this was needed and what was checked: `docs/LABEL_FIX_V2.md`
 
 The annotations are derived from the Road Damage Dataset by Arya et al. (RDD2020 / RDD2022). Cite their papers, and
 keep the original dataset's licence and attribution when you share these files.
+
+On Kaggle: Kaggle unpacks this zip into a folder `india_labels_v2_official/` when the repository is uploaded as a
+dataset. `rebuild_from_official.py apply` (and the notebooks) read that folder directly; nothing has to be re-zipped.

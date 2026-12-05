@@ -255,13 +255,31 @@ def cmd_build(a):
         write_dataset(root, Path(a.out), labels, a.decisions, set(a.decision_splits.split(",")), a.copy_images, warps)
 
 
-def cmd_apply(a):
-    z = zipfile.ZipFile(a.labels_zip)
+def read_labels(path) -> dict:
+    """{(split, stem): label text} from the labels zip, or from the folder Kaggle makes of it.
+
+    Kaggle unpacks every .zip inside an uploaded dataset into a folder of the same name (without .zip), so
+    <path> may be missing while <path without .zip>/<split>/labels/*.txt exists."""
+    p = Path(path)
+    if not p.exists() and p.suffix == ".zip" and p.with_suffix("").is_dir():
+        p = p.with_suffix("")
     labels = {}
-    for n in z.namelist():
-        if n.endswith(".txt"):
-            split, _, f = n.split("/")
-            labels[(split, Path(f).stem)] = z.read(n).decode()
+    if p.is_dir():
+        for f in sorted(p.glob("*/labels/*.txt")):
+            labels[(f.parent.parent.name, f.stem)] = f.read_text()
+    else:
+        with zipfile.ZipFile(p) as z:
+            for n in z.namelist():
+                if n.endswith(".txt"):
+                    split, _, f = n.split("/")
+                    labels[(split, Path(f).stem)] = z.read(n).decode()
+    if not labels:
+        raise SystemExit(f"no <split>/labels/*.txt in {path}")
+    return labels
+
+
+def cmd_apply(a):
+    labels = read_labels(a.labels_zip)
     write_dataset(Path(a.root), Path(a.out), labels, a.decisions, set(a.decision_splits.split(",")), a.copy_images)
 
 
@@ -279,7 +297,7 @@ def main():
     b.set_defaults(fn=cmd_build)
     p = sub.add_parser("apply")
     p.add_argument("--root", required=True)
-    p.add_argument("--labels-zip", required=True)
+    p.add_argument("--labels-zip", required=True, help="labels zip, or the folder Kaggle unpacks it into")
     p.add_argument("--out", required=True)
     p.add_argument("--decisions", default=None, help="reviewed decisions CSV (omit for the official labels)")
     p.add_argument("--decision-splits", default="train,val",
