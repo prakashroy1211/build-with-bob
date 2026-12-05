@@ -24,6 +24,24 @@ These numbers are not yet a fair comparison (section 2), but the conclusion is u
 does not beat YOLO11n.** It is 3.8 points lower on test with the same sign in all three seeds. Do not claim the
 architecture as an improvement.
 
+### 1b. Fair re-evaluation (notebook `phase-2-p1-evaluation`, Ultralytics 8.4.227, NMS IoU 0.5, conf 0.001)
+
+| model | seed | P | R | mAP50 | mAP50-95 | test P / R at the val best-F1 threshold |
+|---|---:|---:|---:|---:|---:|---|
+| YOLO11n | 0 | *0.302* | *0.276* | *0.246* | *0.088* | *wrong file: the epoch-29 copy from Hugging Face* |
+| YOLO11n | 1 | 0.380 | 0.315 | 0.339 | 0.133 | 0.54 / 0.39 |
+| YOLO11n | 2 | 0.409 | 0.385 | 0.355 | 0.137 | 0.57 / 0.43 |
+| LiNT | 0 | 0.372 | 0.306 | 0.324 | 0.125 | 0.57 / 0.39 |
+| LiNT | 1 | 0.381 | 0.351 | 0.336 | 0.134 | 0.50 / 0.46 |
+| LiNT | 2 | 0.355 | 0.310 | 0.319 | 0.121 | 0.47 / 0.43 |
+
+YOLO11n seeds 1 and 2 reproduce their training-time numbers exactly. With the same NMS setting, LiNT averages
+0.327 mAP50, about 2 points below YOLO11n (0.347). Paired bootstrap of LiNT minus YOLO11n (test AP50, 500 draws):
+seed 1 +0.2 points (95 % CI −2.5 to +2.4, no difference); seed 2 −4.2 points (CI −6.2 to −2.3, LiNT worse).
+Seed 0 still has to be redone with the final checkpoint from `aiswarya9302/lint-yolo-session-backups`,
+`phase_P1/P1_session_backup_20261203_145524.zip` → `runs_v2/P1_yolo11_tal_s0/weights/best.pt` (about 5.5 MB because
+the optimizer is stripped; its test mAP50 should come out near 0.349).
+
 ## 2. Problems in the notebook's comparison (fix before any number goes in the paper)
 
 1. **The YOLO11n seed-0 checkpoint used in the later analysis is the wrong one.** The copy on Hugging Face is the
@@ -132,7 +150,11 @@ seed noise. LiNT also builds at the s size (9.60 M parameters, 24.7 GFLOPs, vs 9
   have the same classes and annotation format, roughly 3-4 times as many labelled images as India, and similar
   street-level viewpoints. Phase `P6` expects them at `/kaggle/input/rdd2022/RDD2022` in the original Pascal VOC folders. India
   is excluded from pretraining, so no India test image is seen. China_Drone (top-down) is left out too.
-  `P6_ARCHS` (default `["yolo11"]`) sets which models are pretrained.
+  `P6_ARCHS` (default `["yolo11"]`) sets which models are pretrained and `P6_COUNTRIES` which countries are used
+  (default Japan, Czech, United_States, China_MotorBike; Norway is optional because its images are large).
+  The per-country zips are linked from the official page, github.com/sekilab/RoadDamageDetector. The converter also
+  finds country folders nested one level deeper, as zips often extract that way. Set `LOCAL_REPO` in the notebook
+  to an attached Kaggle copy of this repository if you do not use a `GITHUB_TOKEN` secret.
 * **Optional external test set:** the "Indian Roads Dataset" on Kaggle (4,000+ Indian road images, YOLO format,
   three classes including potholes and speed-breakers). Use it only to test pothole generalisation, after checking
   its licence and label quality. That has not been checked here.

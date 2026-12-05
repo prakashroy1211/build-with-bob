@@ -65,6 +65,8 @@ HF_DATASET = "aiswarya9302/RDD_2022India_balanced_augmented"
 HF_CKPT_REPO = "aiswarya9302/lint-yolo-checkpoints"   # checkpoints are backed up here every 20 min + at the end (needs HF_TOKEN)
 RDD2022_ROOT = "/kaggle/input/rdd2022/RDD2022"        # attach an RDD2022 dataset for P6; folder with Japan/, Czech/ ...
 P6_ARCHS   = ["yolo11"]      # P6: architectures to pretrain + fine-tune, e.g. ["yolo11", "lint"]
+P6_COUNTRIES = ["Japan", "Czech", "United_States", "China_MotorBike"]   # P6: add "Norway" if disk and time allow
+LOCAL_REPO = None            # path of an attached Kaggle dataset holding this repository (instead of git clone)
 TEACHER    = None            # set to a trained teacher best.pt for P5b, or leave None to use P5a's output
 DECISIONS  = "data_tools/audit_results/label_decisions_v2.csv"   # reviewed label decisions (train/val); None = official labels only
 PREV_OUT   = []              # earlier v2 outputs to merge, e.g. ["/kaggle/input/lint-yolo-p1", "/kaggle/input/lint-yolo-p1b"]
@@ -93,6 +95,8 @@ if os.environ.get("HF_TOKEN") and HF_CKPT_REPO:
 
 code(r"""
 REPO = Path(WORK) / "build-with-bob"
+if not REPO.exists() and LOCAL_REPO:
+    shutil.copytree(LOCAL_REPO, REPO)
 if not REPO.exists():
     url = REPO_URL.replace("https://", f"https://{os.environ['GITHUB_TOKEN']}@") if os.environ.get("GITHUB_TOKEN") else REPO_URL
     subprocess.run(["git", "clone", "-b", REPO_BRANCH, "--depth", "1", url, str(REPO)], check=True)
@@ -231,8 +235,7 @@ def pretrain(arch):
     PRE = Path(WORK) / "rdd2022_noindia"
     if not (PRE / "data.yaml").exists():
         subprocess.run([sys.executable, f"{REPO}/data_tools/rdd2022_to_yolo.py", "--root", RDD2022_ROOT, "--out", str(PRE),
-                        "--countries", "Japan", "Czech", "United_States", "China_MotorBike", "Norway",
-                        "--val-frac", "0.05"], check=True)
+                        "--countries", *P6_COUNTRIES, "--val-frac", "0.05"], check=True)
     run(name, arch=arch, data=str(PRE / "data.yaml"), epochs=40, test_split="val")
     return fetch_weights(name)
 

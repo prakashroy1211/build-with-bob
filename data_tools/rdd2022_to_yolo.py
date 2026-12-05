@@ -53,6 +53,15 @@ def parse_xml(p: Path):
     return W, H, boxes
 
 
+def find_country(root: Path, country: str) -> Path | None:
+    """The country folder, directly under root or nested (zips often extract into an extra folder)."""
+    if (root / country / "train" / "annotations" / "xmls").is_dir():
+        return root / country
+    for xd in sorted(root.glob(f"**/{country}/train/annotations/xmls")):
+        return xd.parents[2]
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", required=True, help="folder containing the country folders")
@@ -71,11 +80,12 @@ def main():
     stats = Counter()
     items = []
     for c in a.countries:
-        xd = Path(a.root) / c / "train" / "annotations" / "xmls"
-        idir = Path(a.root) / c / "train" / "images"
-        if not xd.exists():
-            print(f"skip {c}: {xd} not found")
+        cdir = find_country(Path(a.root), c)
+        if cdir is None:
+            print(f"skip {c}: no {c}/train/annotations/xmls under {a.root}")
             continue
+        xd, idir = cdir / "train" / "annotations" / "xmls", cdir / "train" / "images"
+        print(f"{c}: {cdir}")
         for xp in sorted(xd.glob("*.xml")):
             ip = next((idir / f"{xp.stem}{e}" for e in (".jpg", ".jpeg", ".png") if (idir / f"{xp.stem}{e}").exists()),
                       None)
@@ -85,6 +95,9 @@ def main():
             if not boxes and rng.random() > a.background_frac:
                 continue
             items.append((c, ip, W, H, boxes))
+    if not items:
+        raise SystemExit(f"no RDD2022 images found under {a.root} for {a.countries}; expected "
+                         "<root>/<Country>/train/images and <root>/<Country>/train/annotations/xmls")
     rng.shuffle(items)
     n_val = int(len(items) * a.val_frac)
     for k, (c, ip, W, H, boxes) in enumerate(items):
