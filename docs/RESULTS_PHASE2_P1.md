@@ -129,7 +129,7 @@ precision you need, and report the recall at that threshold together with the PR
 | step | what | why | Kaggle time, 2 × T4 (estimate) |
 |---|---|---|---|
 | 0 | re-evaluate the six checkpoints (cell above); free Hugging Face storage | numbers you can publish | < 1 h |
-| 1 | `P6`: pretrain YOLO11n on RDD2022 without India (40 epochs), fine-tune on India, seeds 0-2 | more training data for every class, including D10 and small damage; the largest expected gain | about 4-5 h + 3 × 2.2 h |
+| 1 | `P6`: pretrain YOLO11n on other countries (RDD2020 Japan + Czech by default; RDD2022 without India if attached), 40 epochs, fine-tune on India, seeds 0-2 | more training data for every class, including D10 and small damage; the largest expected gain | about 4-5 h + 3 × 2.2 h |
 | 2 | `P5a` + `P5b`: teacher YOLO11m, then distil into YOLO11n | the student keeps nano speed | about 4 h + 3 × 2.5 h |
 | 3 | `P3`: NC-TAL / NT-TAL assigners on YOLO11n | targets the "seen but not trusted" failure, no inference cost | 2.2 h per run |
 | 4 | YOLO11s (9.4 M parameters, 21.4 GFLOPs) next to YOLO11n | still real-time on a T4 or Jetson Orin-class device; a bigger model is a reliable gain | 3 × about 3 h |
@@ -146,15 +146,34 @@ seed noise. LiNT also builds at the s size (9.60 M parameters, 24.7 GFLOPs, vs 9
 * **Keep RDD2022 India as the main benchmark.** It is the public, box-annotated road-damage dataset recorded on
   Indian roads: 7,706 images at 720 × 720 from a vehicle-mounted smartphone, the 4 CRDDC classes. Moving away from
   it would remove "Indian" from the paper.
-* **Add the other RDD2022 countries for pretraining** (Japan, Czech Republic, Norway, United States, China). They
-  have the same classes and annotation format, roughly 3-4 times as many labelled images as India, and similar
-  street-level viewpoints. Phase `P6` expects them at `/kaggle/input/rdd2022/RDD2022` in the original Pascal VOC folders. India
-  is excluded from pretraining, so no India test image is seen. China_Drone (top-down) is left out too.
-  `P6_ARCHS` (default `["yolo11"]`) sets which models are pretrained and `P6_COUNTRIES` which countries are used
-  (default Japan, Czech, United_States, China_MotorBike; Norway is optional because its images are large).
-  The per-country zips are linked from the official page, github.com/sekilab/RoadDamageDetector. The converter also
-  finds country folders nested one level deeper, as zips often extract that way. Set `LOCAL_REPO` in the notebook
-  to an attached Kaggle copy of this repository if you do not use a `GITHUB_TOKEN` secret.
+* **Add other countries for pretraining.** All of them come from the same published release as the India data,
+  so the paper cites the same sources:
+  * RDD2022: D. Arya et al., "RDD2022: A multi-national image dataset for automatic road damage detection",
+    *Geoscience Data Journal* 11(4):846-862, 2024 (arXiv:2209.08538); challenge paper: D. Arya et al.,
+    "Crowdsensing-based Road Damage Detection Challenge (CRDDC'2022)", IEEE Big Data 2022, pp. 6378-6386.
+  * RDD2020: D. Arya et al., "RDD2020: An annotated image dataset for automatic road damage detection using deep
+    learning", *Data in Brief* 36:107133, 2021, doi:10.1016/j.dib.2021.107133.
+  * Licence: CC BY-SA 4.0. Same four classes (D00, D10, D20, D40) and Pascal VOC XML boxes as India.
+
+  **Where to get them.** The GitHub repository github.com/sekilab/RoadDamageDetector holds no zip files; its README
+  links to zips on Amazon S3, and those links now return "Access Denied" (checked 2026-12-05). Two working options:
+  1. *Default, no manual step:* the official RDD2020 `train.zip` (Japan 10,506 images, Czech 2,829 images), from its
+     Hugging Face copy `ShixuanAn/RDD2020`. If `/kaggle/input/rdd2022/RDD2022` is not attached, phase `P6`
+     downloads it, extracts Japan and Czech, and pretrains on them (run name `pretrain_<arch>__tal__rdd2020_jpcz`).
+     Converted Czech alone gives 1,502 training images with 948 D00, 378 D10, 158 D20 and 193 D40 boxes after the
+     converter's filtering; its 378 training D10 boxes alone are more than India's 150.
+  2. *Full RDD2022 (adds United States, Norway, China):* download it from the official figshare record
+     (doi:10.6084/m9.figshare.21431547, linked from the RDD2022 paper), upload it to Kaggle as a dataset, and attach
+     it at `/kaggle/input/rdd2022/RDD2022`. `P6` then uses `P6_COUNTRIES` (default Japan, Czech, United_States,
+     China_MotorBike) and the run name ends in `rdd2022_noindia`.
+
+  India is never used for pretraining, so no India test image is seen. China_Drone (top-down) is left out. Do not
+  use unofficial merged copies such as `dronefreak/RDD2022` on Hugging Face: they mix India into a new random split
+  and are not the published release. `P6_ARCHS` (default `["yolo11"]`) sets which models are pretrained. Only a
+  pretraining run that finished (listed in `results.jsonl`) is used for fine-tuning; a half-finished one is trained
+  again. The converter reads both layouts (`<Country>/train/annotations/xmls` and `<Country>/annotations/xmls`),
+  also one folder deeper, and skips macOS `__MACOSX` / `._` files. Set `LOCAL_REPO` in the notebook to an attached
+  Kaggle copy of this repository if you do not use a `GITHUB_TOKEN` secret.
 * **Optional external test set:** the "Indian Roads Dataset" on Kaggle (4,000+ Indian road images, YOLO format,
   three classes including potholes and speed-breakers). Use it only to test pothole generalisation, after checking
   its licence and label quality. That has not been checked here.

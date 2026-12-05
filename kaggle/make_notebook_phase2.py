@@ -63,7 +63,8 @@ REPO_URL   = "https://github.com/prakashroy1211/build-with-bob.git"
 REPO_BRANCH= "claude/upbeat-hypatia-67vcos"
 HF_DATASET = "aiswarya9302/RDD_2022India_balanced_augmented"
 HF_CKPT_REPO = "aiswarya9302/lint-yolo-checkpoints"   # checkpoints are backed up here every 20 min + at the end (needs HF_TOKEN)
-RDD2022_ROOT = "/kaggle/input/rdd2022/RDD2022"        # attach an RDD2022 dataset for P6; folder with Japan/, Czech/ ...
+RDD2022_ROOT = "/kaggle/input/rdd2022/RDD2022"        # P6: attached RDD2022 copy with Japan/, Czech/ ...; if missing,
+                                                     #     the official RDD2020 archive (Japan + Czech) is downloaded
 P6_ARCHS   = ["yolo11"]      # P6: architectures to pretrain + fine-tune, e.g. ["yolo11", "lint"]
 P6_COUNTRIES = ["Japan", "Czech", "United_States", "China_MotorBike"]   # P6: add "Norway" if disk and time allow
 LOCAL_REPO = None            # path of an attached Kaggle dataset holding this repository (instead of git clone)
@@ -224,19 +225,49 @@ if PHASE == "PL":   # effect of the label review: same models on the official la
     run(f"lint__tal_officiallabels__s0__{IMGSZ}", arch="lint", data=off)
 """)
 
-md("""### P6: multi-country pretraining (attach an RDD2022 dataset with the original Pascal VOC folders)
+md("""### P6: multi-country pretraining, then fine-tuning on India
+Pretraining data, in order of preference:
+1. an attached RDD2022 copy at `RDD2022_ROOT` (official Pascal VOC folders), countries `P6_COUNTRIES`;
+2. otherwise the official **RDD2020** archive (Arya et al., *Data in Brief* 36, 107133, 2021), Japan + Czech
+   (13,335 labelled images, same four classes), downloaded from its Hugging Face copy `ShixuanAn/RDD2020`
+   (the official S3 links in github.com/sekilab/RoadDamageDetector return "Access Denied").
+
 India is excluded from pretraining, so no India validation/test image is seen before fine-tuning.""")
 code(r"""
+def fetch_rdd2020():
+    # official RDD2020 train.zip -> train/Japan.zip, train/Czech.zip -> <Country>/{images,annotations/xmls}
+    import zipfile
+    dst = Path(WORK) / "rdd2020_src"
+    if not all(any(dst.glob(f"**/{c}/annotations/xmls")) for c in ("Japan", "Czech")):
+        from huggingface_hub import hf_hub_download
+        z = hf_hub_download("ShixuanAn/RDD2020", "train.zip", repo_type="dataset", token=os.environ.get("HF_TOKEN"))
+        dst.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(z) as outer:
+            for c in ("Japan", "Czech"):
+                inner = dst / f"{c}.zip"
+                with outer.open(f"train/{c}.zip") as src, open(inner, "wb") as out:
+                    shutil.copyfileobj(src, out, 1 << 24)
+                with zipfile.ZipFile(inner) as iz:
+                    iz.extractall(dst, members=[n for n in iz.namelist() if not n.startswith("__MACOSX")])
+                inner.unlink()
+    return dst
+
+def pretrain_source():
+    if Path(RDD2022_ROOT).exists():
+        return Path(RDD2022_ROOT), list(P6_COUNTRIES), "rdd2022_noindia"
+    print(f"{RDD2022_ROOT} not found: using the official RDD2020 archive (Japan + Czech) for pretraining")
+    return fetch_rdd2020(), ["Japan", "Czech"], "rdd2020_jpcz"
+
 def pretrain(arch):
-    # 40 epochs on RDD2022 without India; returns the checkpoint to fine-tune from
-    name = f"pretrain_{arch}__tal__rdd2022_noindia"
-    w = fetch_weights(name)
-    if w: return w
-    PRE = Path(WORK) / "rdd2022_noindia"
-    if not (PRE / "data.yaml").exists():
-        subprocess.run([sys.executable, f"{REPO}/data_tools/rdd2022_to_yolo.py", "--root", RDD2022_ROOT, "--out", str(PRE),
-                        "--countries", *P6_COUNTRIES, "--val-frac", "0.05"], check=True)
-    run(name, arch=arch, data=str(PRE / "data.yaml"), epochs=40, test_split="val")
+    # 40 epochs on the other countries (never India); returns the checkpoint to fine-tune from
+    root, countries, tag = pretrain_source()
+    name = f"pretrain_{arch}__tal__{tag}"
+    if name not in done_runs():   # a half-finished pretraining (e.g. its periodic backup) is never fine-tuned from
+        PRE = Path(WORK) / tag
+        if not (PRE / "data.yaml").exists():
+            subprocess.run([sys.executable, f"{REPO}/data_tools/rdd2022_to_yolo.py", "--root", str(root), "--out", str(PRE),
+                            "--countries", *countries, "--val-frac", "0.05"], check=True)
+        run(name, arch=arch, data=str(PRE / "data.yaml"), epochs=40, test_split="val")
     return fetch_weights(name)
 
 if PHASE == "P6":
@@ -281,7 +312,7 @@ if PHASE == "PC":
         print("components chosen by hand:", chosen)
     else:
         teacher = TEACHER or fetch_weights(f"teacher_yolo11m__tal__s0__{IMGSZ}")
-        pre_lint = fetch_weights("pretrain_lint__tal__rdd2022_noindia")
+        pre_lint = fetch_weights("pretrain_lint__tal__rdd2022_noindia") or fetch_weights("pretrain_lint__tal__rdd2020_jpcz")
         cmd = [sys.executable, f"{REPO}/scripts/select_components.py", "--results", str(PROJECT / "results.jsonl"),
                "--project", str(PROJECT), "--imgsz", str(IMGSZ), "--margin", str(PC_MARGIN)]
         cmd += ["--teacher", teacher] if teacher else []

@@ -37,6 +37,24 @@ def test_nested_layout_and_india_excluded(tmp_path):
     assert lab[0] == "3"                             # D40 -> class 3
 
 
+def test_rdd2020_layout_and_macosx_skipped(tmp_path):
+    # RDD2020 train.zip: <Country>/{images,annotations/xmls} (no train/ level), plus macOS "._" junk files
+    src = tmp_path / "in"
+    for i in range(3):
+        (src / "Czech" / "images").mkdir(parents=True, exist_ok=True)
+        (src / "Czech" / "annotations" / "xmls").mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (600, 600)).save(src / "Czech" / "images" / f"Czech_{i:06d}.jpg")
+        (src / "Czech" / "annotations" / "xmls" / f"Czech_{i:06d}.xml").write_text(XML.format(n="D10"))
+    (src / "Czech" / "annotations" / "xmls" / "._Czech_000000.xml").write_bytes(b"\x00\x05\x16\x07")
+    (src / "__MACOSX" / "Czech" / "annotations" / "xmls").mkdir(parents=True)
+    out = tmp_path / "out"
+    r = subprocess.run([sys.executable, str(SCRIPT), "--root", str(src), "--out", str(out),
+                        "--countries", "Czech", "--val-frac", "0"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    labs = sorted((out / "train" / "labels").glob("*.txt"))
+    assert len(labs) == 3 and labs[0].read_text().split()[0] == "1"   # D10 -> class 1
+
+
 def test_no_images_fails(tmp_path):
     r = subprocess.run([sys.executable, str(SCRIPT), "--root", str(tmp_path), "--out", str(tmp_path / "o"),
                         "--countries", "Japan"], capture_output=True, text=True)

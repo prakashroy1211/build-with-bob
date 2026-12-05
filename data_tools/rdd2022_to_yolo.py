@@ -3,10 +3,10 @@
 Convert the official multi-country RDD2022 release (Pascal VOC XML) into a 4-class YOLO dataset for
 *pretraining*, excluding India by default so that no India validation/test image can leak in.
 
-Expected input layout (the figshare / CRDDC'2022 release, also mirrored on Kaggle):
-    RDD2022/<Country>/train/images/*.jpg
-    RDD2022/<Country>/train/annotations/xmls/*.xml
-Countries: China_Drone, China_MotorBike, Czech, India, Japan, Norway, United_States.
+Accepted input layouts (country folders may sit one or more levels below --root):
+    RDD2022 (figshare / CRDDC'2022 release):  <Country>/train/images/*.jpg, <Country>/train/annotations/xmls/*.xml
+    RDD2020 (train.zip -> train/<Country>.zip): <Country>/images/*.jpg,       <Country>/annotations/xmls/*.xml
+Countries: China_Drone, China_MotorBike, Czech, India, Japan, Norway, United_States (RDD2020: Czech, India, Japan).
 Only D00, D10, D20, D40 are kept (other codes such as D43/D44/D50/Repair are dropped, so painted-marking
 classes can never be merged into potholes).  Large images (Norway is 3650 x 2044) are downscaled so the
 longest side is at most --max-side; YOLO labels are normalised, so they stay valid.
@@ -53,12 +53,19 @@ def parse_xml(p: Path):
     return W, H, boxes
 
 
-def find_country(root: Path, country: str) -> Path | None:
-    """The country folder, directly under root or nested (zips often extract into an extra folder)."""
-    if (root / country / "train" / "annotations" / "xmls").is_dir():
-        return root / country
-    for xd in sorted(root.glob(f"**/{country}/train/annotations/xmls")):
-        return xd.parents[2]
+def find_country(root: Path, country: str) -> tuple[Path, Path] | None:
+    """(xml folder, image folder) of a country's labelled images, directly under root or nested.
+
+    Accepts the RDD2022 layout <Country>/train/{images,annotations/xmls} and the RDD2020 layout
+    <Country>/{images,annotations/xmls} (RDD2020 train.zip -> train/<Country>.zip); macOS '__MACOSX' copies are ignored."""
+    for pattern in (f"{country}/train/annotations/xmls", f"{country}/annotations/xmls",
+                    f"**/{country}/train/annotations/xmls", f"**/{country}/annotations/xmls"):
+        for xd in sorted(root.glob(pattern)):
+            if "__MACOSX" in xd.parts or not xd.is_dir():
+                continue
+            idir = xd.parent.parent / "images"
+            if idir.is_dir():
+                return xd, idir
     return None
 
 
@@ -80,13 +87,15 @@ def main():
     stats = Counter()
     items = []
     for c in a.countries:
-        cdir = find_country(Path(a.root), c)
-        if cdir is None:
-            print(f"skip {c}: no {c}/train/annotations/xmls under {a.root}")
+        found = find_country(Path(a.root), c)
+        if found is None:
+            print(f"skip {c}: no {c}/train/annotations/xmls or {c}/annotations/xmls under {a.root}")
             continue
-        xd, idir = cdir / "train" / "annotations" / "xmls", cdir / "train" / "images"
-        print(f"{c}: {cdir}")
+        xd, idir = found
+        print(f"{c}: {xd}")
         for xp in sorted(xd.glob("*.xml")):
+            if xp.name.startswith("._"):
+                continue
             ip = next((idir / f"{xp.stem}{e}" for e in (".jpg", ".jpeg", ".png") if (idir / f"{xp.stem}{e}").exists()),
                       None)
             if ip is None:
