@@ -34,7 +34,7 @@ Run order (GPU T4 x2, Internet on). Each phase skips runs that already finished 
 | `P5b` distill | LiNT+TAL distilled from YOLO11m, seeds 0-2; YOLO11n+TAL distilled (seed 0) | precision at zero inference cost | 10 |
 | `P3` assigners | NT-TAL on YOLO11n and LiNT; LiNT + NC-TAL, ntta_nc, NC-TAL (power 0.5) | assigner table | 13 |
 | `P4` resolution | LiNT+TAL and YOLO11n+TAL trained at 800 px | small damage; only training-time resolution can help | 8 |
-| `P6` pretrain | RDD2022 without India (40 ep) -> fine-tune LiNT on India, seeds 0-2 | more D10 and small damage examples | 12 |
+| `P6` pretrain | RDD2022 without India (40 ep) -> fine-tune on India, seeds 0-2, for each arch in `P6_ARCHS` (default YOLO11n) | more D10 and small damage examples | 12 per arch |
 | `P2` arch ablation | dlrb_plain / dlrb_acnet / dlrb / sdi / lint_plus (all +TAL) | which block matters (paper table) | 12 |
 | `P7` class weights | LiNT+TAL with cls_pw 0.5 | rare D10 | 2.5 |
 | `PL` label review | YOLO11n+TAL and LiNT+TAL (seed 0) on the official labels **without** the review | does the review help? | 5 |
@@ -47,7 +47,7 @@ reports a supplementary "relabelled test" (the same review applied to test).
 **Resuming across Kaggle versions.** Kaggle stops a session after 12 h, so run one phase per version. Attach the
 previous versions' outputs and list them in `PREV_OUT`: their `runs_v2` run folders and `results.jsonl` rows are
 merged and finished runs are skipped. With `HF_TOKEN` set, checkpoints are also uploaded to `HF_CKPT_REPO` under
-`runs_v2/<run>/` after every save.
+`runs_v2/<run>/` every 20 minutes and at the end of each run (`LINT_HF_EVERY_MIN`).
 """)
 
 code(r"""
@@ -62,8 +62,9 @@ NMS_IOU    = 0.5
 REPO_URL   = "https://github.com/prakashroy1211/build-with-bob.git"
 REPO_BRANCH= "claude/upbeat-hypatia-67vcos"
 HF_DATASET = "aiswarya9302/RDD_2022India_balanced_augmented"
-HF_CKPT_REPO = "aiswarya9302/lint-yolo-checkpoints"   # checkpoints are uploaded here after every save (needs HF_TOKEN)
+HF_CKPT_REPO = "aiswarya9302/lint-yolo-checkpoints"   # checkpoints are backed up here every 20 min + at the end (needs HF_TOKEN)
 RDD2022_ROOT = "/kaggle/input/rdd2022/RDD2022"        # attach an RDD2022 dataset for P6; folder with Japan/, Czech/ ...
+P6_ARCHS   = ["yolo11"]      # P6: architectures to pretrain + fine-tune, e.g. ["yolo11", "lint"]
 TEACHER    = None            # set to a trained teacher best.pt for P5b, or leave None to use P5a's output
 DECISIONS  = "data_tools/audit_results/label_decisions_v2.csv"   # reviewed label decisions (train/val); None = official labels only
 PREV_OUT   = []              # earlier v2 outputs to merge, e.g. ["/kaggle/input/lint-yolo-p1", "/kaggle/input/lint-yolo-p1b"]
@@ -87,7 +88,7 @@ try:
 except Exception:
     pass
 if os.environ.get("HF_TOKEN") and HF_CKPT_REPO:
-    os.environ["LINT_HF_REPO_ID"] = HF_CKPT_REPO   # LiNTTrainer uploads last/best after every save
+    os.environ["LINT_HF_REPO_ID"] = HF_CKPT_REPO   # LiNTTrainer backs up last/best every 20 min + at the end
 """)
 
 code(r"""
@@ -236,9 +237,10 @@ def pretrain(arch):
     return fetch_weights(name)
 
 if PHASE == "P6":
-    pre_best = pretrain("lint")
-    for s in (0, 1, 2):
-        run(f"lint__tal_pre__s{s}__{IMGSZ}", weights=pre_best, seed=s)
+    for arch in P6_ARCHS:
+        pre_best = pretrain(arch)
+        for s in (0, 1, 2):
+            run(f"{arch}__tal_pre__s{s}__{IMGSZ}", arch=arch, weights=pre_best, seed=s)
 """)
 
 md("""### P8: RF-DETR baseline (transformer, ~32 M parameters)

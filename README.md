@@ -33,6 +33,7 @@ recipe).
 ## Read first
 
 * `docs/LABEL_FIX_V2.md`: the class-mapping error, labels v2 and the reviewed decisions.
+* `docs/RESULTS_PHASE2_P1.md`: Phase-2 P1 results (YOLO11n vs LiNT, 3 seeds), problems in that comparison, and what to run next.
 * `docs/DATASET_AUDIT.md`: label problems found in RDD2022-India (doubled annotations, cross-class conflicts,
   painted markings labelled as potholes, road-band boxes) and measured annotation noise.
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
