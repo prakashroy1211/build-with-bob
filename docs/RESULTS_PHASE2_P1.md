@@ -1,4 +1,4 @@
-# Phase 2, P1: YOLO11n vs LiNT-YOLO on labels v2
+# Phase 2: P1 (YOLO11n vs LiNT-YOLO) and P6 (multi-country pretraining), labels v2
 
 Source: the Kaggle notebook `lint-yolo-phase2.ipynb` (December 2026 runs). All numbers are on the official v2
 **test** split (1,166 images, 967 objects), 150 epochs, 640 px, 2 × T4, TAL assigner, three seeds per model.
@@ -124,24 +124,67 @@ Papers that report such numbers usually leak augmented copies or near-duplicate 
 report the validation set. A real-time system chooses its operating point: pick the threshold on validation for the
 precision you need, and report the recall at that threshold together with the PR curve.
 
-## 4. What to run next (in this order)
+## 4. P6: pretraining on the other RDD2022 countries, then fine-tuning on India
 
-| step | what | why | Kaggle time, 2 × T4 (estimate) |
-|---|---|---|---|
-| 0 | re-evaluate the six checkpoints (cell above); free Hugging Face storage | numbers you can publish | < 1 h |
-| 1 | `P6`: pretrain YOLO11n on the other RDD2022 countries (or RDD2020 Japan + Czech when nothing is attached), 40 epochs, fine-tune on India, seeds 0-2 | more training data for every class, including D10 and small damage; the largest expected gain | about 4-5 h + 3 × 2.2 h |
-| 2 | `P5a` + `P5b`: teacher YOLO11m, then distil into YOLO11n | the student keeps nano speed | about 4 h + 3 × 2.5 h |
-| 3 | `P3`: NC-TAL / NT-TAL assigners on YOLO11n | targets the "seen but not trusted" failure, no inference cost | 2.2 h per run |
-| 4 | YOLO11s (9.4 M parameters, 21.4 GFLOPs) next to YOLO11n | still real-time on a T4 or Jetson Orin-class device; a bigger model is a reliable gain | 3 × about 3 h |
-| 5 | `PC`: combine the steps that helped, three seeds, with a matched baseline | the headline result | |
+Source: Kaggle notebook `lint-yolo-phase2` (P6 version, 6 December 2026), Ultralytics 8.4.223, NMS IoU 0.5, test
+split as in section 1. Pretraining: YOLO11n from COCO weights, 40 epochs on 20,384 images of Japan, Czech, Norway,
+United States and China (MotorBike) from the Kaggle copy `aliabdelmenam/rdd-2022` (`RDD_SPLIT`, all three splits,
+never India), 1.76 h. On its own held-out 1,072 images it reached mAP50 0.592 (P 0.687, R 0.529). Fine-tuning: the
+default recipe (150 epochs, patience 50, MuSGD lr 0.01 with warm-up), seeds 0-2, 1.5-1.7 h each.
 
-Pin one Ultralytics version, use the same NMS IoU everywhere (0.5, as `run_experiment.py`), and use the
-`results.jsonl` rows written by `run_experiment.py` rather than hand-written evaluation cells.
+| model | seed | P | R | mAP50 | mAP50-95 | AP50 D00 | AP50 D10 | AP50 D20 | AP50 D40 | mean D00/D20/D40 | best val mAP50 (epoch) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pretrained + fine-tune | 0 | 0.408 | 0.329 | 0.329 | 0.132 | 0.312 | 0.011 | 0.582 | 0.411 | 0.435 | 0.387 (81) |
+| pretrained + fine-tune | 1 | 0.368 | 0.345 | 0.335 | 0.132 | 0.320 | 0.003 | 0.583 | 0.433 | 0.446 | 0.395 (75) |
+| pretrained + fine-tune | 2 | 0.375 | 0.309 | 0.334 | 0.130 | 0.330 | 0.030 | 0.553 | 0.422 | 0.435 | 0.379 (65) |
+| **mean** | | **0.384** | **0.328** | **0.333 ± 0.003** | **0.131** | | | | | **0.439** | **0.387** |
+| YOLO11n from COCO (P1, section 1) | mean | 0.392 | 0.347 | 0.347 ± 0.008 | 0.134 | | | | | 0.455 | 0.381 |
 
-LiNT's blocks (DLRB, SDI) stay as an ablation (phase `P2`). Keep them in the method only if P2 shows a gain beyond
-seed noise. LiNT also builds at the s size (9.60 M parameters, 24.7 GFLOPs, vs 9.41 M / 21.4 for YOLO11s).
+**Result: no gain.** Test mAP50 is 1.4 points lower than YOLO11n trained from COCO weights (0.333 vs 0.347; the
+3-class mean 0.439 vs 0.455), while the best validation mAP50 is 0.6 points higher (0.387 vs 0.381). Both
+differences are within about two seed standard deviations, so the honest summary is "pretraining with this
+fine-tuning recipe does not help". Two seeds of the P1 baseline used Ultralytics 8.4.127, so the comparison is
+also not fully matched; phase `B` retrains the baseline with 8.4.223.
 
-## 5. Datasets
+**Why.** The fine-tune used the full from-scratch learning rate (MuSGD 0.01 plus Ultralytics' warm-up, which starts
+the biases at lr 0.1). India validation mAP50 was 0.158 after the first fine-tuning epoch and passed 0.30 only at
+epoch 31, so most of what the model learned on the other countries was overwritten early. The best epochs (65-81)
+are no earlier than when training from COCO. Small objects are still the main failure: 34-43 % of the small test
+objects are found with the right class but below the confidence threshold (P1: about 42 %).
+
+**Next:** `P6b` keeps the pretraining. (1) The pretrained model is tested on India with no India training
+(zero-shot; this measures the cross-country gap, a result in itself). (2) It is fine-tuned with SGD lr 0.002 decaying
+on a cosine to 0.0002, no warm-up, 100 epochs (`FT_EXTRA`). If that does not beat the baseline either, multi-country
+pretraining is reported as a negative result.
+
+## 5. What to run next
+
+LiNT did not beat YOLO11n (section 1), so every new experiment is built on YOLO11. The notebook runs a list of
+phases (`PHASE = [...]`), skips finished runs and resumes after a 12-hour stop. Screening runs use seed 0; the
+winners are trained with three seeds in `PC`.
+
+| order | phase | runs | why | Kaggle time, 2 × T4 (estimate) |
+|---|---|---|---|---|
+| 1 | `P6b` | zero-shot India test of the P6 model; gentle fine-tune | does pretraining help when it is kept? | 1.5 h |
+| 2 | `B` | YOLO11n + TAL, seeds 0-2, Ultralytics 8.4.223 | the matched reference for every comparison | 5.5 h |
+| 3 | `P9` | YOLO11s (9.4 M parameters, 21.5 GFLOPs) | capacity is the most reliable gain; still real-time on a T4 or Jetson Orin-class device | 3 h |
+| 4 | `P4` | YOLO11n trained and tested at 800 and 960 px | the images are 720 × 720 and the cracks are thin; 640 shrinks them | 5.5 h |
+| 5 | `P5a` | YOLO11m teacher | teacher for `P5b`; also an accuracy upper bound | 5 h |
+| 6 | `P5b` | YOLO11n distilled from YOLO11m | accuracy at nano speed | 2.5 h |
+| 7 | `P3` | YOLO11n with NT-TAL, NC-TAL, NT-TAL + NC | aims at the "found but low confidence" small objects, no inference cost | 6 h |
+| 8 | `P7` | YOLO11n with cls_pw 0.5 | rare D10 | 2 h |
+| 9 | `PC` | the changes that beat `B` on validation, together, seeds 0-2 (`PC_SIZE` "n" or "s") | the final model, with paired bootstrap against `B` | 6-9 h |
+
+About 31 GPU-hours for steps 1-8 (three Kaggle sessions), then `PC`. Two Kaggle accounts with the same `HF_TOKEN`
+can work through different phases at the same time; their results meet on the Hub.
+
+Report, in every table: the 4-class mAP50 (the CRDDC protocol), the per-class APs, and the mean over D00, D20 and D40
+(`scripts/aggregate.py` prints "mAP50 (3 cl.)"), because the test split holds only 7 D10 boxes. For the real-time
+system, also report precision and recall at the validation-chosen threshold and the FPS of each model size.
+
+LiNT's blocks (DLRB, SDI) stay as an optional ablation (phase `P2`).
+
+## 6. Datasets
 
 * **Keep RDD2022 India as the main benchmark.** It is the public, box-annotated road-damage dataset recorded on
   Indian roads: 7,706 images at 720 × 720 from a vehicle-mounted smartphone, the 4 CRDDC classes. Moving away from
@@ -194,12 +237,15 @@ seed noise. LiNT also builds at the s size (9.60 M parameters, 24.7 GFLOPs, vs 9
 * Not suitable as the main set: pavement close-up crack datasets (Crack500, CFD, GAPs), drone datasets, and SVRDD
   (street view, but from China via Baidu Maps).
 
-## 6. Paper framing that the evidence supports
+## 7. Paper framing that the evidence supports
 
 1. **Data:** the public `RDD_2022India` / `balanced_augmented` "pothole" class contains no potholes (mostly lane
    markings), and all 3,187 official potholes are missing (`LABEL_FIX_V2.md`). Labels v2 plus a reviewed set, with
    the effect measured in phase `PL`.
 2. **Training for small, thin damage at zero inference cost:** noise-calibrated assignment (P3), cross-country
-   pretraining (P6), and distillation (P5), evaluated against a matched baseline with three seeds and paired
-   bootstrap tests.
-3. **Real-time:** FPS and latency of the nano and s models on the target hardware.
+   pretraining (P6/P6b), resolution (P4) and distillation (P5), evaluated against a matched baseline (`B`) with three
+   seeds and paired bootstrap tests. Negative results (LiNT blocks, pretraining with the default fine-tune) are
+   reported as such.
+3. **Cross-country gap:** a model trained on five other RDD2022 countries, tested on India with no India training
+   (P6b zero-shot), versus India-trained models.
+4. **Real-time:** accuracy against FPS and latency for YOLO11n and YOLO11s (and image size) on the target hardware.

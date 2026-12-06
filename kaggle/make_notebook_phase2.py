@@ -25,21 +25,28 @@ reviewed decisions (`data_tools/audit_results/label_decisions_v2.csv`, train/val
 official). Phase A0 results (`docs/RESULTS_PHASE_A0.md`, folder `runs_lint`) were on the old labels and are not
 merged. Details: `docs/LABEL_FIX_V2.md`.
 
-Run order (GPU T4 x2, Internet on). Each phase skips runs that already finished (`results.jsonl`).
+**Status.** `P1`: LiNT (DLRB + SDI) did not beat YOLO11n (test mAP50 0.327 vs 0.347, same NMS), so every new
+experiment is built on YOLO11 and LiNT stays only as an ablation (`P2`). `P6`: pretraining on the other RDD2022
+countries, then the default fine-tune, gave test mAP50 0.333 ± 0.003 over three seeds, no gain. The fine-tune's
+learning rate (MuSGD 0.01 with warm-up) overwrote most of the pretraining: India val mAP50 fell to 0.16 after the first
+epoch and passed 0.30 only at epoch 31. `P6b` repeats it with a gentle fine-tune.
 
-| PHASE | Runs | Why | ~GPU-h |
+**How to run.** Set `PHASE` to a list (GPU T4 x2, Internet on, `HF_TOKEN` secret). The listed phases run in the order
+of the table below and finished runs are skipped, so after a 12-hour stop you run the same list again. Screening runs use seed 0; `PC` trains the
+winners with three seeds.
+
+| PHASE | Runs (seed 0 unless noted) | Why | ~GPU-h, 2 x T4 |
 |---|---|---|---|
-| `P1` main | YOLO11n+TAL and LiNT+TAL, seeds 0, 1, 2 (needs two sessions) | the paper's main claim, 3 seeds | 15 |
-| `P5a` teacher | YOLO11m+TAL (seed 0) | teacher for distillation | 5 |
-| `P5b` distill | LiNT+TAL distilled from YOLO11m, seeds 0-2; YOLO11n+TAL distilled (seed 0) | precision at zero inference cost | 10 |
-| `P3` assigners | NT-TAL on YOLO11n and LiNT; LiNT + NC-TAL, ntta_nc, NC-TAL (power 0.5) | assigner table | 13 |
-| `P4` resolution | LiNT+TAL and YOLO11n+TAL trained at 800 px | small damage; only training-time resolution can help | 8 |
-| `P6` pretrain | other countries of RDD2022 / RDD2020, never India (40 ep) -> fine-tune on India, seeds 0-2, for each arch in `P6_ARCHS` (default YOLO11n) | more D10 and small damage examples | 10 per arch |
-| `P2` arch ablation | dlrb_plain / dlrb_acnet / dlrb / sdi / lint_plus (all +TAL) | which block matters (paper table) | 12 |
-| `P7` class weights | LiNT+TAL with cls_pw 0.5 | rare D10 | 2.5 |
-| `PL` label review | YOLO11n+TAL and LiNT+TAL (seed 0) on the official labels **without** the review | does the review help? | 5 |
-| `P8` RF-DETR | RF-DETR-S at 704 px | transformer baseline / possible teacher | 5 |
-| `PC` combine | final model = LiNT + every change that helped **on validation**, seeds 0-2, plus YOLO11n trained with the same recipe, seeds 0-2 | the paper's final model and its fair baseline | 15-20 |
+| `P6b` gentle fine-tune | zero-shot India test of the P6 model; fine-tune it with SGD lr 0.002, no warm-up, cosine, 100 epochs | does pretraining help when it is not overwritten? | 1.5 |
+| `B` baseline | YOLO11n + TAL, seeds 0-2, with this notebook's Ultralytics version | the reference for every comparison | 5.5 |
+| `P9` model size | YOLO11s (9.4 M parameters, 21.5 GFLOPs) | capacity; still real-time | 3 |
+| `P4` resolution | YOLO11n trained and tested at 800 and 960 px | thin and small cracks | 5.5 |
+| `P5a` teacher | YOLO11m | teacher for `P5b`; upper bound | 5 |
+| `P5b` distillation | YOLO11n distilled from YOLO11m | accuracy at zero inference cost | 2.5 |
+| `P3` assigners | YOLO11n with NT-TAL, NC-TAL, NT-TAL + NC | small damage found but with low confidence | 6 |
+| `P7` class weights | YOLO11n with cls_pw 0.5 | rare D10 | 2 |
+| `PC` combine | the changes that beat `B` on validation, trained together, seeds 0-2 (`PC_SIZE` n or s) | the final model | 6-9 |
+| done / optional | `P1` YOLO11n vs LiNT, `P6` pretrain + default fine-tune, `P2` LiNT ablation, `PL` label review, `P8` RF-DETR | | |
 
 All evaluation uses **NMS IoU 0.5** for every model. Headline numbers use the official test labels; `PC` also
 reports a supplementary "relabelled test" (the same review applied to test).
@@ -48,8 +55,8 @@ reports a supplementary "relabelled test" (the same review applied to test).
 finished run's `results.jsonl` row and evaluation files are saved to `HF_CKPT_REPO` (`runs_v2/`), and checkpoints are
 saved there every 20 minutes and at the end of each run. A new session downloads these at the start and skips the
 finished runs, so after a stop you simply run the notebook again (a run that was cut off starts again). Outputs of
-older versions (for example P1) can still be attached and listed in `PREV_OUT`; they are merged and then saved to
-the Hub too.
+older versions can be attached and listed in `PREV_OUT`; they are merged and then saved to the Hub too. Do not attach
+the P1 output: two of its YOLO11n runs used another Ultralytics version, and phase `B` retrains them.
 
 **Found automatically under `/kaggle/input`:** the attached copy of this repository (`LOCAL_REPO`) and, for `P6`, an
 attached RDD2022 copy (`RDD2022_ROOT`). Kaggle unpacks the labels zip of the repository into a folder; that folder is
@@ -58,7 +65,7 @@ read directly.
 
 code(r"""
 # ---------------- CONFIG ----------------
-PHASE      = "P6"            # which experiment to run (table above); P1 is done
+PHASE      = ["P6b", "B", "P9", "P4", "P5a", "P5b", "P3", "P7"]   # phases to run, in order (table above); then ["PC"]
 EPOCHS     = 150
 IMGSZ      = 640
 BATCH      = 32
@@ -75,11 +82,13 @@ RDD2022_ROOT = None          # P6 pretraining data; None = found under /kaggle/i
                              #   Nothing attached -> the official RDD2020 archive (Japan + Czech) is downloaded.
 P6_ARCHS   = ["yolo11"]      # P6: architectures to pretrain + fine-tune, e.g. ["yolo11", "lint"]
 P6_COUNTRIES = ["Japan", "Czech", "Norway", "United_States", "China_MotorBike"]   # never India; China_Drone is top-down
+FT_EXTRA   = {"optimizer": "SGD", "lr0": 0.002, "lrf": 0.1, "warmup_epochs": 0, "cos_lr": True}   # P6b gentle fine-tune
 TEACHER    = None            # set to a trained teacher best.pt for P5b, or leave None to use P5a's output
 DECISIONS  = "data_tools/audit_results/label_decisions_v2.csv"   # reviewed label decisions (train/val); None = official labels only
 PREV_OUT   = []              # optional: attached outputs of older versions, e.g. ["/kaggle/input/lint-yolo-p1"]
 PC_MARGIN  = 0.005           # PC: a change must add at least this much validation mAP50 (raised to the seed std)
-PC_OVERRIDE= None            # PC: set a dict to choose by hand, e.g. {"arch": "lint", "assign": "nctal", "cls_pw": 0.5}
+PC_SIZE    = "n"             # PC: final model size, "n" (YOLO11n) or "s" (YOLO11s); the changes are chosen from YOLO11n runs
+PC_OVERRIDE= None            # PC: set a dict to choose by hand, e.g. {"arch": "yolo11", "assign": "nctal", "imgsz": 960, "batch": 16}
 PC_TAG     = "custom"        # PC: run-name tag used with PC_OVERRIDE
 PC_SEEDS   = (0, 1, 2)
 WORK       = "/kaggle/working"
@@ -101,6 +110,10 @@ if os.environ.get("HF_TOKEN") and HF_CKPT_REPO:
     os.environ["LINT_HF_REPO_ID"] = HF_CKPT_REPO   # LiNTTrainer backs up last/best every 20 min + at the end
 else:
     print("WARNING: no HF_TOKEN secret: checkpoints and results stay in this session only")
+
+PHASES = [PHASE] if isinstance(PHASE, str) else list(PHASE)
+def want(p):
+    return p in PHASES
 
 def subdirs(d):
     try: return sorted(Path(e.path) for e in os.scandir(d) if e.is_dir())
@@ -248,60 +261,25 @@ def fetch_weights(name):
 def run(name, **kw):
     if name in done_runs():
         print("skip (done):", name); return
-    args = dict(data=DATA_CLEAN, arch="lint", assign="tal", seed=0, epochs=EPOCHS, imgsz=IMGSZ, batch=BATCH,
+    args = dict(data=DATA_CLEAN, arch="yolo11", assign="tal", seed=0, epochs=EPOCHS, imgsz=IMGSZ, batch=BATCH,
                 device=DEVICE, workers=WORKERS, project=str(PROJECT), nms_iou=NMS_IOU, name=name, weights="yolo11n.pt")
     args.update(kw)
     cmd = [sys.executable, f"{REPO}/scripts/run_experiment.py"]
     for k, v in args.items():
-        if v is None: continue
-        cmd += [f"--{k.replace('_', '-')}", str(v)]
+        if v is None or v is False: continue
+        if v is True: cmd.append(f"--{k.replace('_', '-')}"); continue                 # flags such as skip_train
+        cmd += [f"--{k.replace('_', '-')}", json.dumps(v) if isinstance(v, dict) else str(v)]
     print(" ".join(cmd)); subprocess.run(cmd, check=True)
     hub_push(name)
 """)
 
 md("## Phases")
-code(r"""
-if PHASE == "P1":   # main comparison, 3 seeds (seed by seed, so a stopped session leaves complete pairs)
-    for s in (0, 1, 2):
-        run(f"yolo11__tal__s{s}__{IMGSZ}", arch="yolo11", seed=s)
-        run(f"lint__tal__s{s}__{IMGSZ}", arch="lint", seed=s)
+md("""### P6 / P6b: multi-country pretraining, then fine-tuning on India
+`P6` (done): pretraining, then the default fine-tune (150 epochs, MuSGD 0.01 with warm-up), seeds 0-2. `P6b`: the same
+pretrained model (1) tested on India without any India training (zero-shot; shows the cross-country gap) and (2)
+fine-tuned gently (`FT_EXTRA`: SGD, lr 0.002 decaying to 0.0002 on a cosine, no warm-up, 100 epochs), so the
+pretraining is not overwritten in the first epochs.
 
-if PHASE == "P5a":  # teacher (bigger model, same data, same protocol)
-    run(f"teacher_yolo11m__tal__s0__{IMGSZ}", arch="yolo11", weights="yolo11m.pt", batch=16)
-
-if PHASE == "P5b":  # distillation into the nano students (teacher not deployed)
-    t = TEACHER or fetch_weights(f"teacher_yolo11m__tal__s0__{IMGSZ}")
-    assert t, "no teacher: run P5a first, attach its output in PREV_OUT, or set TEACHER"
-    for s in (0, 1, 2):
-        run(f"lint__tal_kd__s{s}__{IMGSZ}", arch="lint", seed=s, distill_model=t, dis=6.0)
-    run(f"yolo11__tal_kd__s0__{IMGSZ}", arch="yolo11", distill_model=t, dis=6.0)
-
-if PHASE == "P3":   # assigners: NT-TAL (the paper's first version) and its noise-calibrated variants
-    run(f"yolo11__ntta__s0__{IMGSZ}", arch="yolo11", assign="ntta")
-    run(f"lint__ntta__s0__{IMGSZ}", assign="ntta")
-    run(f"lint__nctal__s0__{IMGSZ}", assign="nctal")
-    run(f"lint__ntta_nc__s0__{IMGSZ}", assign="ntta_nc")
-    run(f"lint__nctal_ncp0.5__s0__{IMGSZ}", assign="nctal", nc_power=0.5)
-
-if PHASE == "P4":   # training-time resolution
-    run("lint__tal__s0__800", imgsz=800, batch=16)
-    run("yolo11__tal__s0__800", arch="yolo11", imgsz=800, batch=16)
-
-if PHASE == "P7":
-    run(f"lint__tal_pw0.5__s0__{IMGSZ}", cls_pw=0.5)
-
-if PHASE == "P2":   # architecture components, all with TAL
-    for arch in ("dlrb_plain", "dlrb_acnet", "dlrb", "sdi", "lint_plus"):
-        run(f"{arch}__tal__s0__{IMGSZ}", arch=arch)
-
-if PHASE == "PL":   # effect of the label review: same models on the official labels without the decisions
-    assert DEC, "PL compares against the reviewed labels: keep DECISIONS set"
-    off = build_data("v2_official", None)   # same images and official test labels; train/val without the review
-    run(f"yolo11__tal_officiallabels__s0__{IMGSZ}", arch="yolo11", data=off)
-    run(f"lint__tal_officiallabels__s0__{IMGSZ}", arch="lint", data=off)
-""")
-
-md("""### P6: multi-country pretraining, then fine-tuning on India
 Pretraining data (never India), found automatically, in this order:
 1. an attached RDD2022 copy in the official Pascal VOC folders (`<Country>/train/annotations/xmls`);
 2. an attached YOLO-format re-split of RDD2022 (a folder such as `RDD_SPLIT/{train,val,test}/{images,labels}`, file
@@ -357,22 +335,25 @@ def fetch_rdd2020():
                 inner.unlink()
     return dst
 
-def finished_pretrain(arch):
+def finished_pretrain(prefix):
     # best.pt of a pretraining run that finished (any data source); a half-finished one is never used
     for tag in PRE_TAGS.values():
-        n = f"pretrain_{arch}__tal__{tag}"
+        n = f"pretrain_{prefix}__tal__{tag}"
         if n in done_runs():
             w = fetch_weights(n)
             assert w, f"{n} finished, but its best.pt is neither in this session nor on {HF_CKPT_REPO}"
             print("pretrained weights:", n, "->", w); return w
     return None
 
-def pretrain(arch):
-    # 40 epochs on the other countries (never India); returns the checkpoint to fine-tune from
-    w = finished_pretrain(arch)
+def pretrain(prefix):
+    # 40 epochs on the other countries (never India); returns the checkpoint to fine-tune from.
+    # prefix: "yolo11" (YOLO11n), "yolo11s", ... or "lint"
+    w = finished_pretrain(prefix)
     if w: return w
+    arch = "lint" if prefix == "lint" else "yolo11"
+    weights = "yolo11n.pt" if prefix in ("yolo11", "lint") else f"{prefix}.pt"
     kind, root = find_pretrain_data()
-    tag = PRE_TAGS[kind]; name = f"pretrain_{arch}__tal__{tag}"; PRE = Path(WORK) / tag
+    tag = PRE_TAGS[kind]; name = f"pretrain_{prefix}__tal__{tag}"; PRE = Path(WORK) / tag
     print(f"pretraining data: {kind}, {root or 'official RDD2020 archive (download)'} -> {PRE}")
     if not (PRE / "data.yaml").exists():
         if kind == "split":
@@ -382,22 +363,75 @@ def pretrain(arch):
         else:
             cmd = [sys.executable, f"{REPO}/data_tools/rdd2022_to_yolo.py", "--root", str(fetch_rdd2020()), "--countries", "Japan", "Czech"]
         subprocess.run(cmd + ["--out", str(PRE), "--val-frac", "0.05"], check=True)
-    run(name, arch=arch, data=str(PRE / "data.yaml"), epochs=40, test_split="val")
+    run(name, arch=arch, weights=weights, data=str(PRE / "data.yaml"), epochs=40, test_split="val")
     for d in (PRE, Path(WORK) / "rdd2020_src"):   # free disk: the pretraining images are not needed any more
         shutil.rmtree(d, ignore_errors=True)
-    return finished_pretrain(arch)
+    return finished_pretrain(prefix)
 
-if PHASE == "P6":
-    for arch in P6_ARCHS:
-        pre_best = pretrain(arch)
+if want("P6"):   # done: pretraining + default fine-tune, 3 seeds
+    for prefix in P6_ARCHS:
+        pre_best = pretrain(prefix)
         for s in (0, 1, 2):
-            run(f"{arch}__tal_pre__s{s}__{IMGSZ}", arch=arch, weights=pre_best, seed=s)
+            run(f"{prefix}__tal_pre__s{s}__{IMGSZ}", arch="lint" if prefix == "lint" else "yolo11", weights=pre_best, seed=s)
+
+if want("P6b"):  # zero-shot India test of the pretrained model, then a gentle fine-tune
+    pre_best = pretrain("yolo11")
+    zs = f"yolo11__zeroshot_pre__s0__{IMGSZ}"
+    if zs not in done_runs():
+        (PROJECT / zs / "weights").mkdir(parents=True, exist_ok=True)
+        shutil.copy(pre_best, PROJECT / zs / "weights" / "best.pt")
+    run(zs, skip_train=True)
+    run(f"yolo11__tal_preft__s0__{IMGSZ}", weights=pre_best, epochs=100, extra=FT_EXTRA)
+""")
+
+md("### B, P9, P4, P5a, P5b, P3, P7 (and the finished or optional P1, P2, PL)")
+code(r"""
+if want("B"):    # YOLO11n + TAL, three seeds: the reference for every comparison
+    for s in (0, 1, 2):
+        run(f"yolo11__tal__s{s}__{IMGSZ}", seed=s)
+
+if want("P9"):   # model size: YOLO11s, still real-time
+    run(f"yolo11s__tal__s0__{IMGSZ}", weights="yolo11s.pt")
+
+if want("P4"):   # training and test resolution (the images are 720 x 720)
+    run("yolo11__tal__s0__800", imgsz=800, batch=16)
+    run("yolo11__tal__s0__960", imgsz=960, batch=16)
+
+if want("P5a"):  # teacher (bigger model, same data, same protocol)
+    run(f"teacher_yolo11m__tal__s0__{IMGSZ}", weights="yolo11m.pt", batch=16)
+
+if want("P5b"):  # distillation into YOLO11n (the teacher is not deployed)
+    t = TEACHER or fetch_weights(f"teacher_yolo11m__tal__s0__{IMGSZ}")
+    assert t, "no teacher: run P5a first, or set TEACHER"
+    run(f"yolo11__tal_kd__s0__{IMGSZ}", distill_model=t, dis=6.0)
+
+if want("P3"):   # assigners: NT-TAL and its noise-calibrated variants, on YOLO11n
+    run(f"yolo11__ntta__s0__{IMGSZ}", assign="ntta")
+    run(f"yolo11__nctal__s0__{IMGSZ}", assign="nctal")
+    run(f"yolo11__ntta_nc__s0__{IMGSZ}", assign="ntta_nc")
+
+if want("P7"):   # class weights for the rare D10
+    run(f"yolo11__tal_pw0.5__s0__{IMGSZ}", cls_pw=0.5)
+
+if want("P1"):   # done: YOLO11n vs LiNT, 3 seeds
+    for s in (0, 1, 2):
+        run(f"yolo11__tal__s{s}__{IMGSZ}", seed=s)
+        run(f"lint__tal__s{s}__{IMGSZ}", arch="lint", seed=s)
+
+if want("P2"):   # optional: LiNT components, all with TAL
+    for arch in ("dlrb_plain", "dlrb_acnet", "dlrb", "sdi", "lint_plus"):
+        run(f"{arch}__tal__s0__{IMGSZ}", arch=arch)
+
+if want("PL"):   # effect of the label review: YOLO11n on the official labels without the decisions
+    assert DEC, "PL compares against the reviewed labels: keep DECISIONS set"
+    off = build_data("v2_official", None)   # same images and official test labels; train/val without the review
+    run(f"yolo11__tal_officiallabels__s0__{IMGSZ}", data=off)
 """)
 
 md("""### P8: RF-DETR baseline (transformer, ~32 M parameters)
 Uses the same cleaned split and the same evaluator. The first run is a 1-epoch smoke test.""")
 code(r"""
-if PHASE == "P8":
+if want("P8"):
     subprocess.run([sys.executable, "-m", "pip", "-q", "install", "rfdetr[train,loggers]"], check=True)
     out = Path(WORK) / "runs_rfdetr"
     rf = [sys.executable, f"{REPO}/scripts/rfdetr_baseline.py"]
@@ -408,76 +442,75 @@ if PHASE == "P8":
                          "--resolution", "704", "--out", str(out / "small_704" / "eval_test.json")], check=True)
 """)
 
-md("""### PC: combine the changes that helped, then train the final model and its fair baseline
-1. **Select on validation only.** Each candidate from P3/P4/P5b/P6/P7 is "LiNT + TAL + one change" (seed 0). A
-   change is kept if its best validation mAP50 beats LiNT + TAL (seed 0) by more than `PC_MARGIN` or the seed-to-seed
-   std of LiNT + TAL (from P1), whichever is larger; of the assigners only the best is kept. Test scores are never
-   used, so the final test numbers stay unbiased. The decision is saved to `runs_v2/pc_selection.json`.
-2. **Final model**: LiNT with the selected changes, seeds 0-2 (same labels as every other phase).
-3. **Fair baseline**: YOLO11n + TAL with the *same recipe* (same labels, resolution, teacher, class weights and
-   pretraining), seeds 0-2, so the gain attributed to LiNT is not a gain from the recipe.
-4. Paired bootstrap of each final seed against the same-recipe baseline and against LiNT + TAL (same seed).
-5. Supplementary: final models and baselines are also evaluated on a test split with the same review applied
-   (`lint_eval_test_relabelled.json`).
+md("""### PC: combine the changes that helped, then train the final model
+1. **Select on validation only** (`scripts/select_components.py`). Each candidate from P3/P4/P5b/P6/P6b/P7 is
+   "YOLO11n + TAL + one change". A change is kept if its mean best validation mAP50 beats the baseline `B` (mean of
+   seeds 0-2) by more than `PC_MARGIN` or the baseline's seed-to-seed std, whichever is larger; per group (assigner,
+   resolution, pretraining) only the best is kept. Test scores are never used, so the final test numbers stay
+   unbiased. The decision is saved to `runs_v2/pc_selection.json`.
+2. **Final model**: YOLO11 of size `PC_SIZE` with the selected changes, seeds 0-2.
+3. **Baseline**: the same size with plain TAL, seeds 0-2 (`B` for YOLO11n; trained here for YOLO11s).
+4. Paired bootstrap of each final seed against the baseline of the same seed, and a supplementary "relabelled test"
+   (the label review applied to test as well, `lint_eval_test_relabelled.json`).
 
 Selected changes are trained together for the first time here; if they interact badly, the final model can score
 below its parts. Check the seed-0 result first, and use `PC_OVERRIDE` to drop a component if needed.""")
 code(r"""
-if PHASE == "PC":
+if want("PC"):
+    bname = "yolo11" if PC_SIZE == "n" else f"yolo11{PC_SIZE}"
+    bweights = f"yolo11{PC_SIZE}.pt"
     if PC_OVERRIDE is not None:
         chosen, tag = dict(PC_OVERRIDE), PC_TAG
         print("components chosen by hand:", chosen)
     else:
         teacher = TEACHER or fetch_weights(f"teacher_yolo11m__tal__s0__{IMGSZ}")
-        pre_lint = finished_pretrain("lint")
+        pre = finished_pretrain("yolo11")
         cmd = [sys.executable, f"{REPO}/scripts/select_components.py", "--results", str(PROJECT / "results.jsonl"),
-               "--project", str(PROJECT), "--imgsz", str(IMGSZ), "--margin", str(PC_MARGIN)]
+               "--project", str(PROJECT), "--imgsz", str(IMGSZ), "--margin", str(PC_MARGIN), "--base", "yolo11",
+               "--ft-extra", json.dumps(FT_EXTRA)]
         cmd += ["--teacher", teacher] if teacher else []
-        cmd += ["--pretrain", pre_lint] if pre_lint else []
+        cmd += ["--pretrain", pre] if pre else []
         p = subprocess.run(cmd, capture_output=True, text=True)
         if p.returncode:
             raise SystemExit(p.stderr)
         sel = json.loads(p.stdout)
         (PROJECT / "pc_selection.json").write_text(json.dumps(sel, indent=1))
         ref = sel["reference"]
-        print(f"reference {ref['run']}: val mAP50 {ref['val_mAP50']:.4f}; seeds {ref['seed_values']}; "
+        print(f"reference {ref['run']}: val mAP50 {ref['val_mAP50']:.4f} (seeds {ref['seed_values']}); "
               f"margin used {sel['margin_used']:.4f}\n")
         for t in sel["table"]:
-            v = "not run" if t["val_mAP50"] is None else f"{t['val_mAP50']:.4f}"
+            v = "not run" if t["val_mAP50"] is None else f"{t['val_mAP50']:.4f} ({t['seeds']} seed)"
             g = "" if t["gain_vs_ref"] is None else f"{t['gain_vs_ref']:+.4f}"
-            print(f"{t['group']:<14}{t['run']:<34}{v:<9}{g:<9}{'KEEP' if t['passes'] else ''}")
+            print(f"{t['group']:<14}{t['run']:<34}{v:<18}{g:<9}{'KEEP' if t['passes'] else ''}")
         chosen, tag = sel["chosen"], sel["tag"]
-    labels = DATA_CLEAN
+    if "weights" in chosen and PC_SIZE != "n":   # pretraining selected: pretrain the chosen size the same way
+        chosen["weights"] = pretrain(bname)
+    chosen.setdefault("weights", bweights)
     sz = int(chosen.get("imgsz", IMGSZ))
-    final = lambda s: f"final__{tag}__s{s}__{sz}"
-    print("\nfinal model:", chosen, "| labels:", labels)
-
-    # same recipe for YOLO11n: everything except LiNT's own parts (architecture and assigner)
-    recipe = {k: v for k, v in chosen.items() if k in ("imgsz", "batch", "distill_model", "dis", "cls_pw")}
-    btags = [t for t in tag.split("_") if t not in ("ntta", "nctal", "nttanc", "nctal05")] if PC_OVERRIDE is None else [tag]
-    if "weights" in chosen:          # pretraining was selected: the baseline is pretrained the same way
-        recipe["weights"] = pretrain("yolo11")
-    plain = all(k in ("imgsz",) and v == IMGSZ for k, v in recipe.items())
-    base = lambda s: f"yolo11__tal__s{s}__{IMGSZ}" if plain else f"base_yolo11__{'_'.join(btags) or 'tal'}__s{s}__{sz}"
-    print("same-recipe baseline:", recipe or "default", "->", base(0))
+    base = lambda s: f"{bname}__tal__s{s}__{IMGSZ}"
+    final = lambda s: f"final_{bname}__{tag}__s{s}__{sz}"
+    print("\nfinal model:", chosen, "| baseline:", base(0))
+    if tag == "tal":
+        print("no change beat the baseline on validation: the final model is the baseline")
 
     for s in PC_SEEDS:               # seed by seed, so a stopped session still leaves complete pairs
-        run(final(s), **{**chosen, "seed": s, "data": labels})
-        run(base(s), **{**recipe, "arch": "yolo11", "assign": "tal", "seed": s, "data": labels})
+        run(base(s), weights=bweights, seed=s)
+        if tag != "tal":
+            run(final(s), **{**chosen, "seed": s})
 
     for s in PC_SEEDS:
-        f = PROJECT / final(s) / "lint_eval_test.json"
-        for ref_run, label in ((base(s), "vs_same_recipe_yolo11n"), (f"lint__tal__s{s}__{IMGSZ}", "vs_lint_tal")):
-            b = PROJECT / ref_run / "lint_eval_test.json"
-            if f.exists() and b.exists():
-                print(f"\n### {final(s)} {label}")
-                subprocess.run([sys.executable, "-m", "lint_yolo.evaluate", "compare", "--a", str(b), "--b", str(f),
-                                "--n-boot", "1000", "--out", str(f.parent / f"{label}.json")], check=True)
+        f, b = PROJECT / final(s) / "lint_eval_test.json", PROJECT / base(s) / "lint_eval_test.json"
+        if f.exists() and b.exists():
+            print(f"\n### {final(s)} vs {base(s)}")
+            subprocess.run([sys.executable, "-m", "lint_yolo.evaluate", "compare", "--a", str(b), "--b", str(f),
+                            "--n-boot", "1000", "--out", str(f.parent / "vs_baseline.json")], check=True)
 
     if DEC:   # supplementary: the same review applied to the test split
         testrev = build_data("v2_testrev", DEC, "train,val,test")
-        for r in [final(s) for s in PC_SEEDS] + [base(s) for s in PC_SEEDS] + [f"lint__tal__s{s}__{IMGSZ}" for s in PC_SEEDS]:
+        for r in [final(s) for s in PC_SEEDS] + [base(s) for s in PC_SEEDS]:
             w, out = PROJECT / r / "weights" / "best.pt", PROJECT / r / "lint_eval_test_relabelled.json"
+            if not w.exists() and r in done_runs():
+                w = Path(fetch_weights(r) or w)
             if w.exists() and not out.exists():
                 rs = int(r.split("__")[-1])
                 subprocess.run([sys.executable, "-m", "lint_yolo.evaluate", "run", "--weights", str(w), "--data", testrev,
@@ -485,21 +518,23 @@ if PHASE == "PC":
                                 "--nms-iou", str(NMS_IOU), "--out", str(out)], check=True)
             if out.exists():
                 m = json.loads(out.read_text())
-                print(f"{r:<40} relabelled test: {json.dumps(m.get('ap_relative', {}).get('all', {}))}")
+                print(f"{r:<44} relabelled test: {json.dumps(m.get('ap_relative', {}).get('all', {}))}")
 """)
 
 md("## Tables and significance")
 code(r"""
 !python {REPO}/scripts/aggregate.py {PROJECT}/results.jsonl --out {PROJECT}/tables.md
-# paired bootstrap of every run against the seed-matched YOLO11n + TAL baseline
-import glob
+# paired bootstrap (test AP50, 1000 draws) of every run against the plain YOLO11 run of the same size and seed
+import glob, re
 for f in sorted(glob.glob(str(PROJECT / "*" / "lint_eval_test.json"))):
     name = Path(f).parent.name
-    seed = name.split("__s")[-1].split("__")[0] if "__s" in name else "0"
-    base = PROJECT / f"yolo11__tal__s{seed}__{IMGSZ}" / "lint_eval_test.json"
-    if base.exists() and Path(f).parent.name != base.parent.name:
-        print("\n###", name)
-        !python -m lint_yolo.evaluate compare --a {base} --b {f} --n-boot 1000 --out {Path(f).parent}/vs_baseline.json
+    m = re.search(r"__s(\d+)__", name)
+    size = "yolo11s" if re.match(r"(final_)?yolo11s__", name) else "yolo11"
+    base = PROJECT / f"{size}__tal__s{m.group(1) if m else 0}__{IMGSZ}" / "lint_eval_test.json"
+    if base.exists() and name != base.parent.name and not (Path(f).parent / "vs_baseline.json").exists():
+        print("\n###", name, "vs", base.parent.name)
+        subprocess.run([sys.executable, "-m", "lint_yolo.evaluate", "compare", "--a", str(base), "--b", f,
+                        "--n-boot", "1000", "--out", str(Path(f).parent / "vs_baseline.json")], check=True)
 """)
 code(r"""
 !cd {WORK} && zip -qr phase2_results.zip {PROJECT.name}/results.* {PROJECT.name}/tables.md {PROJECT.name}/pc_selection.json {PROJECT.name}/*/vs_*.json {PROJECT.name}/*/lint_eval_test*.json 2>/dev/null; ls -la {WORK}/phase2_results.zip

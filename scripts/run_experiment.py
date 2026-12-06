@@ -62,6 +62,7 @@ def main():
     ap.add_argument("--extra", default="{}", help="JSON dict of extra Ultralytics train() arguments")
     a = ap.parse_args()
 
+    import ultralytics
     from ultralytics import YOLO
 
     from lint_yolo.model import ENV_KEY, make_cfg
@@ -101,7 +102,8 @@ def main():
            "nc_power": cfg["assign"]["nc_power"], "nms_iou": a.nms_iou, "teacher": Path(a.distill_model).name if a.distill_model else "",
            "dis": a.dis, "cls_pw": a.cls_pw or 0.0, "base_weights": Path(a.weights).name,
            "P": r.box.mp, "R": r.box.mr, "mAP50": r.box.map50, "mAP50_95": r.box.map,
-           "train_hours": round(train_h, 2), "data": Path(a.data).resolve().parent.name}
+           "train_hours": round(train_h, 2), "data": Path(a.data).resolve().parent.name,
+           "epochs": a.epochs, "extra": a.extra if a.extra != "{}" else "", "ultralytics": ultralytics.__version__}
     # best validation scores during training (used to SELECT components; test is only reported)
     try:
         import pandas as pd

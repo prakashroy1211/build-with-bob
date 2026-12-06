@@ -1,20 +1,30 @@
 #!/usr/bin/env python3
 """
-Aggregate results.jsonl (one row per trained run) into paper-ready tables:
-mean +/- standard deviation over seeds for every (arch, assign, imgsz) cell.
+Aggregate results.jsonl (one row per trained run) into paper-ready tables: mean +/- standard deviation over seeds
+for every recipe. A recipe is the run name without its seed (yolo11__tal__s1__640 -> yolo11__tal__640), so runs
+that differ in anything else (assigner, teacher, pretraining, fine-tuning settings, image size) stay apart.
 
-    python scripts/aggregate.py runs_lint/results.jsonl --out runs_lint/tables.md
+"mAP50 (3 cl.)" is the mean AP50 over D00, D20 and D40: the test split holds only 7 transverse cracks (D10), so the
+4-class mAP50 moves with one or two D10 detections. Report both.
+
+    python scripts/aggregate.py runs_v2/results.jsonl --out runs_v2/tables.md
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 
-MAIN = ["mAP50", "mAP50_95", "AP50_rel_small", "AP50_rel_medium", "AP50_rel_large", "AP50_elong_thin",
-        "AP50_D00", "AP50_D20", "AP50_D40", "F1_at_op", "small_lowconf_share", "params_M", "GFLOPs"]
+MAIN = ["mAP50", "mAP50_3cls", "mAP50_95", "P", "R", "AP50_D00", "AP50_D10", "AP50_D20", "AP50_D40",
+        "AP50_rel_small", "AP50_elong_thin", "F1_at_op", "small_lowconf_share", "val_mAP50_best", "params_M", "GFLOPs"]
+HEAD = {"mAP50": "mAP50", "mAP50_3cls": "mAP50 (3 cl.)", "mAP50_95": "mAP50-95", "val_mAP50_best": "val mAP50"}
+
+
+def recipe(run: str) -> str:
+    return re.sub(r"__s\d+__", "__", run)
 
 
 def fmt(vals, pct=True):
@@ -33,24 +43,25 @@ def main():
     rows = [json.loads(x) for x in Path(a.jsonl).read_text().splitlines() if x.strip()]
     groups = {}
     for r in rows:
-        key = (r["arch"], r["assign"], r["imgsz"], r.get("tau_l"), r.get("base_weights", "yolo11n.pt"),
-               r.get("teacher", ""), r.get("cls_pw", 0.0), r.get("nms_iou", 0.7), r.get("data", "clean"))
-        groups.setdefault(key, []).append(r)
-    head = "| data | arch | assign | base | KD teacher | cls_pw | NMS | imgsz | seeds | " + " | ".join(MAIN) + " |"
-    lines = [head, "|" + "---|" * (9 + len(MAIN))]
-    for (arch, assign, imgsz, tau_l, base, teacher, cls_pw, nms, dname), g in sorted(groups.items(), key=lambda kv: str(kv[0])):
+        cls3 = [r.get(f"AP50_{c}") for c in ("D00", "D20", "D40")]
+        r["mAP50_3cls"] = float(np.mean(cls3)) if all(v is not None for v in cls3) else None
+        groups.setdefault((recipe(r["run"]), r.get("data", "")), []).append(r)
+    head = "| recipe | data | seeds | " + " | ".join(HEAD.get(m, m) for m in MAIN) + " |"
+    lines = [head, "|" + "---|" * (3 + len(MAIN))]
+    for (rec, dname), g in sorted(groups.items()):
         cells = []
         for m in MAIN:
-            pct = m not in ("params_M", "GFLOPs")
             if m in ("params_M", "GFLOPs"):
-                cells.append(f"{np.mean([r[m] for r in g]):.2f}")
+                vals = [r[m] for r in g if r.get(m) is not None]
+                cells.append(f"{np.mean(vals):.2f}" if vals else "-")
             else:
-                cells.append(fmt([r.get(m) for r in g], pct))
-        lines.append(f"| {dname} | {arch} | {assign}{'' if assign not in ('ntta', 'ntta_iso') else f' (tau_l={tau_l})'} | "
-                     f"{base} | {teacher or '-'} | {cls_pw or 0} | {nms} | {imgsz} | {len(g)} | " + " | ".join(cells) + " |")
-    txt = ("Values are mean ± sample std over seeds, in % except params (M) and GFLOPs.\n"
-           "AP50_rel_* = AP50 by relative area (small <1%, medium 1-5%, large >=5% of the image); "
-           "small_lowconf_share = share of small objects found (IoU>=0.5) but below the val-chosen threshold.\n\n"
+                cells.append(fmt([r.get(m) for r in g]))
+        lines.append(f"| {rec} | {dname} | {len(g)} | " + " | ".join(cells) + " |")
+    txt = ("Values are mean ± sample std over seeds, in % except params (M) and GFLOPs. Test split unless marked "
+           "\"val\"; pretraining runs are scored on their own (non-India) validation split.\n"
+           "mAP50 (3 cl.) = mean AP50 over D00, D20, D40 (the test split has only 7 D10 boxes). "
+           "AP50_rel_small = AP50 of objects under 1% of the image area; small_lowconf_share = share of small objects "
+           "found (IoU>=0.5) but below the val-chosen threshold.\n\n"
            + "\n".join(lines) + "\n")
     print(txt)
     if a.out:

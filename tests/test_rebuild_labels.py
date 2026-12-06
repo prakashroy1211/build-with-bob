@@ -76,8 +76,10 @@ def test_read_xml_and_mapping(tmp_path):
 def test_labels_zip_or_kaggle_unpacked_folder(tmp_path):
     # Kaggle unpacks india_labels_v2_official.zip into a folder india_labels_v2_official/: both must give the same labels
     real = Path(__file__).resolve().parents[1] / "data_tools" / "fixed_labels" / "india_labels_v2_official.zip"
-    from_zip = rb.read_labels(real)
-    with zipfile.ZipFile(real) as z:
-        z.extractall(tmp_path / "india_labels_v2_official")
-    from_dir = rb.read_labels(tmp_path / "india_labels_v2_official.zip")   # the .zip itself is missing
-    assert from_dir == from_zip and len(from_zip) == 7794
+    from_repo = rb.read_labels(real)        # on Kaggle the repository copy holds only the unpacked folder
+    assert len(from_repo) == 7794
+    if real.exists():
+        with zipfile.ZipFile(real) as z:
+            z.extractall(tmp_path / "india_labels_v2_official")
+        from_dir = rb.read_labels(tmp_path / "india_labels_v2_official.zip")   # the .zip itself is missing
+        assert from_dir == from_repo
