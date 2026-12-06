@@ -231,6 +231,11 @@ LiNT's blocks (DLRB, SDI) stay as an optional ablation (phase `P2`).
   RDD2022 copy are found under `/kaggle/input` automatically (`LOCAL_REPO`, `RDD2022_ROOT` override this). With the
   `HF_TOKEN` secret, each finished run's `results.jsonl` row and evaluation files go to `HF_CKPT_REPO`, and a new
   session skips the finished runs, so a phase stopped by the 12-hour limit continues by running the notebook again.
+  The run that was cut off continues from its last checkpoint (`last.pt` and `best.pt` are backed up every 20
+  minutes; `run_experiment.py --resume-from` restores the optimizer, EMA, early-stopping state and the per-epoch log,
+  and only evaluates if training had already ended). Resumed runs carry `"resumed": true` in `results.jsonl`; their
+  `train_hours` counts only the last session. The notebook stops at once without a working write `HF_TOKEN`, without
+  a GPU, or with a repository copy older than `kaggle/notebook_version.txt` requires.
 * **Optional external test set:** the "Indian Roads Dataset" on Kaggle (4,000+ Indian road images, YOLO format,
   three classes including potholes and speed-breakers). Use it only to test pothole generalisation, after checking
   its licence and label quality. That has not been checked here.

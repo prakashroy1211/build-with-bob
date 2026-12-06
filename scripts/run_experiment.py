@@ -12,6 +12,10 @@ and appends one row to <project>/results.csv.
 
 Every cell uses the same pretrained weights, data, schedule and seed list, so
 rows differ only in the component under test.
+
+--resume-from <run>/weights/last.pt continues a run that a stopped session cut off (the checkpoint keeps the
+optimizer, EMA, early-stopping state and the per-epoch log); if that checkpoint is already the end of training
+(last epoch or early stop), training is skipped and only the evaluation runs.
 """
 from __future__ import annotations
 
@@ -26,6 +30,35 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 os.environ["PYTHONPATH"] = str(REPO) + os.pathsep + os.environ.get("PYTHONPATH", "")  # DDP child processes
+
+
+def checkpoint_state(ckpt: dict, epochs: int) -> str:
+    """'resumable' for a checkpoint saved during training, 'finished' if training had ended (or it was stripped)."""
+    e = ckpt.get("epoch", -1)
+    if e is None or e < 0 or ckpt.get("optimizer") is None:
+        return "finished"
+    targs = ckpt.get("train_args") or {}
+    if e + 1 >= int(targs.get("epochs") or epochs):
+        return "finished"
+    patience, best_epoch = targs.get("patience"), (ckpt.get("stopper") or {}).get("best_epoch")
+    if patience and best_epoch is not None and (e + 1) - best_epoch >= patience:  # early stop (Ultralytics' rule)
+        return "finished"
+    return "resumable"
+
+
+def restore_results_csv(train_results: dict, path: Path) -> bool:
+    """Rewrite results.csv (per-epoch log) from a checkpoint's train_results if the file is missing."""
+    if path.exists() or not train_results:
+        return False
+    cols = list(train_results)
+    n = len(train_results[cols[0]])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(cols)
+        for i in range(n):
+            w.writerow(["%.6g" % v if isinstance(v, float) else v for v in (train_results[c][i] for c in cols)])
+    return True
 
 
 def main():
@@ -60,6 +93,8 @@ def main():
                     help="NMS IoU for ALL evaluation (Ultralytics val and stratified eval); 0.5 removes duplicates")
     ap.add_argument("--skip-train", action="store_true", help="only (re-)evaluate an existing run")
     ap.add_argument("--extra", default="{}", help="JSON dict of extra Ultralytics train() arguments")
+    ap.add_argument("--resume-from", default=None,
+                    help="last.pt of this run left by a stopped session: continue training from it")
     a = ap.parse_args()
 
     import ultralytics
@@ -76,6 +111,26 @@ def main():
     name = a.name or f"{a.arch}__{a.assign}{tag}__s{a.seed}__{a.imgsz}"
     run_dir = Path(a.project) / name
     t0 = time.time()
+    resumed = False
+    if not a.skip_train and a.resume_from and Path(a.resume_from).exists():
+        import torch
+
+        ck = torch.load(a.resume_from, map_location="cpu", weights_only=False)
+        state = checkpoint_state(ck, a.epochs)
+        if restore_results_csv(ck.get("train_results") or {}, run_dir / "results.csv"):
+            print(f"results.csv restored from {a.resume_from}")
+        print(f"{name}: checkpoint at epoch {ck.get('epoch', -1) + 1} is {state}")
+        del ck
+        resumed = True
+        if state == "finished":
+            assert (run_dir / "weights" / "best.pt").exists(), f"training of {name} ended, but best.pt is missing"
+            a.skip_train = True
+        else:
+            kw = dict(resume=True, data=a.data, device=a.device, workers=a.workers, batch=a.batch, save_dir=str(run_dir))
+            if a.distill_model:
+                kw["distill_model"] = a.distill_model   # the teacher may sit at another path in a new session
+            YOLO(a.resume_from).train(trainer=LiNTTrainer, **kw)
+            a.skip_train = True
     if not a.skip_train:
         model = YOLO(a.weights)
         kw = dict(data=a.data, epochs=a.epochs, patience=a.patience, imgsz=a.imgsz, batch=a.batch,
@@ -103,7 +158,7 @@ def main():
            "dis": a.dis, "cls_pw": a.cls_pw or 0.0, "base_weights": Path(a.weights).name,
            "P": r.box.mp, "R": r.box.mr, "mAP50": r.box.map50, "mAP50_95": r.box.map,
            "train_hours": round(train_h, 2), "data": Path(a.data).resolve().parent.name,
-           "epochs": a.epochs, "extra": a.extra if a.extra != "{}" else "", "ultralytics": ultralytics.__version__}
+           "epochs": a.epochs, "resumed": resumed, "extra": a.extra if a.extra != "{}" else "", "ultralytics": ultralytics.__version__}
     # best validation scores during training (used to SELECT components; test is only reported)
     try:
         import pandas as pd

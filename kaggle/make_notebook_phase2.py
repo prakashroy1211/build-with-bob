@@ -56,7 +56,9 @@ reports a supplementary "relabelled test" (the same review applied to test).
 **Resuming across Kaggle sessions.** Kaggle stops a session after 12 h. With the `HF_TOKEN` secret set, every
 finished run's `results.jsonl` row and evaluation files are saved to `HF_CKPT_REPO` (`runs_v2/`), and checkpoints are
 saved there every 20 minutes and at the end of each run. A new session downloads these at the start and skips the
-finished runs, so after a stop you simply run the notebook again (a run that was cut off starts again). Outputs of
+finished runs, so after a stop you simply run the notebook again: finished runs are skipped and the run that was cut
+off continues from its last checkpoint (at most about 20 minutes of training are lost). The notebook stops at once if
+the `HF_TOKEN` secret is missing or read-only, because without it nothing can be resumed. Outputs of
 older versions can be attached and listed in `PREV_OUT`; they are merged and then saved to the Hub too. Do not attach
 the P1 output: two of its YOLO11n runs used another Ultralytics version, and phase `B` retrains them.
 
@@ -87,6 +89,7 @@ P6_COUNTRIES = ["Japan", "Czech", "Norway", "United_States", "China_MotorBike"] 
 FT_EXTRA   = {"optimizer": "SGD", "lr0": 0.002, "lrf": 0.1, "warmup_epochs": 0, "cos_lr": True}   # P6b gentle fine-tune
 TEACHER    = None            # set to a trained teacher best.pt for P5b, or leave None to use P5a's output
 DECISIONS  = "data_tools/audit_results/label_decisions_v2.csv"   # reviewed label decisions (train/val); None = official labels only
+RESUME     = True            # continue a run that a stopped session cut off, from its last checkpoint on the Hub
 PREV_OUT   = []              # optional: attached outputs of older versions, e.g. ["/kaggle/input/lint-yolo-p1"]
 PC_MARGIN  = 0.005           # PC: a change must add at least this much validation mAP50 (raised to the seed std)
 PC_SIZE    = "n"             # PC: final model size, "n" (YOLO11n) or "s" (YOLO11s); the changes are chosen from YOLO11n runs
@@ -108,10 +111,31 @@ try:
         except Exception: pass
 except Exception:
     pass
-if os.environ.get("HF_TOKEN") and HF_CKPT_REPO:
+if HF_CKPT_REPO:   # results and checkpoints must reach the Hub, or a stopped session cannot be resumed
+    if not os.environ.get("HF_TOKEN"):
+        raise RuntimeError("No HF_TOKEN secret. In the editor: Add-ons -> Secrets -> add HF_TOKEN (a Hugging Face token "
+                           "with WRITE access) and tick it for THIS notebook, then run again. Without it nothing is saved "
+                           "and a stopped session cannot be resumed. (Set HF_CKPT_REPO = None to train without saving.)")
+    from huggingface_hub import HfApi
+    try:
+        _who = HfApi(token=os.environ["HF_TOKEN"]).whoami()
+    except Exception as e:
+        raise RuntimeError(f"HF_TOKEN does not work ({type(e).__name__}): check the token and that Internet is on") from e
+    if ((_who.get("auth") or {}).get("accessToken") or {}).get("role") == "read":
+        raise RuntimeError("HF_TOKEN is a read-only token: create one with WRITE access on huggingface.co (Settings -> "
+                           "Access Tokens) and update the Kaggle secret")
     os.environ["LINT_HF_REPO_ID"] = HF_CKPT_REPO   # LiNTTrainer backs up last/best every 20 min + at the end
+    print(f"Hugging Face: signed in as {_who.get('name')}; results and checkpoints are saved to {HF_CKPT_REPO}")
 else:
-    print("WARNING: no HF_TOKEN secret: checkpoints and results stay in this session only")
+    print("WARNING: HF_CKPT_REPO is None: checkpoints and results stay in this session only")
+
+import torch
+_n_gpu = torch.cuda.device_count()
+if _n_gpu == 0:
+    raise RuntimeError("No GPU. In the editor: Settings -> Accelerator -> GPU T4 x2, then run again.")
+if _n_gpu == 1 and "," in str(DEVICE):
+    print(f"one GPU found: DEVICE {DEVICE} -> 0"); DEVICE = "0"
+print(f"GPUs: {_n_gpu} x {torch.cuda.get_device_name(0)} | DEVICE = {DEVICE}")
 
 PHASES = [PHASE] if isinstance(PHASE, str) else list(PHASE)
 def want(p):
@@ -152,7 +176,10 @@ if not REPO.exists():
         shutil.copytree(src, REPO)
 if not REPO.exists():
     url = REPO_URL.replace("https://", f"https://{os.environ['GITHUB_TOKEN']}@") if os.environ.get("GITHUB_TOKEN") else REPO_URL
-    subprocess.run(["git", "clone", "-b", REPO_BRANCH, "--depth", "1", url, str(REPO)], check=True)
+    print("no copy of the repository under /kaggle/input: cloning it from GitHub")
+    if subprocess.run(["git", "clone", "-b", REPO_BRANCH, "--depth", "1", url, str(REPO)]).returncode != 0:
+        raise RuntimeError("Could not get the repository. Attach your Kaggle dataset that holds it (Add Input -> Your "
+                           "Datasets), or add a GITHUB_TOKEN secret, then run again.")
 assert repo_version(REPO) >= NEEDS, (
     f"the repository copy is version {repo_version(REPO)}, this notebook needs {NEEDS}: upload the latest branch "
     "as a new version of your Kaggle dataset (or delete /kaggle/working/build-with-bob if an old copy is left there)")
@@ -273,12 +300,31 @@ def fetch_weights(name):
             print(f"{name}: no checkpoint on {HF_CKPT_REPO} ({type(e).__name__})")
     return None
 
+def fetch_partial(name):
+    # last.pt + best.pt of a run that a stopped session cut off: this session's folder first, then the Hub
+    w = PROJECT / name / "weights"
+    if (w / "last.pt").exists() and (w / "best.pt").exists(): return str(w / "last.pt")
+    if not hub_on(): return None
+    from huggingface_hub import hf_hub_download
+    try:
+        for f in ("last.pt", "best.pt"):   # PROJECT is WORK/<PROJECT.name>, so they land in the run's own folder
+            hf_hub_download(HF_CKPT_REPO, f"{PROJECT.name}/{name}/weights/{f}", repo_type="model",
+                            token=os.environ["HF_TOKEN"], local_dir=WORK)
+    except Exception:
+        return None   # never started (or nothing was saved): train from the start
+    return str(w / "last.pt")
+
 def run(name, **kw):
     if name in done_runs():
         print("skip (done):", name); return
     args = dict(data=DATA_CLEAN, arch="yolo11", assign="tal", seed=0, epochs=EPOCHS, imgsz=IMGSZ, batch=BATCH,
                 device=DEVICE, workers=WORKERS, project=str(PROJECT), nms_iou=NMS_IOU, name=name, weights="yolo11n.pt")
     args.update(kw)
+    if RESUME and not kw.get("skip_train"):
+        last = fetch_partial(name)
+        if last:
+            print(f"{name}: a stopped session left this run unfinished; continuing from {last}")
+            args["resume_from"] = last
     cmd = [sys.executable, f"{REPO}/scripts/run_experiment.py"]
     for k, v in args.items():
         if v is None or v is False: continue
