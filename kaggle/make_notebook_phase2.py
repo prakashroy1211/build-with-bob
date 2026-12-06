@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 cells = []
+NB_VERSION = int(Path(__file__).with_name("notebook_version.txt").read_text())   # bump when the notebook needs newer repo code
 
 
 def md(s):
@@ -11,6 +12,7 @@ def md(s):
 
 
 def code(s):
+    s = s.replace("__NB_VERSION__", str(NB_VERSION))
     cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.strip("\n")})
 
 
@@ -119,28 +121,41 @@ def subdirs(d):
     try: return sorted(Path(e.path) for e in os.scandir(d) if e.is_dir())
     except OSError: return []
 
-def find_dir(test, root="/kaggle/input", max_depth=5):
-    # first folder under `root` (breadth-first, at most max_depth levels down) for which test(folder) is true
-    level = [Path(root)] if Path(root).is_dir() else []
+def find_dirs(test, root="/kaggle/input", max_depth=5, first=False):
+    # folders under `root` (breadth-first, at most max_depth levels down) for which test(folder) is true
+    level, hits = ([Path(root)] if Path(root).is_dir() else []), []
     for depth in range(max_depth + 1):
         for d in level:
-            if test(d): return d
-        if depth < max_depth: level = [c for d in level for c in subdirs(d)]
-    return None
+            if test(d):
+                hits.append(d)
+                if first: return hits
+        if depth < max_depth: level = [c for d in level for c in subdirs(d) if c not in hits]
+    return hits
+
+def find_dir(test, root="/kaggle/input", max_depth=5):
+    hits = find_dirs(test, root, max_depth, first=True)
+    return hits[0] if hits else None
+
+def repo_version(d):
+    v = Path(d) / "kaggle" / "notebook_version.txt"
+    return int(v.read_text()) if v.exists() else 0
 """)
 
 code(r"""
+NEEDS = __NB_VERSION__   # repository version this notebook needs (kaggle/notebook_version.txt)
 REPO = Path(WORK) / "build-with-bob"
 if not REPO.exists():
-    src = Path(LOCAL_REPO) if LOCAL_REPO else find_dir(lambda d: (d / "lint_yolo" / "model.py").exists())
+    copies = [Path(LOCAL_REPO)] if LOCAL_REPO else find_dirs(lambda d: (d / "lint_yolo" / "model.py").exists())
+    src = max(copies, key=repo_version, default=None)   # the newest copy if several versions are attached
     if src and src.exists():
-        print("repository: copied from", src)
+        print(f"repository: copied from {src} (version {repo_version(src)})")
         shutil.copytree(src, REPO)
 if not REPO.exists():
     url = REPO_URL.replace("https://", f"https://{os.environ['GITHUB_TOKEN']}@") if os.environ.get("GITHUB_TOKEN") else REPO_URL
     subprocess.run(["git", "clone", "-b", REPO_BRANCH, "--depth", "1", url, str(REPO)], check=True)
-assert (REPO / "data_tools" / "rddsplit_to_pretrain.py").exists(), (
-    f"{REPO} is an older copy of the repository: upload the latest branch as a new version of your Kaggle dataset")
+assert repo_version(REPO) >= NEEDS, (
+    f"the repository copy is version {repo_version(REPO)}, this notebook needs {NEEDS}: upload the latest branch "
+    "as a new version of your Kaggle dataset (or delete /kaggle/working/build-with-bob if an old copy is left there)")
 sys.path.insert(0, str(REPO))
 os.environ["PYTHONPATH"] = str(REPO) + os.pathsep + os.environ.get("PYTHONPATH", "")
 !cd {REPO} && python -m pytest -q tests -p no:cacheprovider
