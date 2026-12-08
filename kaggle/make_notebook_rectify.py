@@ -5,9 +5,12 @@ The notebook is self-contained: it carries data_tools/rdd_official_fix.py and th
 neither the repository nor any attached dataset (only Internet). Re-run this script after changing any of them.
 """
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from nb_shared import FETCH_OFFICIAL, HF_SETUP  # noqa: E402
 REPO = HERE.parent
 TOOL = (REPO / "data_tools" / "rdd_official_fix.py").read_text()
 DEC = {name: (REPO / "data_tools" / "audit_results" / name).read_text()
@@ -88,13 +91,7 @@ UPLOAD_TO     = None      # e.g. "your-name/RDD2022_India_rectified": private HF
 code("import os, sys, json, csv, shutil, subprocess, zipfile\nfrom pathlib import Path\n"
      "W = Path(WORK); TOOLS = W / 'tools'; TOOLS.mkdir(parents=True, exist_ok=True)\n"
      f"(TOOLS / 'rdd_official_fix.py').write_text({TOOL!r})\n"
-     + "".join(f"(TOOLS / {n!r}).write_text({t!r})\n" for n, t in DEC.items()) + r"""
-try:
-    from kaggle_secrets import UserSecretsClient
-    os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
-except Exception:
-    pass   # the official dataset is public; a token is only needed for UPLOAD_TO
-os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+     + "".join(f"(TOOLS / {n!r}).write_text({t!r})\n" for n, t in DEC.items()) + HF_SETUP + r"""
 sys.path.insert(0, str(TOOLS))
 import rdd_official_fix as rf
 from IPython.display import Markdown, Image as ShowImage, display
@@ -107,19 +104,14 @@ def tool(*args, echo=True):
     if r.stderr.strip(): print(r.stderr[-3000:], file=sys.stderr)
     r.check_returncode()
 print("tool and decision files written to", TOOLS)
-""")
+""" + FETCH_OFFICIAL)
 
-md("## 1. Download and unpack the official release")
+md("""## 1. Get the official release
+
+From `/kaggle/input` if you attached it (the zip, or a Kaggle dataset made from it), otherwise downloaded from
+Hugging Face (about 660 MB, with retries).""")
 code(r"""
-SRC = W / "official"
-if not any(SRC.glob("**/train/annotations/xmls")):
-    from huggingface_hub import hf_hub_download
-    z = hf_hub_download(HF_DATASET, ZIP_NAME, repo_type="dataset", token=os.environ.get("HF_TOKEN") or None,
-                        local_dir=str(W / "download"))
-    with zipfile.ZipFile(z) as zf:
-        zf.extractall(SRC)
-    os.remove(z)   # free disk
-ROOT = rf.find_layout(SRC)
+ROOT = fetch_official()
 print("dataset folder:", ROOT, {d.name: len(list((d / "images").glob("*"))) for d in sorted(ROOT.iterdir()) if (d / "images").is_dir()})
 """)
 

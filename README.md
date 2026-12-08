@@ -37,7 +37,8 @@ recipe).
 * `docs/DATASET_AUDIT.md`: label problems found in RDD2022-India (doubled annotations, cross-class conflicts,
   painted markings labelled as potholes, road-band boxes) and measured annotation noise.
 * `docs/OFFICIAL_INDIA_AUDIT.md`: audit of the official `RDD2022_India_Official.zip` (integrity, near-duplicate
-  frames, label conflicts) and the Kaggle notebook `kaggle/RDD_India_rectify.ipynb` that rectifies it.
+  frames, label conflicts), the Kaggle notebook `kaggle/RDD_India_rectify.ipynb` that rectifies it, and
+  `kaggle/RDD_India_2class_balance.ipynb` (crack/pothole classes, pothole images oversampled in train only).
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.
@@ -101,10 +102,12 @@ lint_yolo/      modules.py (DLRepConv, DLRB, SDI), assign.py (NT-TAL + baselines
                 pretrained-safe upgrade), train.py (Ultralytics trainer), evaluate.py (stratified AP, bootstrap)
 data_tools/     rebuild_from_official.py (labels v2), fixed_labels/ (official 4-class labels, zip),
                 rdd_audit.py (audit / review / template / clean); audit_results/ (decisions, audit outputs)
-                rdd_official_fix.py (official India zip: audit / fix / sheets / modelcheck)
+                rdd_official_fix.py (official India zip: audit / fix / sheets / modelcheck),
+                rdd_balance.py (merge classes, augment one class in train)
 scripts/        run_experiment.py, aggregate.py, select_components.py, analyze_errors.py, rfdetr_baseline.py,
                 benchmark.py, simulate_label_noise.py, make_figures.py
-kaggle/         Phase-A0 notebook, Phase-2 notebook (P1-P8, PC), RDD_India_rectify notebook (dataset fixes)
+kaggle/         Phase-A0 notebook, Phase-2 notebook (P1-P8, PC), RDD_India_rectify (dataset fixes),
+                RDD_India_2class_balance (crack/pothole, train balanced)
 docs/, paper/   audit report, method, experiment plan, manuscript draft
 figures/        architecture, re-parameterisation, label-noise ceiling
 tests/          unit and integration tests
