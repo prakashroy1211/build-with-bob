@@ -39,6 +39,9 @@ recipe).
 * `docs/OFFICIAL_INDIA_AUDIT.md`: audit of the official `RDD2022_India_Official.zip` (integrity, near-duplicate
   frames, label conflicts), the Kaggle notebook `kaggle/RDD_India_rectify.ipynb` that rectifies it, and
   `kaggle/RDD_India_2class_balance.ipynb` (crack/pothole classes, pothole images oversampled in train only).
+  `kaggle/YOLO_lightweight_comparison.ipynb` trains small YOLO models (YOLO11n, YOLOv8n, YOLO26n, YOLOv10n,
+  YOLOv9t, YOLO12n, YOLOv5nu) one after another on that data, evaluates each (mAP, AP for small objects,
+  parameters, GFLOPs, latency) and resumes across Kaggle sessions from checkpoints kept on Hugging Face.
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.
@@ -105,9 +108,10 @@ data_tools/     rebuild_from_official.py (labels v2), fixed_labels/ (official 4-
                 rdd_official_fix.py (official India zip: audit / fix / sheets / modelcheck),
                 rdd_balance.py (merge classes, augment one class in train)
 scripts/        run_experiment.py, aggregate.py, select_components.py, analyze_errors.py, rfdetr_baseline.py,
-                benchmark.py, simulate_label_noise.py, make_figures.py
+                benchmark.py, simulate_label_noise.py, make_figures.py, yolo_compare.py (model comparison)
 kaggle/         Phase-A0 notebook, Phase-2 notebook (P1-P8, PC), RDD_India_rectify (dataset fixes),
-                RDD_India_2class_balance (crack/pothole, train balanced)
+                RDD_India_2class_balance (crack/pothole, train balanced),
+                YOLO_lightweight_comparison (small YOLO models, resumable, small-object metrics)
 docs/, paper/   audit report, method, experiment plan, manuscript draft
 figures/        architecture, re-parameterisation, label-noise ceiling
 tests/          unit and integration tests

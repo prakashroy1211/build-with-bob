@@ -1,6 +1,6 @@
 """Code the Kaggle notebook generators paste into their notebooks (as text): Hugging Face set-up and a robust
-download of the official RDD2022 India release. Needs, in the notebook: os, zipfile, Path, W (working folder),
-HF_DATASET, ZIP_NAME, and `rf` (rdd_official_fix)."""
+download from a Hugging Face dataset (HF_DOWNLOAD; needs os and W, the working folder), and the fetch of the official
+RDD2022 India release (FETCH_OFFICIAL; also needs zipfile, Path, HF_DATASET, ZIP_NAME and `rf`, rdd_official_fix)."""
 
 HF_SETUP = r'''
 try:
@@ -16,7 +16,7 @@ os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "120")
 os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "60")
 '''
 
-FETCH_OFFICIAL = r'''
+HF_DOWNLOAD = r'''
 def hf_download(repo, filename, tries=6):
     """hf_hub_download with a long timeout and retries; a failed attempt keeps what it got and the next one resumes."""
     import time
@@ -38,7 +38,9 @@ def hf_download(repo, filename, tries=6):
             print(f"download attempt {attempt}/{tries} failed ({type(e).__name__}); trying again in {wait} s "
                   "(it resumes where it stopped)")
             time.sleep(wait)
+'''
 
+FETCH_OFFICIAL = HF_DOWNLOAD + r'''
 
 def fetch_official():
     """Folder of the official release (holds train/ and test/): unpacked before, attached in /kaggle/input, or
