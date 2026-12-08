@@ -1,0 +1,21 @@
+split,image,class,xc,yc,w,h,action,new_class,case_id,source,reason
+train,India_002069,D40,0.384028,0.818056,0.104167,0.188889,drop,,C1,official-release class-conflict review,"pothole (D40) box drawn on the same region as a D20 box; the close-up shows a network of alligator cracks, no pothole"
+train,India_009171,D40,0.537500,0.825694,0.155556,0.109722,drop,,C2,official-release class-conflict review,"pothole (D40) box drawn on the same region as a D20 box; the close-up shows a network of alligator cracks, no pothole"
+test,India_003941,D40,0.723611,0.914583,0.108333,0.170833,drop,,C3,official-release class-conflict review,"pothole (D40) box drawn on the same region as a D00 box; the close-up shows a longitudinal crack with short branches, no pothole"
+test,India_003941,D40,0.506944,0.800000,0.108333,0.130556,drop,,C4,official-release class-conflict review,"pothole (D40) box drawn on the same region as a D00 box; the close-up shows a longitudinal crack with short branches, no pothole"
+train,India_004882,D40,0.556944,0.735417,0.080556,0.118056,drop,,C5,official-release class-conflict review,"pothole (D40) box drawn on the same region as a D00 box; the close-up shows a pair of longitudinal cracks, no pothole"
+test,India_006595,D40,0.560417,0.865972,0.059722,0.129167,drop,,C6,official-release class-conflict review,"pothole (D40) box drawn on the same region as a D00 box; the close-up shows a single longitudinal crack, no pothole"
+test,India_007342,D40,0.477778,0.777778,0.052778,0.116667,drop,,C7,official-release class-conflict review,"pothole (D40) box drawn on the same region as a D00 box; the close-up shows a single longitudinal crack, no pothole"
+train,India_007909,D40,0.637500,0.796528,0.100000,0.037500,drop,,C8,official-release class-conflict review,pothole (D40) box on the same oval as a manhole (D50) box; it is a manhole cover
+train,India_005053,D40,0.695833,0.924306,0.116667,0.151389,drop,,C9,official-release class-conflict review,"pothole (D40) box on the same region as a construction joint (D01); only a dark joint line, no pothole"
+test,India_000285,D20,0.515278,0.819444,0.952778,0.133333,drop,,C10,official-release class-conflict review,"D20 band on the same region as a crosswalk-blur (D43) box: faded crosswalk on plain asphalt, no cracking"
+test,India_001037,D40,0.834722,0.843056,0.261111,0.197222,,,C11,official-release class-conflict review,unsure: D20 and D40 on one worn patch (cracking with shallow material loss); keep one of them
+train,India_001401,D40,0.250000,0.848611,0.455556,0.261111,,,C12,official-release class-conflict review,unsure: D20 and D40 on one large ravelled area; keep one of them
+train,India_003565,D40,0.204861,0.870833,0.165278,0.111111,,,C13,official-release class-conflict review,unsure: D20 and D40 on one ravelled area; keep one of them
+val,India_004511,D40,0.208333,0.807639,0.388889,0.318056,,,C14,official-release class-conflict review,unsure: D20 and D40 on one large worn area; keep one of them
+train,India_004556,D40,0.642361,0.917361,0.268056,0.095833,,,C15,official-release class-conflict review,unsure: D20 and D40 on a dark wet patch; water-filled pothole or stain
+val,India_006316,D40,0.772222,0.802778,0.305556,0.144444,,,C16,official-release class-conflict review,unsure: D20 and D40 on one ravelled patch; keep one of them
+train,India_006640,D40,0.397917,0.838194,0.281944,0.204167,,,C17,official-release class-conflict review,unsure: D20 and D40 on one ravelled area; keep one of them
+train,India_007189,D40,0.597917,0.815972,0.145833,0.090278,,,C18,official-release class-conflict review,unsure: D00 and D40 on a broken pavement edge (edge failure)
+train,India_007189,D40,0.760417,0.924306,0.145833,0.090278,,,C19,official-release class-conflict review,unsure: D00 and D40 on a broken pavement edge (edge failure)
+val,India_008017,D40,0.453472,0.703472,0.143056,0.226389,,,C20,official-release class-conflict review,unsure: D00 and D40 on a dark stain with a crack at its edge
