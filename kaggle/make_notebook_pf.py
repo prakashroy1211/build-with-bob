@@ -32,8 +32,26 @@ def code(s):
 md(r"""
 # PF-YOLO: perspective-foveated YOLO for small road damage in Indian street-view images
 
-**Run this after `YOLO_lightweight_comparison.ipynb` has finished** (with a GPU): this notebook reads its results
-from Hugging Face and uses the best model as the base. (Or set `BASE` yourself, for example `"yolo11n"`.)
+**Base model: YOLO26n**, chosen from the finished comparison (`YOLO_lightweight_comparison.ipynb`, December
+2026, one seed, T4). Validation mAP50-95 decides (never test):
+
+| model | val mAP50-95 | GFLOPs | test mAP50 | test mAP50-95 | test AP small (<1%) |
+|---|---:|---:|---:|---:|---:|
+| YOLO11n | 0.174 | 6.4 | 0.416 | 0.168 | 0.087 |
+| YOLOv9t | 0.173 | 8.1 | 0.416 | 0.169 | 0.090 |
+| **YOLO26n** | 0.168 | **5.4** | 0.424 | 0.174 | 0.103 |
+| YOLOv10n | 0.163 | 6.7 | 0.419 | 0.166 | 0.092 |
+| YOLOv5nu | 0.160 | 7.6 | 0.409 | 0.160 | 0.098 |
+| YOLOv8n | 0.159 | 8.6 | 0.426 | 0.168 | 0.096 |
+| YOLO12n | 0.159 | 7.4 | 0.405 | 0.170 | 0.081 |
+
+YOLO11n, YOLOv9t and YOLO26n are within one point on validation, which is a tie with one seed. The rule set before
+the results were seen breaks a tie by compute, and YOLO26n has the fewest GFLOPs. This notebook shows the comparison
+table again from Hugging Face, and `BASE = "auto"` applies the same rule.
+
+Two facts from the comparison guide the next step. All seven models are within 1.5 points of each other. On every
+model, small damage scores about half of the overall AP. The choice of network matters little; making small damage
+visible matters more.
 
 ### Why a new method
 A search of recent papers (2025–2026) found **no published method that meets all three conditions**: Indian
@@ -68,6 +86,7 @@ parameters. It takes one image remap, which can replace the resize the detector 
 | `pf_y` | ablation: warp along y only (the perspective axis) | 1× |
 | `base_736` | control: no warp, native resolution 736 px ("just use more pixels") | 1.32× |
 | `pf_736` | PF-YOLO at native resolution | 1.32× |
+| `base_p2` | the usual architecture fix for small objects: YOLO26n-P2 (an extra stride-4 detection head) | 1.32× |
 
 **All accuracy numbers are computed in the original image** (the same pycocotools code for every run), so the
 baseline and PF-YOLO are compared on exactly the same boxes: AP50, AP50-95, AP per class, AP / AP50 / AR for small
@@ -93,8 +112,8 @@ not beat `base`, the table shows it and that is reported as it is.
 (`<your HF user>/rdd-india-pf-yolo`) every `SYNC_MINUTES` and whenever training stops. Run the notebook again and it
 skips finished runs, continues a half-trained one from its last epoch, and evaluates a trained one.
 
-**Time:** about 1–2.5 h per experiment on a T4 (the 736 px runs about 30 % more). If `base` is copied from the
-comparison, it only needs evaluation. In total about 5–12 hours, so 1–2 runs of the notebook.
+**Time:** about 1–2.5 h per experiment on a T4 (the 736 px and P2 runs about 30 % more). `base` is copied from the
+comparison, so it only needs evaluation. In total about 7–14 hours, so 1–2 runs of the notebook.
 """)
 
 code(r"""
@@ -104,8 +123,9 @@ DATA_ZIP     = "RDD2022_India_2class.zip"
 COMPARE_REPO = "auto"   # the comparison notebook's repo; "auto" = <your HF user>/rdd-india-yolo-comparison
 CKPT_REPO    = "auto"   # this notebook's private repo; "auto" = <your HF user>/rdd-india-pf-yolo
 
-BASE      = "auto"            # "auto" = the best model of the comparison; or a name from MODELS, e.g. "yolo11n"
-SELECT_BY = "val_mAP50_95"    # how "best" is chosen (on VALIDATION): "val_mAP50_95" or "val_AP_rel_small"
+BASE       = "yolo26n"        # chosen from the comparison (see above); "auto" = apply the rule below again
+SELECT_BY  = "val_mAP50_95"   # for "auto": the VALIDATION number that decides ("val_mAP50_95" or "val_AP_rel_small")
+TIE_MARGIN = 0.01             # for "auto": models this close to the best count as tied; the fewest GFLOPs wins
 MODELS = {   # the same names as in the comparison notebook
     "yolo11n": "yolo11n.pt", "yolov8n": "yolov8n.pt", "yolo26n": "yolo26n.pt", "yolov10n": "yolov10n.pt",
     "yolov9t": "yolov9t.pt", "yolo12n": "yolo12n.pt", "yolov5nu": "yolov5nu.pt",
@@ -122,6 +142,7 @@ EXPERIMENTS = {
     "pf_y":     {"warp": "y",    "imgsz": 640},   # ablation: warp rows only
     "base_736": {"warp": "none", "imgsz": 736},   # control: native resolution, 1.32x compute
     "pf_736":   {"warp": "xy",   "imgsz": 736},   # PF-YOLO at native resolution
+    "base_p2":  {"warp": "none", "imgsz": 640, "model": "yolo26n-p2"},   # usual small-object fix: stride-4 head
     # sensitivity to the warp strength (remove the # to add):
     # "pf_m15": {"warp": "xy", "imgsz": 640, "max_mag_y": 1.5, "max_mag_x": 1.25},
     # "pf_m25": {"warp": "xy", "imgsz": 640, "max_mag_y": 2.5, "max_mag_x": 1.75},
@@ -278,13 +299,15 @@ if BASE == "auto":
     if CMP is None:
         raise RuntimeError(f"No finished comparison in {COMPARE_REPO}. Run YOLO_lightweight_comparison.ipynb first (with a "
                            "GPU), or set BASE to a model name in the CONFIG cell, for example BASE = 'yolo11n'.")
-    ok = [n for n in CMP.index if n in MODELS]
-    if not ok:
+    ok = CMP[CMP.index.isin(list(MODELS))]
+    if ok.empty:
         raise RuntimeError(f"none of the compared models ({list(CMP.index)}) is in MODELS; add the best one there")
-    BASE = ok[0]
-    print(f"\nbase model: {BASE} (highest {SELECT_BY} in the comparison)")
+    tied = ok[ok[SELECT_BY] >= ok[SELECT_BY].max() - TIE_MARGIN]
+    BASE = tied["GFLOPs"].idxmin()
+    print(f"\nbest {SELECT_BY}: {ok[SELECT_BY].idxmax()}; tied within {TIE_MARGIN}: {list(tied.index)}; "
+          f"fewest GFLOPs among them: {BASE}")
 else:
-    print(f"\nbase model: {BASE} (set by hand)")
+    print(f"\nbase model: {BASE} (set in CONFIG)")
 if BASE not in MODELS:
     raise RuntimeError(f"{BASE} is not in MODELS; add it there with its weights file")
 SPEC = MODELS[BASE]
@@ -406,7 +429,8 @@ def prepare(run, exp, e, seed):
     cfg = {**CFG, "seed": seed, "imgsz": e.get("imgsz", 640), "data": str(data)}
     info = RUNS / run / "run_info.json"
     if not info.exists() and not sync.download(f"{run}/run_info.json", info):
-        info.write_text(json.dumps({"experiment": exp, "base": BASE, "spec": SPEC, "seed": seed, "imgsz": cfg["imgsz"],
+        info.write_text(json.dumps({"experiment": exp, "base": BASE, "model": e.get("model", BASE),
+                                    "spec": MODELS[e.get("model", BASE)], "seed": seed, "imgsz": cfg["imgsz"],
                                     "warp": w.meta, "warp_key": w.key()}, indent=1))
         sync.push(RUNS / run, run, ["run_info.json", "warp.json"], f"{run}: settings", block=True)
     return w, cfg
@@ -419,7 +443,7 @@ for run, exp, e, seed in PLAN:
         continue
     try:
         w, cfg = prepare(run, exp, e, seed)
-        if status == "new" and REUSE_BASELINE and w.is_identity and exp == "base":
+        if status == "new" and REUSE_BASELINE and w.is_identity and exp == "base" and "model" not in e:
             want = {"epochs": EPOCHS, "imgsz": cfg["imgsz"], "batch": BATCH, "seed": seed, "patience": PATIENCE}
             if pf.import_compare_run(cmp_sync, f"{BASE}_s{seed}", RUNS / run, want):
                 sync.push(RUNS / run, run, yc.TRAIN_FILES + ("train_done.json",), f"{run}: copied from the comparison",
@@ -427,7 +451,7 @@ for run, exp, e, seed in PLAN:
                 status = "trained"
         yc.fetch_run(sync, run, RUNS / run, status)
         if status in ("new", "partial"):
-            yc.train_run(run, SPEC, cfg, sync, deadline=DEADLINE)
+            yc.train_run(run, MODELS[e.get("model", BASE)], cfg, sync, deadline=DEADLINE)
         if time.time() > DEADLINE - EVAL_MARGIN_MIN * 60:
             raise yc.SessionLimit(f"less than {EVAL_MARGIN_MIN} minutes left; {run} is trained and will be evaluated next time")
         show(pf.evaluate_pf_run(run, cfg, sync, w))
@@ -558,7 +582,8 @@ md(r"""
 * **The bootstrap table decides** whether a gain is real: "yes" only if the whole 95 % interval is above zero.
 * **Ablations:** `pf_y` shows how much comes from the perspective axis alone; `base_736` shows what "just more
   pixels" gives at 1.32× compute. If `pf` (1×) matches or beats `base_736` (1.32×), PF-YOLO is the cheaper way to the
-  same accuracy. `pf_736` shows whether the two add up.
+  same accuracy. `pf_736` shows whether the two add up. `base_p2` is the usual architecture answer to small objects
+  (an extra stride-4 head, more compute); PF-YOLO should be compared with it in the paper.
 * **Choose on validation, report test.** The settings to keep (for example the warp strength) are chosen with the
   `val` columns. The paper reports `test`.
 * **For the final table:** set `SEEDS = [0, 1, 2]` and keep only `base` and the best PF experiment in `EXPERIMENTS`,
