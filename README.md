@@ -42,6 +42,9 @@ recipe).
   `kaggle/YOLO_lightweight_comparison.ipynb` trains small YOLO models (YOLO11n, YOLOv8n, YOLO26n, YOLOv10n,
   YOLOv9t, YOLO12n, YOLOv5nu) one after another on that data, evaluates each (mAP, AP for small objects,
   parameters, GFLOPs, latency) and resumes across Kaggle sessions from checkpoints kept on Hugging Face.
+* `docs/PF_YOLO.md`: **next step.** PF-YOLO (perspective-foveated sampling): the literature check, the perspective
+  evidence in the data, the method, and the ablation plan. `kaggle/PF_YOLO_small_damage.ipynb` runs it on the
+  model chosen by the comparison notebook, resumable via Hugging Face (`scripts/pf_yolo.py`).
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.
