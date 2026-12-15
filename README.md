@@ -46,10 +46,16 @@ recipe).
   data, the method, and the ablation plan. `kaggle/PF_YOLO_small_damage.ipynb` runs it on the model chosen by the
   comparison notebook, resumable via Hugging Face (`scripts/pf_yolo.py`). Result: the warp did not help; native
   resolution (736 px) did.
-* `docs/PGZ_YOLO.md`: **next step.** PGZ-YOLO (perspective-guided zoom): the PF-YOLO results, and the method built
-  on them. It glances at the whole image, zooms into the windows chosen by the road prior and the uncertain small
-  detections, fuses with coverage-aware box fusion, and trains with zoom crops.
-  `kaggle/PGZ_YOLO_small_damage.ipynb` runs it, resumable via Hugging Face (`scripts/pgz_yolo.py`).
+* `docs/PGZ_YOLO.md`: PGZ-YOLO (perspective-guided zoom): the PF-YOLO results, and the method built on them. It
+  glances at the whole image, zooms into the windows chosen by the road prior and the uncertain small detections,
+  fuses with coverage-aware box fusion, and trains with zoom crops. `kaggle/PGZ_YOLO_small_damage.ipynb` runs it,
+  resumable via Hugging Face (`scripts/pgz_yolo.py`). Result: zoom-crop training hurt; zoom and flip inference
+  helped (0.480 test AP50, 0.366 on small damage).
+* `docs/PRISM_YOLO.md`: **next step.** PRISM-YOLO (perspective-aware re-scoring of integrated multi-view
+  detections): several plain detectors (YOLO26n reused, YOLO26s new), each on the whole image, its mirror and guided
+  zoom windows; clusters with coverage; a re-scorer fitted out-of-fold on validation with agreement, perspective and
+  context features. `kaggle/PRISM_YOLO_small_damage.ipynb` runs it, resumable via Hugging Face
+  (`scripts/prism_yolo.py`).
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.

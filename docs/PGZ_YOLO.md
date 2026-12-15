@@ -45,7 +45,8 @@ PF-YOLO is therefore not proposed. Its negative result, and the native-resolutio
 
 ## 2. Method
 
-PGZ-YOLO keeps the detector unchanged (YOLO26n, end-to-end, NMS-free). It changes where extra pixels are spent and
+PGZ-YOLO keeps the detector unchanged (YOLO26n; note that Ultralytics 8.4.223 predicts with its one-to-many head
+and NMS at IoU 0.5 unless `nms=False` is passed, so all numbers here use that path). It changes where extra pixels are spent and
 how the detector is trained.
 
 1. **Glance.** The detector $f$ runs on the whole image $I$ at native resolution: detections $D_0$.
