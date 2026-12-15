@@ -42,9 +42,14 @@ recipe).
   `kaggle/YOLO_lightweight_comparison.ipynb` trains small YOLO models (YOLO11n, YOLOv8n, YOLO26n, YOLOv10n,
   YOLOv9t, YOLO12n, YOLOv5nu) one after another on that data, evaluates each (mAP, AP for small objects,
   parameters, GFLOPs, latency) and resumes across Kaggle sessions from checkpoints kept on Hugging Face.
-* `docs/PF_YOLO.md`: **next step.** PF-YOLO (perspective-foveated sampling): the literature check, the perspective
-  evidence in the data, the method, and the ablation plan. `kaggle/PF_YOLO_small_damage.ipynb` runs it on the
-  model chosen by the comparison notebook, resumable via Hugging Face (`scripts/pf_yolo.py`).
+* `docs/PF_YOLO.md`: PF-YOLO (perspective-foveated sampling): the literature check, the perspective evidence in the
+  data, the method, and the ablation plan. `kaggle/PF_YOLO_small_damage.ipynb` runs it on the model chosen by the
+  comparison notebook, resumable via Hugging Face (`scripts/pf_yolo.py`). Result: the warp did not help; native
+  resolution (736 px) did.
+* `docs/PGZ_YOLO.md`: **next step.** PGZ-YOLO (perspective-guided zoom): the PF-YOLO results, and the method built
+  on them. It glances at the whole image, zooms into the windows chosen by the road prior and the uncertain small
+  detections, fuses with coverage-aware box fusion, and trains with zoom crops.
+  `kaggle/PGZ_YOLO_small_damage.ipynb` runs it, resumable via Hugging Face (`scripts/pgz_yolo.py`).
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.
