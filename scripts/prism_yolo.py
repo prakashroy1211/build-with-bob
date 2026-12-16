@@ -245,10 +245,13 @@ def _pair_iou(a, b) -> np.ndarray:
     return np.where(u > 0, inter / np.maximum(u, 1e-12), 0.0)
 
 
-def cluster_image(src, W, H, fuse_iou=0.55, zoom_max_area=0.03, border=0.01, max_clusters=None) -> dict:
+def cluster_image(src, W, H, fuse_iou=0.55, zoom_max_area=0.03, border=0.01, max_clusters=None,
+                  fuse_iou_small=None, small_area=0.01) -> dict:
     """Clusters of one image, strongest (coverage-aware score) first:
     cls (k,), box (k, 4) fused, S (k, ns) best score of each source (0 = not found), seen (k, ns) whether the source
-    looked at that place, iou (k, ns) IoU of each source's best box with the fused box (nan = not found), heur (k,)."""
+    looked at that place, iou (k, ns) IoU of each source's best box with the fused box (nan = not found), heur (k,).
+    fuse_iou_small (scale-adaptive consensus, STRATA-YOLO): a leader box of at most small_area of the image collects
+    the boxes with IoU > fuse_iou_small instead of fuse_iou (None: one threshold for every size, as in PRISM)."""
     ns = len(src)
     wts = np.array([float(s[3]) for s in src])
     parts = [np.c_[np.full(len(d), s), np.asarray(d, float).reshape(-1, 6)] for s, (d, *_) in enumerate(src) if len(d)]
@@ -264,10 +267,13 @@ def cluster_image(src, W, H, fuse_iou=0.55, zoom_max_area=0.03, border=0.01, max
         n = len(B)
         iou = pf._iou_matrix(B[:, 3:7], B[:, 3:7])
         lead = np.full(n, -1)
+        thr = np.full(n, float(fuse_iou))
+        if fuse_iou_small is not None:  # small leaders: the members' boxes of small damage agree less
+            thr[(B[:, 5] - B[:, 3]) * (B[:, 6] - B[:, 4]) <= small_area * W * H] = float(fuse_iou_small)
         for i in range(n):              # greedy leader clustering, strongest box first
             if lead[i] >= 0:
                 continue
-            m = (lead < 0) & (iou[i] > fuse_iou)
+            m = (lead < 0) & (iou[i] > thr[i])
             m[i] = True
             lead[m] = i
         _, cid = np.unique(lead, return_inverse=True)

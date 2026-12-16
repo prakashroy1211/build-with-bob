@@ -334,6 +334,8 @@ def predict_raw(model, items, imgsz, device, windows, flip=True, conf=0.001, win
             H, W = im.shape[:2]
             Ws.append(W)
             Hs.append(H)
+            if not len(windows):   # whole image (and mirror) only
+                continue
             wp = windows_px(windows, W, H)
             res = model.predict([im[y0:y1, x0:x1] for x0, y0, x1, y1 in wp], conf=win_conf, max_det=win_max_det,
                                 batch=len(wp), **kw)

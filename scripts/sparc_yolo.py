@@ -95,7 +95,17 @@ def cfg_key(cfg) -> str:
 
 
 def cluster_key(cfg) -> str:
-    return pr.cluster_key(sparc_cfg(cfg))
+    c = sparc_cfg(cfg)
+    k = pr.cluster_key(c)
+    if c.get("fuse_iou_small") is not None:   # scale-adaptive consensus (STRATA-YOLO) makes other clusters
+        k = hashlib.sha1(f"{k}|{float(c['fuse_iou_small'])}".encode()).hexdigest()[:10]
+    return k
+
+
+def cluster_args(c) -> tuple:
+    """The arguments of prism_yolo.cluster_image after (src, W, H) for setting c."""
+    return (c["fuse_iou"], c["zoom_max_area"], c["border"], c["max_clusters"], c.get("fuse_iou_small"),
+            c["small_area"])
 
 
 def describe(cfg) -> str:
@@ -104,6 +114,8 @@ def describe(cfg) -> str:
          "all": "glance + flip + all windows"}[c["views"]]
     f = {"uniform": "uniform fusion", "global": "member weights", "size": "size-routed fusion",
          "persp": "perspective-routed fusion"}[c["fusion"]]
+    if c.get("fuse_iou_small") is not None:
+        f += f", small boxes fused at IoU {float(c['fuse_iou_small']):g}"
     return f"{' + '.join(c['members'])} | {v} | {f}"
 
 
@@ -183,7 +195,7 @@ def build_split(raws, windows, prior, persp, cfg, items=None, names=None, log=No
     for i in range(n):
         W, H = raws[0]["W"][i], raws[0]["H"][i]
         src, sel = pr.image_sources(pers, i, W, H, windows, prior, c)
-        cl = pr.cluster_image(src, W, H, c["fuse_iou"], c["zoom_max_area"], c["border"], c["max_clusters"])
+        cl = pr.cluster_image(src, W, H, *cluster_args(c))
         A, C = member_sums(cl["S"], cl["seen"], src, nm)
         box = cl["box"]
         area = np.maximum(box[:, 2] - box[:, 0], 1e-3) * np.maximum(box[:, 3] - box[:, 1], 1e-3)
@@ -453,7 +465,7 @@ class SPARCDetector(pr.PRISMDetector):
                 for j, d in zip(sel, self._pred(m, crops, self.win_conf, self.win_max_det)):
                     zs[m][j] = pgz.window_dets(d, tuple(int(v) for v in wp[j]), W, H, c["border"])
         src = pr._sources(gs, fs, zs, sel, W, H, self.windows, c)
-        cl = pr.cluster_image(src, W, H, c["fuse_iou"], c["zoom_max_area"], c["border"], c["max_clusters"])
+        cl = pr.cluster_image(src, W, H, *cluster_args(c))
         score = cl["heur"]
         if self.router is not None and self.router["fusion"] != "uniform" and len(score):
             A, C = member_sums(cl["S"], cl["seen"], src, len(self.models))

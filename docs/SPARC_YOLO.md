@@ -5,6 +5,14 @@
   `scripts/yolo_compare.py`.
 * Tests: `tests/test_sparc_yolo.py`.
 
+> **Result (Kaggle T4, seed 0, test split).** SPARC, chosen on validation (five detectors, image + mirror, plain
+> fusion): 0.520 AP50, 0.206 AP50-95, 0.404 AP50 on small damage, 0.533 F1; +6.4 [+4.0, +8.9] AP50 and
+> +5.8 [+1.2, +10.3] small AP50 over one YOLO26n pass, +2.7 / +3.7 over PRISM (significant). Perspective-routed fusion
+> was worse than the plain mean (−0.4 / −1.1, significant), the fitted weights stayed close to 1, and the best 4-, 5-
+> and 6-detector subsets are within 0.5 points on validation. Training at 1024 px did not help one detector.
+> The next step, STRATA-YOLO (self-training on the unlabelled official India test images), is in
+> `docs/STRATA_YOLO.md`.
+
 ## 1. What the PRISM-YOLO notebook showed
 
 Setup: Kaggle T4, Ultralytics 8.4.223, 736 px, 100 epochs (patience 30), seed 0. Every number is on the test split, in

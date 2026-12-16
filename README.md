@@ -57,11 +57,19 @@ recipe).
   `kaggle/PRISM_YOLO_small_damage.ipynb` runs it, resumable via Hugging Face (`scripts/prism_yolo.py`). Result: two
   members with plain fusion gave the best so far (0.493 test AP50, 0.367 on small damage); the learnt re-scorer
   over-fitted (−0.8 points) and YOLO26s alone was no better than YOLO26n.
-* `docs/SPARC_YOLO.md`: **next step.** SPARC-YOLO (scale-specialist, perspective-routed committee): the PRISM
+* `docs/SPARC_YOLO.md`: SPARC-YOLO (scale-specialist, perspective-routed committee): the PRISM
   members plus two new specialists (YOLO26n at 1024 px, YOLO11n), and a fusion whose member weights depend on each
   box's size relative to the damage the training labels show at that image row; 18 parameters, fitted out-of-fold
   on validation. `kaggle/SPARC_YOLO_small_damage.ipynb` runs it, resumable via Hugging Face
-  (`scripts/sparc_yolo.py`).
+  (`scripts/sparc_yolo.py`). Result: five detectors (image + mirror) with the plain mean gave the best so far
+  (0.520 test AP50, 0.404 on small damage; +6.4 / +5.8 points over one pass, significant); the fitted routing did
+  not beat the plain mean, and the committee is saturated.
+* `docs/STRATA_YOLO.md`: **next step.** STRATA-YOLO (committee self-training with perspective-stratified
+  pseudo-labels): the SPARC committee labels the 1,959 unlabelled official RDD2022 India test images (near-duplicates
+  of validation and test frames left out), with one confidence threshold per class and perspective-normalised size
+  stratum, each chosen on validation; YOLO26n and YOLO11n students are trained on train + these images and join the
+  committee, whose fusion groups small boxes at a lower IoU. `kaggle/STRATA_YOLO_small_damage.ipynb` runs it,
+  resumable via Hugging Face (`scripts/strata_yolo.py`).
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.
