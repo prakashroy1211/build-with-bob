@@ -1,0 +1,60 @@
+* =====================================================================
+*  Ferroelectric Si-doped HfO2 (Si:HfO2) -- Sentaurus Device parameters
+*  LK set: Landau-Khalatnikov, no domain coupling (g1 = g2 = g6 = 0)
+* ---------------------------------------------------------------------
+*  Landau coefficients: 10 nm Si:HfO2 MFM capacitor, D. Lizzit and
+*  D. Esseni, ESSDERC 2021 (arXiv:2209.05133), converted to cm units:
+*     alpha = -5.37e8 m/F, beta = 9.62e8 m^5/(F C^2),
+*     gamma = 9.59e10 m^9/(F C^4), rho = 30 Ohm m
+*  -> Pr = 20.0 uC/cm^2, Ec = 1.10 MV/cm, tau = rho/(2|alpha|) = 28 ns
+*     (checked with lk_params.py).
+*  Convention: f = alpha P^2 + beta P^4 + gamma P^6. If your manual
+*  writes alpha/2 P^2 + beta/4 P^4 + gamma/6 P^6, multiply alpha by 2,
+*  beta by 4 and gamma by 6 (python3 lk_params.py --half-convention).
+*
+*  Index 1 = x (along the channel), 2 = y (normal to the gate stack).
+*  Only y is ferroelectric; x has a large positive alpha (non-polar),
+*  as in the HZO Sentaurus table of Wen et al., Front. Nanotechnol. 2022.
+*
+*  VERIFY FOR YOUR RELEASE (README section 5): the parameter names
+*  below follow that published table and were not checked against
+*  a Synopsys manual. Run "sdevice -P:HfO2" and compare the names in
+*  the ferroelectric (Polarization / GLK) parameter set.
+* =====================================================================
+
+Material = "HfO2" {
+
+  Epsilon
+  {
+    * Background (non-switching) permittivity. The LK term adds about
+    * +28 at P = Pr and +11 at 3 MV/cm, so the total small-signal
+    * value is about 21-38, around the measured ~30 of Si:HfO2.
+    epsilon = 10    # [1]
+  }
+
+  Polarization
+  {
+    * ---- analytic Preisach model: used only if your release selects it.
+    * Equivalent Si:HfO2 loop; x and z disabled through P_s = 0.
+    P_r   = ( 0.0000e+00 ,  2.0000e-05 ,  0.0000e+00 )   # [C/cm^2]
+    P_s   = ( 0.0000e+00 ,  2.4500e-05 ,  0.0000e+00 )   # [C/cm^2]
+    F_c   = ( 1.1000e+06 ,  1.1000e+06 ,  1.1000e+06 )   # [V/cm]
+    tau_E = ( 0.0000e+00 ,  0.0000e+00 ,  0.0000e+00 )   # [s]
+    tau_P = ( 0.0000e+00 ,  0.0000e+00 ,  0.0000e+00 )   # [s]
+    kappa = ( 0.0000e+00 ,  0.0000e+00 ,  0.0000e+00 )   # [cm/V]
+
+    * ---- Landau-Khalatnikov / GLK model -------------------------------
+    alpha1 =  1.3000e+12   # [cm/F]          x: non-polar
+    alpha2 = -5.3700e+10   # [cm/F]          y: polar axis
+    beta1  =  0.0000e+00   # [cm^5/(F*C^2)]
+    beta2  =  9.6200e+18   # [cm^5/(F*C^2)]
+    gamma1 =  0.0000e+00   # [cm^9/(F*C^4)]
+    gamma2 =  9.5900e+28   # [cm^9/(F*C^4)]
+    rho    =  3.0000e+03   # [Ohm*cm]        viscosity (30 Ohm m)
+    * gradient (domain-wall) coefficients: zero = LK, every mesh node
+    * follows its own Landau-Khalatnikov equation
+    g1     =  0.0000e+00   # [cm^3/F]
+    g2     =  0.0000e+00   # [cm^3/F]
+    g6     =  0.0000e+00   # [cm^3/F]
+  }
+}

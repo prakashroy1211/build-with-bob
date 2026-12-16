@@ -1,0 +1,52 @@
+* =====================================================================
+*  Ferroelectric Si-doped HfO2 (Si:HfO2) -- Sentaurus Device parameters
+*  GLK set: Ginzburg-Landau-Khalatnikov = LK set + gradient energy g
+* ---------------------------------------------------------------------
+*  Identical to SiHfO2_LK.par except g1 = g6 = 1e-4 cm^3/F (1e-10 m^3/F),
+*  the domain-coupling value used in Sentaurus NC-FET studies
+*  (5e-5 ... 1e-4 cm^3/F, UC Berkeley EECS-2022-34 and refs. therein).
+*
+*  Domain-wall (correlation) length: xi = sqrt(g/(2|alpha|)) = 0.31 nm.
+*  A 1 nm FE mesh does not resolve walls this thin, so they pin to the
+*  grid. Either refine the FE mesh along x, or use g = 1e-3 cm^3/F
+*  (xi = 1 nm) with a 1 nm mesh, and sweep g 1e-4 ... 1e-3 cm^3/F.
+*
+*  For grain-to-grain Ec variation (multi-domain switching), build the
+*  structure with Ngrain > 1 and append the Region = "FE_i" blocks
+*  printed by:  python3 lk_params.py --grains <Ngrain> --sigma 0.15
+*
+*  VERIFY parameter names for your release: README section 5.
+* =====================================================================
+
+Material = "HfO2" {
+
+  Epsilon
+  {
+    epsilon = 10    # [1]  background permittivity (see SiHfO2_LK.par)
+  }
+
+  Polarization
+  {
+    * ---- analytic Preisach model: used only if your release selects it.
+    P_r   = ( 0.0000e+00 ,  2.0000e-05 ,  0.0000e+00 )   # [C/cm^2]
+    P_s   = ( 0.0000e+00 ,  2.4500e-05 ,  0.0000e+00 )   # [C/cm^2]
+    F_c   = ( 1.1000e+06 ,  1.1000e+06 ,  1.1000e+06 )   # [V/cm]
+    tau_E = ( 0.0000e+00 ,  0.0000e+00 ,  0.0000e+00 )   # [s]
+    tau_P = ( 0.0000e+00 ,  0.0000e+00 ,  0.0000e+00 )   # [s]
+    kappa = ( 0.0000e+00 ,  0.0000e+00 ,  0.0000e+00 )   # [cm/V]
+
+    * ---- Ginzburg-Landau-Khalatnikov model ----------------------------
+    alpha1 =  1.3000e+12   # [cm/F]          x: non-polar
+    alpha2 = -5.3700e+10   # [cm/F]          y: polar axis
+    beta1  =  0.0000e+00   # [cm^5/(F*C^2)]
+    beta2  =  9.6200e+18   # [cm^5/(F*C^2)]
+    gamma1 =  0.0000e+00   # [cm^9/(F*C^4)]
+    gamma2 =  9.5900e+28   # [cm^9/(F*C^4)]
+    rho    =  3.0000e+03   # [Ohm*cm]
+    * gradient energy (Voigt notation): g1 = d/dx_i of P_i, g6 = shear
+    * (lateral walls of P_y along x); g2 = cross term, 0 = isotropic
+    g1     =  1.0000e-04   # [cm^3/F]
+    g2     =  0.0000e+00   # [cm^3/F]
+    g6     =  1.0000e-04   # [cm^3/F]
+  }
+}
