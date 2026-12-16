@@ -51,11 +51,17 @@ recipe).
   fuses with coverage-aware box fusion, and trains with zoom crops. `kaggle/PGZ_YOLO_small_damage.ipynb` runs it,
   resumable via Hugging Face (`scripts/pgz_yolo.py`). Result: zoom-crop training hurt; zoom and flip inference
   helped (0.480 test AP50, 0.366 on small damage).
-* `docs/PRISM_YOLO.md`: **next step.** PRISM-YOLO (perspective-aware re-scoring of integrated multi-view
-  detections): several plain detectors (YOLO26n reused, YOLO26s new), each on the whole image, its mirror and guided
-  zoom windows; clusters with coverage; a re-scorer fitted out-of-fold on validation with agreement, perspective and
-  context features. `kaggle/PRISM_YOLO_small_damage.ipynb` runs it, resumable via Hugging Face
-  (`scripts/prism_yolo.py`).
+* `docs/PRISM_YOLO.md`: PRISM-YOLO (perspective-aware re-scoring of integrated multi-view detections): several plain
+  detectors (YOLO26n reused, YOLO26s new), each on the whole image, its mirror and guided zoom windows; clusters with
+  coverage; a re-scorer fitted out-of-fold on validation with agreement, perspective and context features.
+  `kaggle/PRISM_YOLO_small_damage.ipynb` runs it, resumable via Hugging Face (`scripts/prism_yolo.py`). Result: two
+  members with plain fusion gave the best so far (0.493 test AP50, 0.367 on small damage); the learnt re-scorer
+  over-fitted (−0.8 points) and YOLO26s alone was no better than YOLO26n.
+* `docs/SPARC_YOLO.md`: **next step.** SPARC-YOLO (scale-specialist, perspective-routed committee): the PRISM
+  members plus two new specialists (YOLO26n at 1024 px, YOLO11n), and a fusion whose member weights depend on each
+  box's size relative to the damage the training labels show at that image row; 18 parameters, fitted out-of-fold
+  on validation. `kaggle/SPARC_YOLO_small_damage.ipynb` runs it, resumable via Hugging Face
+  (`scripts/sparc_yolo.py`).
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.
