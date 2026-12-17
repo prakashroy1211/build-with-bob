@@ -64,12 +64,20 @@ recipe).
   (`scripts/sparc_yolo.py`). Result: five detectors (image + mirror) with the plain mean gave the best so far
   (0.520 test AP50, 0.404 on small damage; +6.4 / +5.8 points over one pass, significant); the fitted routing did
   not beat the plain mean, and the committee is saturated.
-* `docs/STRATA_YOLO.md`: **next step.** STRATA-YOLO (committee self-training with perspective-stratified
+* `docs/STRATA_YOLO.md`: STRATA-YOLO (committee self-training with perspective-stratified
   pseudo-labels): the SPARC committee labels the 1,959 unlabelled official RDD2022 India test images (near-duplicates
   of validation and test frames left out), with one confidence threshold per class and perspective-normalised size
   stratum, each chosen on validation; YOLO26n and YOLO11n students are trained on train + these images and join the
   committee, whose fusion groups small boxes at a lower IoU. `kaggle/STRATA_YOLO_small_damage.ipynb` runs it,
-  resumable via Hugging Face (`scripts/strata_yolo.py`).
+  resumable via Hugging Face (`scripts/strata_yolo.py`). Result: 0.527 test AP50, 0.400 on small damage; not
+  significantly better than SPARC.
+* `docs/CLEAR_YOLO.md`: **next step.** CLEAR-YOLO (consistency-aware labels, evaluation and retraining): why five
+  methods in a row ended near 0.52 AP50. Half of the confident false positives are the same damage boxed at another
+  granularity; nearly identical frames of the same spot have boxes that agree only 54 % of the time; a perfect
+  ranking would reach 0.916 / 0.844, the ceiling of these labels. The notebook `kaggle/CLEAR_YOLO_small_damage.ipynb`
+  (`scripts/clear_yolo.py`) measures this, builds a review page for the validation and test labels (written box
+  rules, the detector's source hidden), re-scores every earlier method on the original and the corrected labels, and
+  trains the final STRATA committee on train + validation, resumable via Hugging Face.
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.

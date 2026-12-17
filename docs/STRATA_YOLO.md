@@ -5,6 +5,10 @@
   `scripts/pf_yolo.py` and `scripts/yolo_compare.py`.
 * Tests: `tests/test_strata_yolo.py`.
 
+> **Result (Kaggle run, seed 0):** the STRATA committee reached 0.527 test AP50 and 0.400 on small damage. That is not
+> significantly better than SPARC (0.520 / 0.404). Why every method stops near 0.52, and what was done next, is in
+> `docs/CLEAR_YOLO.md`.
+
 ## 1. What the SPARC-YOLO notebook showed
 
 Setup: Kaggle T4, Ultralytics 8.4.223, 736 px, 100 epochs (patience 30), seed 0. Every number is on the test split, in
