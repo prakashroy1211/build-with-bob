@@ -80,13 +80,21 @@ recipe).
   trains the final STRATA committee on train + validation, resumable via Hugging Face. Result (original labels):
   0.549 test AP50, 0.445 on small damage, F1 0.561; significantly better than STRATA (+2.2 AP50 [+0.8, +3.5], +4.6
   small AP50 [+1.4, +8.2]). The corrected-label results need the review answers (`review/decisions_<split>.csv`).
-* `docs/HYDRA.md`: **next step.** HYDRA (hybrid detector committee with reliability alignment): a transformer
+* `docs/HYDRA.md`: HYDRA (hybrid detector committee with reliability alignment): a transformer
   detector (RF-DETR, no NMS, one prediction per labelled box) joins the seven YOLO members; each member's scores are
   mapped to "probability the box is correct" (Platt scaling per class, fitted on validation) before fusion; the
   committee is chosen on validation, then RF-DETR is retrained on train + validation.
   `kaggle/HYDRA_small_damage.ipynb` (`scripts/hydra_detr.py`) runs it; RF-DETR trains on both Kaggle T4 GPUs at once
   (`scripts/hydra_rf_worker.py`), its checkpoint goes to Hugging Face and Run All continues from the last finished
-  epoch. Honest expectation: about +0 to +2 AP50 over CLEAR, possibly none.
+  epoch. Result (original labels): 0.573 test AP50, 0.468 on small damage, F1 0.574; significantly better than CLEAR
+  final (+2.4 AP50 [+1.1, +3.7]; small +2.3 [−0.1, +4.3], not shown).
+* `docs/GRANITE.md`: **next step.** GRANITE (granularity-aware, resolution-graded transformer + CNN committee). Why
+  HYDRA's gains were small (label self-agreement F1 0.54; about 7 transformer tokens per small box at 640 px; a
+  learning rate that never decayed; boxes drawn at another granularity) and what answers each: a second RF-DETR
+  refined from HYDRA's at 896 px with a cosine schedule, size-routed member weights, and a learned nesting-aware
+  suppression (pilot: +0.2 to +0.8 AP50 on single detectors). `kaggle/GRANITE_small_damage.ipynb`
+  (`scripts/granite.py`) runs it on both Kaggle T4 GPUs, falls back by itself when GPU memory runs out, and resumes
+  from Hugging Face. Honest expectation: a few tenths to about 2 points over HYDRA.
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.

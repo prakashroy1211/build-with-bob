@@ -121,13 +121,14 @@ def best_epoch(rows) -> dict | None:
 
 
 # ----------------------------------------------------------------------------------------------- RF-DETR models
-def rf_model(variant="small", resolution=640, weights="default", device=None):
+def rf_model(variant="small", resolution=640, weights="default", device=None, **model_kw):
     """An RF-DETR model. weights: "default" = the COCO-pretrained weights RF-DETR downloads; None = random (tests);
-    or a path (a fine-tuned weights file)."""
+    or a path (a fine-tuned weights file; it may come from another resolution: RF-DETR resizes the position
+    embeddings). model_kw: more model settings (e.g. gradient_checkpointing=True)."""
     import rfdetr
     if variant not in RF_VARIANTS:
         raise ValueError(f"unknown RF-DETR variant {variant!r}; choose from {sorted(RF_VARIANTS)}")
-    kw = {"resolution": int(resolution)}
+    kw = {"resolution": int(resolution), **model_kw}
     if weights != "default":
         kw["pretrain_weights"] = None if weights is None else str(weights)
     if device is not None:
@@ -290,6 +291,7 @@ def rf_train_run(run, cfg, sync, deadline=None, log=print) -> dict | None:
     """Train (or resume) one RF-DETR run in cfg['runs']/run. cfg: dataset (a folder with data.yaml), variant,
     resolution, epochs, batch, grad_accum, lr, workers, seed, patience (None = no early stopping), eval_interval,
     keep ('best' / 'last'), weights ('default' / None / path), device, min_minutes, extra (more train() arguments),
+    model_extra (more model settings, e.g. gradient_checkpointing),
     gpus (default 1; more = data-parallel training, see rf_train_ddp, which is how a notebook should start it).
     Returns the train_done info (None in the extra processes of a multi-GPU run). Raises SessionLimit when the session
     is about to end (the run stays resumable)."""
@@ -323,7 +325,7 @@ def rf_train_run(run, cfg, sync, deadline=None, log=print) -> dict | None:
     if resume:
         kw["resume"] = str(run_dir / "last.ckpt")
     model = rf_model(cfg.get("variant", "small"), cfg.get("resolution", 640), cfg.get("weights", "default"),
-                     cfg.get("device") if gpus == 1 else None)
+                     cfg.get("device") if gpus == 1 else None, **(cfg.get("model_extra") or {}))
     cb = hub_callback(run_dir, run, sync, deadline, cfg["epochs"], log=log)
     if main:
         log(f"{run}: {'resuming after epoch ' + str(start) if resume else 'training'} (RF-DETR "
