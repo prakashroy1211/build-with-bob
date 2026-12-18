@@ -84,8 +84,9 @@ recipe).
   detector (RF-DETR, no NMS, one prediction per labelled box) joins the seven YOLO members; each member's scores are
   mapped to "probability the box is correct" (Platt scaling per class, fitted on validation) before fusion; the
   committee is chosen on validation, then RF-DETR is retrained on train + validation.
-  `kaggle/HYDRA_small_damage.ipynb` (`scripts/hydra_detr.py`) runs it; RF-DETR's checkpoint goes to Hugging Face and
-  Run All continues from the last finished epoch. Honest expectation: about +0 to +2 AP50 over CLEAR, possibly none.
+  `kaggle/HYDRA_small_damage.ipynb` (`scripts/hydra_detr.py`) runs it; RF-DETR trains on both Kaggle T4 GPUs at once
+  (`scripts/hydra_rf_worker.py`), its checkpoint goes to Hugging Face and Run All continues from the last finished
+  epoch. Honest expectation: about +0 to +2 AP50 over CLEAR, possibly none.
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.

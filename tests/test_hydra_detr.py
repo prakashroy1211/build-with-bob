@@ -244,8 +244,11 @@ def test_status_and_fetch(tmp_path):
 
 
 class _Trainer:
-    def __init__(self, e):
-        self.current_epoch = e
+    def __init__(self, e, rank=0, world=1, decision=None):
+        self.current_epoch, self.is_global_zero, self.world_size = e, rank == 0, world
+        self.sent = []
+        # a broadcast hands every process the first process's value (here: the one given as decision)
+        self.strategy = SimpleNamespace(broadcast=lambda obj, src=0: (self.sent.append(obj), decision if rank else obj)[1])
 
 
 def test_hub_callback_saves_and_stops(tmp_path):
@@ -278,6 +281,106 @@ def test_hub_callback_saves_and_stops(tmp_path):
     cb4.on_train_epoch_start(_Trainer(2), None)
     cb4.on_fit_end(_Trainer(3), None)
     assert hd.epochs_done(d) == 3
+
+
+def test_ddp_plan_keeps_the_images_per_step():
+    p = hd.ddp_plan(batch=4, grad_accum=4, workers=4, gpus=2)
+    assert (p["batch_per_gpu"], p["grad_accum"], p["workers_per_gpu"]) == (4, 2, 2)
+    assert p["images_per_step"] == p["images_per_step_1gpu"] == 16
+    one = hd.ddp_plan(4, 4, 4, 1)
+    assert (one["grad_accum"], one["images_per_step"], one["workers_per_gpu"]) == (4, 16, 4)
+    assert hd.ddp_plan(4, 1, 0, 2)["grad_accum"] == 1 and hd.ddp_plan(4, 1, 0, 2)["workers_per_gpu"] == 0
+
+
+def test_hub_callback_with_two_gpus(tmp_path):
+    pytest.importorskip("pytorch_lightning")
+    api = FakeApi(tmp_path / "hub")
+    sync = yc.HubSync(api, "me/hydra", tmp_path / "w", every_min=0, log=lambda *a: None)
+    run, d = "rf_s0", tmp_path / "w" / "runs" / "rf_s0"
+    d.mkdir(parents=True)
+    (d / "last.ckpt").write_bytes(b"x")
+    # the second GPU's process: writes and uploads nothing, but stops when the first one says so
+    cb1 = hd.hub_callback(d, run, sync, deadline=time.time() + 100, epochs=10, log=lambda *a: None)
+    cb1.on_train_epoch_start(_Trainer(0, rank=1, world=2, decision=None), None)
+    cb1.t0 -= 120
+    cb1.on_train_epoch_start(_Trainer(1, rank=1, world=2, decision=None), None)
+    with pytest.raises(yc.SessionLimit):
+        cb1.on_train_epoch_start(_Trainer(2, rank=1, world=2, decision="stop"), None)
+    cb1.on_fit_end(_Trainer(3, rank=1, world=2), None)
+    assert not (d / "progress.json").exists() and not (d / "epoch_times.json").exists()
+    assert not (tmp_path / "hub").exists()
+    # the first GPU's process decides, broadcasts the decision, uploads (blocking) and stops
+    cb0 = hd.hub_callback(d, run, sync, deadline=time.time() + 100, epochs=10, log=lambda *a: None)
+    t = _Trainer(1, rank=0, world=2)
+    cb0.on_train_epoch_start(t, None)
+    assert t.sent == [None]
+    cb0.t0 -= 120
+    t = _Trainer(2, rank=0, world=2)
+    with pytest.raises(yc.SessionLimit):
+        cb0.on_train_epoch_start(t, None)
+    assert t.sent and "stopped after epoch 2" in t.sent[0]
+    assert json.loads((tmp_path / "hub" / "me/hydra" / run / "progress.json").read_text())["epochs_done"] == 2
+
+
+def test_checkpoint_check_and_save_partial(tmp_path):
+    torch = pytest.importorskip("torch")
+    api = FakeApi(tmp_path / "hub")
+    sync = yc.HubSync(api, "me/hydra", tmp_path / "w", every_min=0, log=lambda *a: None)
+    d = tmp_path / "w" / "runs" / "rf_s0"
+    d.mkdir(parents=True)
+    assert not hd.save_partial("rf_s0", d, sync, log=lambda *a: None)        # nothing to save
+    torch.save({"epoch": 2, "w": torch.zeros(1000)}, d / "last.ckpt")
+    (d / "progress.json").write_text(json.dumps({"epochs_done": 3}))
+    assert hd.checkpoint_ok(d / "last.ckpt")
+    assert hd.save_partial("rf_s0", d, sync, log=lambda *a: None)
+    assert "rf_s0/last.ckpt" in api.list_repo_files("me/hydra")
+    # cut off while being written: not uploaded, and removed so the next run takes the hub's copy
+    data = (d / "last.ckpt").read_bytes()
+    (d / "last.ckpt").write_bytes(data[: len(data) // 2])
+    assert not hd.checkpoint_ok(d / "last.ckpt")
+    assert not hd.save_partial("rf_s0", d, sync, log=lambda *a: None)
+    assert not (d / "last.ckpt").exists() and hd.epochs_done(d) == 0
+
+
+FAKE_WORKER = """
+import json, os, sys, zipfile
+from pathlib import Path
+job = json.loads(Path(sys.argv[1]).read_text())
+d = Path(job["cfg"]["runs"]) / job["run"]
+mode = job["mode"]
+print("worker", mode, "gpus", job["cfg"]["gpus"], "progress_bar", job["cfg"]["progress_bar"],
+      "token in job", "HF_TOKEN" in json.dumps(job), "parent", os.environ.get("HYDRA_PARENT_PID") == str(os.getppid()))
+with zipfile.ZipFile(d / "last.ckpt", "w") as z:
+    z.writestr("data.pkl", "x")
+(d / "progress.json").write_text(json.dumps({"epochs_done": 2}))
+if mode == "finish":
+    (d / "weights.pth").write_bytes(b"w")
+    (d / "train_done.json").write_text(json.dumps({"epochs_run": 5}))
+    sys.exit(0)
+sys.exit(3 if mode == "stop" else 1)
+"""
+
+
+@pytest.mark.parametrize("mode", ["finish", "stop", "crash"])
+def test_rf_train_ddp_handles_each_ending(tmp_path, mode):
+    worker = tmp_path / "fake_worker.py"
+    worker.write_text(FAKE_WORKER)
+    api = FakeApi(tmp_path / "hub")
+    sync = yc.HubSync(api, "me/hydra", tmp_path / "w", every_min=30, log=lambda *a: None)
+    cfg = {"runs": tmp_path / "w" / "runs", "gpus": 2, "epochs": 5}
+    out = []
+    kw = dict(deadline=None, worker=worker, job_extra={"mode": mode}, log=out.append)
+    if mode == "finish":
+        assert hd.rf_train_ddp("rf_s0", cfg, sync, **kw) == {"epochs_run": 5}
+    elif mode == "stop":
+        with pytest.raises(yc.SessionLimit):
+            hd.rf_train_ddp("rf_s0", cfg, sync, **kw)
+        assert not (tmp_path / "hub").exists()             # the worker uploads its own last epoch before stopping
+    else:
+        with pytest.raises(RuntimeError, match="exit code 1"):
+            hd.rf_train_ddp("rf_s0", cfg, sync, **kw)
+        assert "rf_s0/last.ckpt" in api.list_repo_files("me/hydra")   # uploaded from the notebook's side
+    assert any(f"worker {mode} gpus 2 progress_bar None token in job False parent True" in line for line in out)
 
 
 def test_extra_callbacks_are_added_for_one_call():

@@ -32,6 +32,7 @@ The method
 
 Pieces
   rf_model, rf_train_run, rf_status, rf_fetch, finish_weights   RF-DETR training with Hugging Face resume
+  rf_train_ddp, ddp_plan, save_partial, local_rank             the same on several GPUs at once (hydra_rf_worker.py)
   rf_trainval_dir                                              the train + validation dataset for RF-DETR
   RFAdapter, rf_predict_raw                                    RF-DETR boxes in the cached format of pgz_yolo
   tp_flags, fit_calibration, apply_calibration, calibrate_raw  reliability alignment (per-member Platt scaling)
@@ -151,11 +152,40 @@ def _extra_callbacks(callbacks):
         rt.build_trainer = orig
 
 
+def local_rank() -> int:
+    """0 in the process that owns the run (the notebook, or the first process of a multi-GPU run); 1, 2, ... in the
+    extra processes Lightning starts, one per extra GPU (they only train, and never write or upload files)."""
+    try:
+        return int(os.environ.get("LOCAL_RANK", "0") or 0)
+    except ValueError:
+        return 0
+
+
+def ddp_plan(batch=4, grad_accum=4, workers=4, gpus=1) -> dict:
+    """How a one-GPU recipe runs on `gpus` GPUs with the SAME number of images per optimizer step (so the learning
+    rate and the number of steps per epoch stay as validated): each GPU keeps `batch` images per step, and the
+    gradient accumulation is divided by the number of GPUs. The data-loading workers are shared out as well."""
+    gpus = max(1, int(gpus))
+    accum = max(1, int(round(int(grad_accum) / gpus)))
+    return {"gpus": gpus, "batch_per_gpu": int(batch), "grad_accum": accum,
+            "workers_per_gpu": max(1, int(workers) // gpus) if workers else 0,
+            "images_per_step": int(batch) * accum * gpus, "images_per_step_1gpu": int(batch) * int(grad_accum)}
+
+
+def _broadcast(trainer, obj):
+    """The same value on every process (taken from the first one); with one process, obj itself."""
+    if int(getattr(trainer, "world_size", 1) or 1) <= 1:
+        return obj
+    return trainer.strategy.broadcast(obj, src=0)
+
+
 def hub_callback(run_dir, run, sync, deadline=None, epochs=None, margin=1.5, log=print):
     """A Lightning callback that records each finished epoch, mirrors the run folder to Hugging Face (at most every
     sync.every minutes) and stops before the session ends (raising yolo_compare.SessionLimit after a blocking push).
     It acts at the START of an epoch: Lightning writes last.ckpt at the end of the previous one, after the other
-    callbacks, so only then is the checkpoint complete."""
+    callbacks, so only then is the checkpoint complete.
+    With several GPUs, only the first process decides, writes and uploads; the decision to stop is broadcast, so every
+    process stops at the same epoch (a process that stopped alone would leave the others waiting forever)."""
     import pytorch_lightning as pl
     run_dir = Path(run_dir)
 
@@ -172,21 +202,30 @@ def hub_callback(run_dir, run, sync, deadline=None, epochs=None, margin=1.5, log
 
         def on_train_epoch_start(self, trainer, module):
             e, now = int(trainer.current_epoch), time.time()
-            if self.first is None:
-                self.first = e
-                if deadline and self.times and now + margin * float(np.median(self.times)) > deadline:
-                    raise yc.SessionLimit(f"{run}: not starting epoch {e + 1}: it would not end inside the session")
-            else:
-                self._record(e)
-                if deadline and now + margin * self.times[-1] > deadline:
+            stop, push = None, False
+            if trainer.is_global_zero:
+                if self.first is None:
+                    self.first = e
+                    if deadline and self.times and now + margin * float(np.median(self.times)) > deadline:
+                        stop = f"{run}: not starting epoch {e + 1}: it would not end inside the session"
+                else:
+                    self._record(e)
+                    if deadline and now + margin * self.times[-1] > deadline:
+                        stop, push = f"{run}: stopped after epoch {e} to stay inside the session limit", True
+                    else:
+                        sync.maybe_push(run_dir, run, RF_TRAIN_FILES,
+                                        f"{run}: epoch {e}" + (f"/{epochs}" if epochs else ""))
+                        log(f"{run}: epoch {e} done ({self.times[-1] / 60:.1f} min)")
+            stop = _broadcast(trainer, stop)
+            if stop:
+                if push:
                     sync.push(run_dir, run, RF_TRAIN_FILES, f"{run}: epoch {e} (session limit)", block=True)
-                    raise yc.SessionLimit(f"{run}: stopped after epoch {e} to stay inside the session limit")
-                sync.maybe_push(run_dir, run, RF_TRAIN_FILES, f"{run}: epoch {e}" + (f"/{epochs}" if epochs else ""))
-                log(f"{run}: epoch {e} done ({self.times[-1] / 60:.1f} min)")
+                raise yc.SessionLimit(stop)
             self.t0 = now
 
         def on_fit_end(self, trainer, module):
-            self._record(trainer.current_epoch)
+            if trainer.is_global_zero:
+                self._record(trainer.current_epoch)
 
     return HubCallback()
 
@@ -247,53 +286,68 @@ def finish_weights(run_dir, keep="best") -> Path:
     return out
 
 
-def rf_train_run(run, cfg, sync, deadline=None, log=print) -> dict:
+def rf_train_run(run, cfg, sync, deadline=None, log=print) -> dict | None:
     """Train (or resume) one RF-DETR run in cfg['runs']/run. cfg: dataset (a folder with data.yaml), variant,
     resolution, epochs, batch, grad_accum, lr, workers, seed, patience (None = no early stopping), eval_interval,
-    keep ('best' / 'last'), weights ('default' / None / path), device, min_minutes, extra (more train() arguments).
-    Returns the train_done info. Raises SessionLimit when the session is about to end (the run stays resumable)."""
+    keep ('best' / 'last'), weights ('default' / None / path), device, min_minutes, extra (more train() arguments),
+    gpus (default 1; more = data-parallel training, see rf_train_ddp, which is how a notebook should start it).
+    Returns the train_done info (None in the extra processes of a multi-GPU run). Raises SessionLimit when the session
+    is about to end (the run stays resumable)."""
     import torch
     run_dir = Path(cfg["runs"]) / run
     run_dir.mkdir(parents=True, exist_ok=True)
+    gpus, main = max(1, int(cfg.get("gpus") or 1)), local_rank() == 0
     done = run_dir / "train_done.json"
-    if done.exists() and (run_dir / "weights.pth").exists():
+    if main and done.exists() and (run_dir / "weights.pth").exists():
         return json.loads(done.read_text())
-    if deadline and time.time() > deadline - 60 * cfg.get("min_minutes", 20):
+    if main and deadline and time.time() > deadline - 60 * cfg.get("min_minutes", 20):
         raise yc.SessionLimit(f"less than {cfg.get('min_minutes', 20)} minutes left in this session; not starting {run}")
     start = epochs_done(run_dir)
     resume = start > 0
-    if resume:
+    if resume and main:
         rj = run_dir / "resumes.json"
         _write_json(rj, sorted(set(_read_json(rj, []) or []) | {start + 1}))
+    plan = ddp_plan(cfg.get("batch", 4), cfg.get("grad_accum", 4), cfg.get("workers", 2), gpus)
     kw = dict(dataset_dir=str(cfg["dataset"]), dataset_file="yolo", epochs=int(cfg["epochs"]),
-              batch_size=int(cfg.get("batch", 4)), grad_accum_steps=int(cfg.get("grad_accum", 4)),
-              lr=float(cfg.get("lr", 1e-4)), output_dir=str(run_dir), num_workers=int(cfg.get("workers", 2)),
+              batch_size=plan["batch_per_gpu"], grad_accum_steps=plan["grad_accum"],
+              lr=float(cfg.get("lr", 1e-4)), output_dir=str(run_dir), num_workers=plan["workers_per_gpu"],
               checkpoint_interval=10 ** 6, eval_interval=int(cfg.get("eval_interval", 1)), tensorboard=False,
               progress_bar=cfg.get("progress_bar"), seed=cfg.get("seed", 0))
+    if gpus > 1:
+        kw.update(devices=gpus, strategy="ddp")
     if cfg.get("patience"):
         kw.update(early_stopping=True, early_stopping_patience=int(cfg["patience"]), early_stopping_use_ema=True)
-    if cfg.get("device") is not None:
+    if cfg.get("device") is not None and gpus == 1:
         kw["device"] = cfg["device"]
     kw.update(cfg.get("extra") or {})
     if resume:
         kw["resume"] = str(run_dir / "last.ckpt")
     model = rf_model(cfg.get("variant", "small"), cfg.get("resolution", 640), cfg.get("weights", "default"),
-                     cfg.get("device"))
+                     cfg.get("device") if gpus == 1 else None)
     cb = hub_callback(run_dir, run, sync, deadline, cfg["epochs"], log=log)
-    log(f"{run}: {'resuming after epoch ' + str(start) if resume else 'training'} (RF-DETR {cfg.get('variant', 'small')}, "
-        f"{cfg.get('resolution', 640)} px, {cfg['epochs']} epochs)")
+    if main:
+        log(f"{run}: {'resuming after epoch ' + str(start) if resume else 'training'} (RF-DETR "
+            f"{cfg.get('variant', 'small')}, {cfg.get('resolution', 640)} px, {cfg['epochs']} epochs"
+            + (f"; {gpus} GPUs in parallel, {plan['batch_per_gpu']} images per GPU x {plan['grad_accum']} accumulation"
+               f" = {plan['images_per_step']} images per step, "
+               + ("as with one GPU)" if plan["images_per_step"] == plan["images_per_step_1gpu"] else
+                  f"one GPU: {plan['images_per_step_1gpu']})") if gpus > 1 else ")"))
     try:
         with _extra_callbacks([cb]):
             model.train(**kw)
     except (KeyboardInterrupt, SystemExit) as ex:
         # Lightning turns Ctrl+C / "Interrupt" into SystemExit and switches Ctrl+C off; switch it on again
         signal.signal(signal.SIGINT, signal.default_int_handler)
-        sync.push(run_dir, run, RF_TRAIN_FILES, f"{run}: saved at interruption", block=True)
+        if gpus == 1:
+            sync.push(run_dir, run, RF_TRAIN_FILES, f"{run}: saved at interruption", block=True)
+        # with several GPUs the notebook uploads the last finished epoch once every training process has ended
         raise KeyboardInterrupt(f"{run}: stopped by hand; the last finished epoch is saved") from ex
     finally:
         del model
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
+    if not main:
+        return None
     return _finish(run, cfg, sync, run_dir, log)
 
 
@@ -308,11 +362,139 @@ def _finish(run, cfg, sync, run_dir, log) -> dict:
             "best_val_AP50_95": b["AP50_95"] if b else None, "kept": cfg.get("keep", "best"),
             "train_hours": round(sum(times) / 3600, 3), "resumed_at_epochs": _read_json(run_dir / "resumes.json", []),
             "batch": cfg.get("batch", 4), "grad_accum": cfg.get("grad_accum", 4), "lr": cfg.get("lr", 1e-4),
+            "gpus_last_session": max(1, int(cfg.get("gpus") or 1)),
+            "images_per_step": ddp_plan(cfg.get("batch", 4), cfg.get("grad_accum", 4), 0,
+                                        cfg.get("gpus") or 1)["images_per_step"],
             "seed": cfg.get("seed", 0), "versions": versions()}
     _write_json(run_dir / "train_done.json", info)
     sync.push(run_dir, run, RF_DONE_FILES, f"{run}: training finished", block=True)
     log(f"{run}: trained, {info['epochs_run']} epochs, best epoch {info['best_epoch']}")
     return info
+
+
+EXIT_STOP = 3          # the worker stopped for the session limit (its checkpoint is already on the hub)
+EXIT_INTERRUPTED = 130
+
+
+def checkpoint_ok(path) -> bool:
+    """True when a torch checkpoint file is complete (its zip directory, written last, is readable): a process
+    killed while writing leaves a file without it."""
+    import zipfile
+    try:
+        with zipfile.ZipFile(path) as z:
+            return len(z.namelist()) > 0
+    except Exception:
+        return False
+
+
+def save_partial(run, run_dir, sync, log=print) -> bool:
+    """After training processes ended without finishing: upload the last finished epoch (blocking). A checkpoint
+    that was cut off while being written is removed instead, so the next run continues from the hub's copy."""
+    run_dir = Path(run_dir)
+    ck = run_dir / "last.ckpt"
+    if not ck.exists() or epochs_done(run_dir) == 0:
+        return False
+    if not checkpoint_ok(ck):
+        log(f"{run}: last.ckpt was cut off while being written; removing it (the next run continues from the hub copy)")
+        ck.unlink()
+        with contextlib.suppress(FileNotFoundError):
+            (run_dir / "progress.json").unlink()
+        return False
+    return sync.push(run_dir, run, RF_TRAIN_FILES, f"{run}: epoch {epochs_done(run_dir)} (saved after a stop)",
+                     block=True)
+
+
+def _kill_group(proc, sig):
+    with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
+        os.killpg(proc.pid, sig)
+
+
+def rf_train_ddp(run, cfg, sync, deadline=None, worker=None, job_extra=None, grace=120, log=print) -> dict:
+    """Train one RF-DETR run on cfg['gpus'] GPUs at once (data-parallel), from a notebook.
+
+    Lightning cannot run multi-GPU training inside a notebook's own process, so the run is started as a script
+    (hydra_rf_worker.py, next to this file): its first process is GPU 0 and starts one copy of itself per extra GPU.
+    Its output is shown here. Checkpoints go to the hub from GPU 0 exactly as in rf_train_run, and it stops itself
+    before the session limit. When the notebook is stopped by hand, or a process fails, every training process is
+    ended and the last finished epoch is uploaded from here. Returns the train_done info like rf_train_run; raises
+    SessionLimit, KeyboardInterrupt or RuntimeError."""
+    import queue
+    import subprocess
+    import sys
+    import threading
+    run_dir = Path(cfg["runs"]) / run
+    run_dir.mkdir(parents=True, exist_ok=True)
+    done = run_dir / "train_done.json"
+    if done.exists() and (run_dir / "weights.pth").exists():
+        return json.loads(done.read_text())
+    worker = Path(worker or Path(__file__).with_name("hydra_rf_worker.py"))
+    safe = {k: str(v) if isinstance(v, Path) else v for k, v in cfg.items()}
+    job = {"run": run, "cfg": dict(safe, progress_bar=None), "deadline": deadline, "repo": sync.repo,
+           "repo_type": sync.repo_type, "work": str(Path(sync.stage_root).parent), "sync_minutes": sync.every}
+    job.update(job_extra or {})
+    jf = run_dir / "ddp_job.json"
+    _write_json(jf, job)
+    sync.wait()
+    env = dict(os.environ, PYTHONUNBUFFERED="1", HYDRA_PARENT_PID=str(os.getpid()))
+    env.pop("LOCAL_RANK", None)
+    # a process group of its own: a stop reaches the parent first, which then stops the training processes in order
+    proc = subprocess.Popen([sys.executable, "-u", str(worker), str(jf)], stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, bufsize=1, env=env, start_new_session=True)
+    lines = queue.Queue()
+
+    def pump():
+        for line in proc.stdout:
+            lines.put(line)
+        lines.put(None)
+
+    threading.Thread(target=pump, daemon=True).start()
+
+    def drain(until):
+        while time.time() < until:
+            try:
+                line = lines.get(timeout=0.5)
+            except queue.Empty:
+                continue
+            if line is None:
+                return True
+            log(line.rstrip("\n"))
+        return False
+
+    try:
+        while True:
+            try:
+                line = lines.get(timeout=2)
+            except queue.Empty:
+                if proc.poll() is not None:      # the first process ended; an extra one may still hold the pipe
+                    break
+                continue
+            if line is None:
+                break
+            log(line.rstrip("\n"))
+        rc = proc.wait()
+        drain(time.time() + 5)
+    except KeyboardInterrupt:
+        log(f"{run}: stopping the training processes ...")
+        _kill_group(proc, signal.SIGINT)
+        t_end = time.time() + grace
+        while proc.poll() is None and time.time() < t_end:
+            drain(time.time() + 1)
+        _kill_group(proc, signal.SIGKILL)
+        with contextlib.suppress(Exception):
+            proc.wait(10)
+        save_partial(run, run_dir, sync, log)
+        raise KeyboardInterrupt(f"{run}: stopped by hand; the last finished epoch is saved") from None
+    finally:
+        _kill_group(proc, signal.SIGKILL)       # no training process outlives this call
+    sync.files(refresh=True)
+    if rc == 0 and done.exists() and (run_dir / "weights.pth").exists():
+        return json.loads(done.read_text())
+    if rc == EXIT_STOP:
+        raise yc.SessionLimit(f"{run}: stopped to stay inside the session limit; the last finished epoch is saved")
+    saved = save_partial(run, run_dir, sync, log)
+    raise RuntimeError(f"{run}: the multi-GPU training stopped with exit code {rc} (its output is above). "
+                       + ("The last finished epoch is saved; run all again to continue. " if saved else "")
+                       + "If it fails again, set GPUS = 1 in the CONFIG cell.")
 
 
 def versions() -> dict:

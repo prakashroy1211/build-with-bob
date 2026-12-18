@@ -20,7 +20,7 @@ from nb_shared import HF_DOWNLOAD  # noqa: E402
 
 TOOLS = {name: (REPO / "scripts" / name).read_text()
          for name in ("yolo_compare.py", "pf_yolo.py", "pgz_yolo.py", "prism_yolo.py", "sparc_yolo.py",
-                      "strata_yolo.py", "clear_yolo.py", "hydra_detr.py")}
+                      "strata_yolo.py", "clear_yolo.py", "hydra_detr.py", "hydra_rf_worker.py")}
 cells = []
 
 
@@ -83,16 +83,23 @@ validation AP50 and validation small AP50, so small damage counts as much as all
 
 ## 4. How to run it
 
-* Kaggle: **Settings > Accelerator > GPU T4 x1**, **Internet on**, and your **HF_TOKEN** secret (write access) switched
+* Kaggle: **Settings > Accelerator > GPU T4 x2** (both GPUs train RF-DETR together; T4 x1 or P100 also work, slower),
+  **Internet on**, and your **HF_TOKEN** secret (write access) switched
   on (Add-ons > Secrets). The STRATA and CLEAR notebooks must have run to the end (this notebook reads their results
   from `rdd-india-strata-yolo` and `rdd-india-clear-yolo`; it never changes them).
 * **Save & Run All.** Each step saves its result to your private repo `rdd-india-hydra-yolo`. RF-DETR's checkpoint goes
   there every `SYNC_MINUTES` minutes and just before the session limit; the notebook stops itself cleanly before
   Kaggle's 12 hours. **When a session ends (or the connection drops, or you press Stop), run all again**, in the same or
   a new session: finished steps are read back, and a half-trained RF-DETR continues from its last finished epoch.
-* Time on a T4 (estimates; the notebook prints the measured time per epoch after the first one): RF-DETR Small at
-  640 px, up to 50 epochs with early stopping: about 6–10 h; the train + validation run: about the same; predictions
-  about 10 min per split. Plan on **2–3 sessions**. The rest runs on the CPU in minutes.
+* **Two GPUs.** With "GPU T4 x2", RF-DETR trains on both GPUs at once (data-parallel: each GPU takes half of every
+  batch, and the gradients are averaged). Each step still sees 16 images (4 per GPU × 2 GPUs × 2 accumulation steps,
+  instead of 4 × 4 on one GPU), so the recipe, the learning rate and the number of steps per epoch do not change;
+  each epoch takes roughly 55–60 % of the one-GPU time. A run may move between one and two GPUs from session to
+  session; it continues from its last finished epoch either way.
+* Time (estimates; the notebook prints the measured minutes per epoch): RF-DETR Small at 640 px, up to 50 epochs with
+  early stopping: about 6–10 h on one T4, **about 3.5–6 h on two**; the train + validation run about the same;
+  predictions about 10 min per split (one GPU). Plan on **1–2 sessions with T4 x2** (2–3 with one GPU). The rest runs
+  on the CPU in minutes.
 * Each push of RF-DETR's checkpoint adds about 0.6 GB to the repo's history on Hugging Face. When everything is done
   you may free that space: on huggingface.co open the repo, Settings, "Squash history" (optional; it keeps the files).
 """)
@@ -117,6 +124,7 @@ TV_LABELS = "original"  # "corrected": RF-DETR's train + validation run uses CLE
 CALIB = {"iou": 0.5, "min_true": 20}  # reliability alignment: what a correct box is; fewer true boxes = no mapping
 SEARCH_TOL = 0.0005     # dropping a member must raise the validation score by more than this
 
+GPUS = "auto"           # GPUs that train RF-DETR together: "auto" = every GPU of the session (T4 x2 = 2); 1 = one GPU
 SESSION_HOURS = 11.5
 SYNC_MINUTES  = 30      # RF-DETR's checkpoint (about 0.6 GB) goes to Hugging Face at most this often (and always
                         # just before the session limit); each push adds to the repo's history, so not more often
@@ -167,8 +175,10 @@ import clear_yolo as cl
 import hydra_detr as hd
 import torch, rfdetr
 GPU = torch.cuda.is_available() and DEVICE != "cpu"
+N_GPU = (torch.cuda.device_count() if GPUS == "auto" else max(1, min(int(GPUS), torch.cuda.device_count()))) if GPU else 0
 print("rfdetr", metadata.version("rfdetr"), "| torch", torch.__version__,
-      "| GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none")
+      "| GPU:", f"{N_GPU} x {torch.cuda.get_device_name(0)}" if GPU and torch.cuda.is_available() else "none",
+      "| RF-DETR trains on", "both GPUs at once" if N_GPU == 2 else f"{N_GPU} GPUs at once" if N_GPU > 2 else "one GPU")
 if not GPU:
     print("NOTE: no GPU. The CPU steps run; RF-DETR's training needs Settings > Accelerator > GPU T4 and is skipped.")
 
@@ -402,7 +412,13 @@ RF-DETR is fine-tuned from its COCO weights on the training images; validation s
 (EMA weights, mAP50-95, as RF-DETR keeps) is used. Early stopping after `patience` epochs without a gain. The
 checkpoint (`last.ckpt`, with the optimizer) goes to Hugging Face every `SYNC_MINUTES` minutes and just before the
 session limit; run the notebook again and it continues from the last finished epoch. Then its boxes on validation
-and test are cached (whole image and mirror image, as for the YOLO members).""")
+and test are cached (whole image and mirror image, as for the YOLO members).
+
+**With two GPUs** (Kaggle "GPU T4 x2", `GPUS = "auto"`), training runs on both at once. PyTorch Lightning cannot do
+that inside a notebook's own process, so the notebook starts the training as a script (`hydra_rf_worker.py`, written
+next to the other tools) and shows its output here; the first GPU's process saves and uploads, exactly as with one GPU.
+**Stop works as usual:** the notebook ends both training processes and uploads the last finished epoch. If the two-GPU
+training ever fails, the notebook says so and saves what it has; run all again, or set `GPUS = 1`.""")
 code(r"""
 RF_READY = {}
 
@@ -410,7 +426,8 @@ def rf_cfg(epochs, dataset, keep, patience, eval_interval):
     return {"runs": str(RUNS), "dataset": str(dataset), "variant": RF["variant"], "resolution": RF["resolution"],
             "epochs": int(epochs), "batch": RF["batch"], "grad_accum": RF["grad_accum"], "lr": RF["lr"],
             "workers": RF["workers"], "seed": SEED, "patience": patience, "eval_interval": eval_interval,
-            "keep": keep, "weights": RF_WEIGHTS, "device": None if GPU else "cpu", "min_minutes": STOP_MARGIN_MIN}
+            "keep": keep, "weights": RF_WEIGHTS, "device": None if GPU else "cpu", "min_minutes": STOP_MARGIN_MIN,
+            "gpus": max(1, N_GPU)}
 
 def ensure_info(run, info):
     f = RUNS / run / "run_info.json"
@@ -436,8 +453,11 @@ def rf_train(which, epochs, dataset, info):
             raise yc.SessionLimit(f"{run} needs a GPU (Settings > Accelerator > GPU T4)")
         need_time(f"training {run}", STOP_MARGIN_MIN)
         tv = which != "train"
-        hd.rf_train_run(run, rf_cfg(epochs, dataset, "last" if tv else "best", None if tv else RF["patience"],
-                                    10 ** 6 if tv else 1), sync, deadline=DEADLINE)
+        cfg = rf_cfg(epochs, dataset, "last" if tv else "best", None if tv else RF["patience"], 10 ** 6 if tv else 1)
+        if N_GPU > 1:   # all GPUs at once: Lightning needs a script for that; its output appears here
+            hd.rf_train_ddp(run, cfg, sync, deadline=DEADLINE, worker=TOOLS / "hydra_rf_worker.py")
+        else:
+            hd.rf_train_run(run, cfg, sync, deadline=DEADLINE)
     return json.loads((RUNS / run / "train_done.json").read_text())
 
 def rf_cache(which, splits):
