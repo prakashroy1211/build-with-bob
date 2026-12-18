@@ -13,8 +13,9 @@ test split, original pixels; "small" = under 1 % of the image area)
   * Half of the confident false positives (49 %) are the same damage boxed at another granularity: one box over a
     crack network where the label has several boxes, or the other way round. A third are boxes on places without a
     label (many on images with no label at all), and some of them are real, unlabelled damage.
-  * Two photos of the same spot (near-duplicate frames, aligned by a homography) were labelled the same way only
-    43 % of the time (box F1 at IoU 0.5). No detector can predict which of two equally good boxes a labeller drew.
+  * Two nearly identical photos of the same spot (near-duplicate frames, aligned by a homography) have boxes that
+    agree at box F1 0.54 only (IoU 0.5, 20 pairs); over all aligned pairs it is 0.33, alignment error included.
+    No detector can predict which of two equally good boxes a labeller drew.
   * Removing every error from the ranking (an oracle that knows the test labels) gives 0.90 AP50: that is the
     ceiling of this test set, not a target a detector can reach.
   So the method is about the labels and the evaluation, plus the best detector trained on all labelled images.

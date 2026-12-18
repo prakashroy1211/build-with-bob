@@ -71,13 +71,21 @@ recipe).
   committee, whose fusion groups small boxes at a lower IoU. `kaggle/STRATA_YOLO_small_damage.ipynb` runs it,
   resumable via Hugging Face (`scripts/strata_yolo.py`). Result: 0.527 test AP50, 0.400 on small damage; not
   significantly better than SPARC.
-* `docs/CLEAR_YOLO.md`: **next step.** CLEAR-YOLO (consistency-aware labels, evaluation and retraining): why five
+* `docs/CLEAR_YOLO.md`: CLEAR-YOLO (consistency-aware labels, evaluation and retraining): why five
   methods in a row ended near 0.52 AP50. Half of the confident false positives are the same damage boxed at another
   granularity; nearly identical frames of the same spot have boxes that agree only 54 % of the time; a perfect
   ranking would reach 0.916 / 0.844, the ceiling of these labels. The notebook `kaggle/CLEAR_YOLO_small_damage.ipynb`
   (`scripts/clear_yolo.py`) measures this, builds a review page for the validation and test labels (written box
   rules, the detector's source hidden), re-scores every earlier method on the original and the corrected labels, and
-  trains the final STRATA committee on train + validation, resumable via Hugging Face.
+  trains the final STRATA committee on train + validation, resumable via Hugging Face. Result (original labels):
+  0.549 test AP50, 0.445 on small damage, F1 0.561; significantly better than STRATA (+2.2 AP50 [+0.8, +3.5], +4.6
+  small AP50 [+1.4, +8.2]). The corrected-label results need the review answers (`review/decisions_<split>.csv`).
+* `docs/HYDRA.md`: **next step.** HYDRA (hybrid detector committee with reliability alignment): a transformer
+  detector (RF-DETR, no NMS, one prediction per labelled box) joins the seven YOLO members; each member's scores are
+  mapped to "probability the box is correct" (Platt scaling per class, fitted on validation) before fusion; the
+  committee is chosen on validation, then RF-DETR is retrained on train + validation.
+  `kaggle/HYDRA_small_damage.ipynb` (`scripts/hydra_detr.py`) runs it; RF-DETR's checkpoint goes to Hugging Face and
+  Run All continues from the last finished epoch. Honest expectation: about +0 to +2 AP50 over CLEAR, possibly none.
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.

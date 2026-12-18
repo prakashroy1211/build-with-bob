@@ -9,6 +9,13 @@ CLEAR = **C**onsistency-aware **L**abels, **E**valuation **A**nd **R**etraining.
 * It reads the STRATA notebook's Hugging Face repo (`<user>/rdd-india-strata-yolo`) and never changes it. It saves to
   its own private repo, `<user>/rdd-india-clear-yolo`.
 
+> **Result (Kaggle run, seed 0, original labels):** the final committee (STRATA's committee, 4 members retrained on
+> train + validation) reached **0.549 test AP50 and 0.445 on small damage** (AP50-95 0.219, F1 0.561, tolerant F1
+> 0.602), against 0.527 / 0.400 for STRATA. The gain is significant (paired bootstrap, 1,000 resamples): +2.2 AP50
+> [+0.8, +3.5] and +4.6 small AP50 [+1.4, +8.2]. The frame-pair agreement on Kaggle was the same: nearly identical
+> frames 0.543 F1. The corrected-label results need the review answers (section 4); the next experiment is
+> `docs/HYDRA.md`.
+
 ## 1. What the STRATA notebook showed
 
 Seed 0, Kaggle T4, Ultralytics 8.4.223. Test split, original image pixels, pycocotools. "Small" = under 1 % of the
@@ -91,7 +98,7 @@ boxes visible in both frames were compared in one frame:
 | pairs | number | boxes (a / b) | one frame labelled, the other not | agreement F1 @ IoU 0.5 | @ 0.3 | @ 0.1 |
 |---|---:|---:|---:|---:|---:|---:|
 | **nearly identical frames** (a road point moves < 15 px) | 20 | 41 / 40 | 2 | **0.543** | 0.667 | 0.741 |
-| all aligned pairs (includes alignment error) | 70 | 123 / 116 | 22 | 0.326 | 0.477 | 0.569 |
+| all aligned pairs (includes alignment error) | 70 | 123 / 116 | 22 | 0.326 (Kaggle: 0.335) | 0.477 | 0.569 |
 
 In nearly identical frames, alignment cannot explain the gap. The same damage is boxed differently from one frame
 to the next: for example, three tall crack boxes in one frame and one wide box in the next. Only 54 % of the boxes
