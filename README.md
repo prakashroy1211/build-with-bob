@@ -88,13 +88,20 @@ recipe).
   (`scripts/hydra_rf_worker.py`), its checkpoint goes to Hugging Face and Run All continues from the last finished
   epoch. Result (original labels): 0.573 test AP50, 0.468 on small damage, F1 0.574; significantly better than CLEAR
   final (+2.4 AP50 [+1.1, +3.7]; small +2.3 [−0.1, +4.3], not shown).
-* `docs/GRANITE.md`: **next step.** GRANITE (granularity-aware, resolution-graded transformer + CNN committee). Why
+* `docs/GRANITE.md`: GRANITE (granularity-aware, resolution-graded transformer + CNN committee). Why
   HYDRA's gains were small (label self-agreement F1 0.54; about 7 transformer tokens per small box at 640 px; a
   learning rate that never decayed; boxes drawn at another granularity) and what answers each: a second RF-DETR
   refined from HYDRA's at 896 px with a cosine schedule, size-routed member weights, and a learned nesting-aware
   suppression (pilot: +0.2 to +0.8 AP50 on single detectors). `kaggle/GRANITE_small_damage.ipynb`
   (`scripts/granite.py`) runs it on both Kaggle T4 GPUs, falls back by itself when GPU memory runs out, and resumes
-  from Hugging Face. Honest expectation: a few tenths to about 2 points over HYDRA.
+  from Hugging Face. Result (original labels): 0.580 test AP50, 0.459 on small damage (8 detectors); vs HYDRA final
+  +0.7 AP50 [−0.4, +1.7], not a real gain: the committee is saturated.
+* `docs/KITE.md`: **next step.** KITE (committee Knowledge Into a Tiny dEtector): one plain YOLO26n (2.4 M
+  parameters, one pass) learns from four frozen committee members during training only (dense score, box and feature
+  distillation from the committee's average, small-damage emphasis, pseudo-labelled pool). Ablations: one teacher, no
+  small emphasis, Ultralytics' own distillation. `kaggle/KITE_small_damage.ipynb` (`scripts/kite_yolo.py`,
+  `scripts/kite_worker.py`) trains on both Kaggle T4 GPUs with `torchrun`, stops itself before the session limit and
+  resumes from Hugging Face. Honest expectation: +1 to +4 AP50 over YOLO26n at the same cost.
 * `docs/METHOD.md`: method, equations, and the evidence each component answers.
 * `docs/EXPERIMENT_PLAN.md`: protocol, phases, GPU budget and decision rules.
 * `paper/manuscript_draft.md`: manuscript skeleton with tables to fill.

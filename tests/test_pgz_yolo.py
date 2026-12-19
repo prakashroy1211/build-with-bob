@@ -315,3 +315,12 @@ def test_evaluate_config_and_summary(tmp_path):
     assert row["experiment"] == "pgz" and row["seed"] == "0" and row["gpu_ms"] == 20.0
     assert row["GFLOPs_per_image"] == pytest.approx(7.0 * row["passes_per_image"])
     assert row["AP50_rel_small"] == pytest.approx(1.0)
+
+
+def test_infer_without_windows(tmp_path):
+    """A cache made with windows=[] (one glance + mirror, as KITE uses) replays without zoom windows."""
+    assert pgz.windows_px([], 400, 400).shape == (0, 4)
+    items = _items(tmp_path, [(400, 400, [(0, 250, 260, 262, 270)])])
+    raw = pgz.predict_raw(FakeModel(), items, 400, None, [], flip=True, batch=2, log=lambda *a: None)
+    preds, stats = pgz.infer(raw, None, {"policy": "none", "flip": True})
+    assert set(preds) == {items[0]["stem"]} and stats["passes_per_image"] == 2.0

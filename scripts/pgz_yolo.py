@@ -104,7 +104,7 @@ def grid_windows(crop=0.5) -> np.ndarray:
 
 
 def windows_px(windows, W, H) -> np.ndarray:
-    return np.round(np.asarray(windows, float) * [W, H, W, H]).astype(int)
+    return np.round(np.asarray(windows, float).reshape(-1, 4) * [W, H, W, H]).astype(int)   # no windows -> (0, 4)
 
 
 def _inside(boxes, win, W, H, margin=0.0) -> np.ndarray:
