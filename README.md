@@ -24,5 +24,6 @@ Search `index.html` for `PRAKASH`:
 ## Good to know
 
 - Her decorations and any photo she adds are saved only in her own browser. Nothing is sent anywhere.
+- "Reset everything" in the Room tab puts the page back to how it started, on that device only.
 - "Picture" makes an image of the finished room that she can save and send.
 - The title font, Shrikhand, is built into the page. It is free to use under the SIL Open Font License.

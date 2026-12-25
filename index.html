@@ -552,7 +552,7 @@ document.querySelectorAll('.cols').forEach(e=>e.innerHTML=Object.keys(COL).map(c
 const dots=(t,k,m)=>`<fieldset><legend>${t}</legend><div class="row">${Object.keys(m).map(n=>`<button class="dot" data-set="${k}" data-v="${n}" aria-label="${n}" title="${n}" style="background-color:${m[n][0]}"></button>`).join('')}</div></fieldset>`;
 const picks=(t,k,l)=>`<fieldset><legend>${t}</legend><div class="row">${l.map(n=>`<button class="pick" data-set="${k}" data-v="${n}">${n}</button>`).join('')}</div></fieldset>`;
 $('p2').innerHTML=dots('Tree colour','tree',TREE)+picks('On top','top',TOPS)+picks('Fairy lights','lights',Object.keys(LIGHTS));
-$('p3').innerHTML=dots('Wall paint','wall',WALL)+picks('Wallpaper','paper',['Stripes','Dots','Hearts','Stars','Trees','Plain'])+dots('Rug','rug',RUG)+picks('Outside the window','view',['Snow','Fireworks','Northern lights'])+'<fieldset><legend>Little sounds</legend><div class="row"><button class="pick" id="mute"></button></div></fieldset>';
+$('p3').innerHTML=dots('Wall paint','wall',WALL)+picks('Wallpaper','paper',['Stripes','Dots','Hearts','Stars','Trees','Plain'])+dots('Rug','rug',RUG)+picks('Outside the window','view',['Snow','Fireworks','Northern lights'])+'<fieldset><legend>Little sounds</legend><div class="row"><button class="pick" id="mute"></button></div></fieldset><fieldset><legend>Start over</legend><div class="row"><button class="pick" id="reset">Reset everything</button></div></fieldset>';
 const muted=()=>{$('mute').textContent=Z.mute?'Off':'On';$('mute').setAttribute('aria-pressed',!Z.mute)};muted();$('mute').onclick=()=>{Z.mute=!Z.mute;muted();keepIt()};
 for(const box of[$('slots'),$('slots2')]){
 box.addEventListener('pointerdown',e=>{const b=e.target.closest('.slot');if(b&&!e.button)drag={slot:b.dataset.k,sx:e.clientX,sy:e.clientY}});
@@ -655,6 +655,14 @@ function wishes(){$('list').innerHTML=WISH.map(([k,t])=>`<li class="${Z.won[k]?'
 $('gold').onclick=()=>{if(wins()<NEED){toast(`${NEED-wins()} more wishes to unlock it`);return}Z.gold=1;keepIt();wishes();chord('CEGcGc');toast('Congratulations, Chief')};
 wishes();
 
+/* ---------- start over: asks for a second tap, then puts everything back ---------- */
+const HELLO=$('words').textContent;let sure=0;
+$('reset').onclick=()=>{const b=$('reset'),calmDown=()=>{clearTimeout(sure);sure=0;b.textContent='Reset everything'};if(!sure){b.textContent='Sure? Tap again';sure=setTimeout(calmDown,5000);return}calmDown();
+  try{localStorage.removeItem(KEY)}catch{}
+  S=structuredClone(START);Z={won:{},found:{},days:[],looks:[],mine:[],best:0,mute:Z.mute};photos=[];lastPhoto=null;past=[];hand='ball';tint='Cranberry';sel=fresh=-1;touched=false;rung=tier4();flame=0;scene.style.removeProperty('--f1');scene.style.removeProperty('--f2');
+  $('words').textContent=HELLO;$('dayword').textContent='';$('word').value=$('word').defaultValue;$('gold').hidden=false;$('prize').hidden=true;document.querySelectorAll('.gift.open').forEach(g=>g.click());
+  slots();looks();wishes();doors();all();dispatchEvent(new Event('startover'));tabs[0].click();room.scrollIntoView();queue.length=0;toast('Fresh start. The tree is back to how Boss left it')};
+
 /* ---------- doors to New Year ---------- */
 const open=d=>new Date()>=new Date(d[0],d[1],d[2]);
 function doors(){$('days').innerHTML=DAYS.map((d,i)=>{const o=Z.days.includes(d[3]),can=open(d),n=new Date(d[0],d[1],d[2]).toLocaleDateString('en-GB',{day:'numeric',month:'short'});return `<button data-d="${i}" class="${o?'open':can?'':'shut'}" aria-label="${n}, ${o?ART[d[3]][0]:can?'ready to open':'still closed'}">${o?mini(d[3],COL.Cranberry):`<svg viewBox="0 0 60 64" aria-hidden="true"><g transform="translate(30 6) scale(.72)">${ART.wreath[1](can?'#ffd166':'#fff6f1')}</g></svg>`}${n}<br>${o?ART[d[3]][0]:can?'Open me':'Closed'}</button>`}).join('')}
@@ -695,6 +703,7 @@ $('pwipe').onclick=()=>{mark();fill('#fff6f1');show();draft()};
 $('mine').onclick=()=>{const k=document.createElement('canvas');k.width=k.height=240;show(k.getContext('2d'),240);Z.mine.push(k.toDataURL('image/png'));hand='mine:'+(Z.mine.length-1);slots();tabs[0].click();$('slots').scrollLeft=0;hang(...spot());talk('You made that? I am putting it in a museum.');toast('Hung on the tree, and kept in your box');room.scrollIntoView()};
 function sample(){fill('#c4143c');const o={...q},go=(c,size,tool,mir,pts)=>{Object.assign(q,{c,size,tool,mir});from=pts[0];far=0;pts.forEach((p,i)=>stroke(...p,!i))};
   go('Pink','Thick','Brush','6',[[360,340],[330,250],[360,180],[390,250],[360,340]]);go('White','Fine','Brush','6',[[360,330],[345,250],[360,200],[375,250],[360,330]]);go('Gold','Medium','Hearts','6',[[440,190]]);go('White','Fine','Dots','12',[[360,300]]);go('Emerald','Medium','Brush','6',[[470,300],[500,250],[540,230]]);go('Gold','Medium','Dots','6',[[360,396]]);Object.assign(q,o);from=null}
+addEventListener('startover',()=>{undo.length=0;Object.assign(q,{c:'White',size:'Medium',tool:'Brush',mir:'6',shape:'Ball'});sample();marks();show()});
 sample();marks();show();if(Z.draft){const i=new Image;i.onload=()=>{a.drawImage(i,0,0);show()};i.src=Z.draft}
 }
 
@@ -721,7 +730,7 @@ function finish(){const n=g.n,best=n>Z.best;g=null;Z.best=Math.max(Z.best,n);hal
   $('mw').textContent=(n<8?'I dropped them very carefully and this is what you do.':n<15?'Not bad. Fifteen is one of my wishes, so go again.':n<25?'Look at those hands. Hired.':'I give up. Nothing gets past you.')+(best&&n>0?' That is your best yet.':'');$('start').textContent='Play again';$('menu').hidden=false;chord(n<8?'GED':'CEGc')}
 $('start').onclick=begin;hall.addEventListener('pointermove',e=>{if(!g)return;const b=st.getBoundingClientRect();g.x=Math.max(60,Math.min(W-60,(e.clientX-b.left)/b.width*W))});hall.addEventListener('pointerdown',e=>{if(!g)return;const b=st.getBoundingClientRect();g.x=(e.clientX-b.left)/b.width*W});
 st.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&g){g.key=k;e.preventDefault()}};st.onkeyup=e=>{if(g&&/Arrow/.test(e.key))g.key=0};
-const so=new ResizeObserver(()=>{if(!g)setup()});so.observe(hall);setup();tell();
+const so=new ResizeObserver(()=>{if(!g)setup()});so.observe(hall);setup();tell();addEventListener('startover',()=>{if(g)return;tell();$('mt').textContent='Ready, babe?';$('mw').textContent='You have 40 seconds. I will try to drop them gently.';$('start').textContent='Start catching'});
 }
 
 
