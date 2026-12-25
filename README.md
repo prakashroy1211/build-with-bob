@@ -1,1 +1,18 @@
-# build-with-bob
+# Boss's Babe Christmas
+
+A Christmas room for Athira to decorate, from Prakash. She can hang ornaments on the tree, paint the room, dim the lights, unwrap six gifts and read a letter.
+
+The whole site is one file, `index.html`. Open it in any browser; there is nothing to install or build.
+
+## Changing the words
+
+Search `index.html` for `PRAKASH`:
+
+- the letter is in the `<article class="page">` block
+- the six gift vouchers are in `GIFTS`
+- the comments Boss makes while she decorates are in `SAYS`
+
+## Good to know
+
+- Her decorations and any photo she adds are saved only in her own browser. Nothing is sent anywhere.
+- "Take a picture" makes an image of the finished room that she can save and send.
