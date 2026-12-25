@@ -117,7 +117,7 @@ legend{font-size:14px;font-weight:600;padding:0 4px;color:#ffd3de}
 #days .shut{background:#e58fa8;color:var(--wine)}#days .open{background:var(--paper);color:var(--wine)}
 #dayword{font:400 19px/1.4 Kalam,cursive!important;min-height:1.4em;margin-top:16px!important}
 
-#toast{position:fixed;z-index:9;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--paper);color:var(--wine);border-radius:99px;padding:12px 22px;font-weight:700;box-shadow:0 5px 0 #0003,0 0 0 3px var(--gold);transition:transform .35s cubic-bezier(.2,1.3,.4,1),visibility 0s .35s;visibility:hidden;width:max-content;max-width:calc(100vw - 24px);text-align:center}
+#toast{pointer-events:none;position:fixed;z-index:9;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--paper);color:var(--wine);border-radius:99px;padding:12px 22px;font-weight:700;box-shadow:0 5px 0 #0003,0 0 0 3px var(--gold);transition:transform .35s cubic-bezier(.2,1.3,.4,1),visibility 0s .35s;visibility:hidden;width:max-content;max-width:calc(100vw - 24px);text-align:center}
 #toast.up{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
 #pad{grid-column:1;grid-row:1/3}#paint .ph{grid-column:2;align-self:end}#paint .ph+canvas+div{grid-column:2;align-self:start}#paint .wrap{row-gap:4px}
 @media(max-width:860px){#paint .wrap>*{grid-column:1!important;grid-row:auto!important}#paint .wrap{row-gap:14px}#wishes .wrap,#paint .wrap{grid-template-columns:minmax(0,1fr)}#pad{max-width:400px}}
