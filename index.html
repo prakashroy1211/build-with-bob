@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Boss's Babe Christmas</title>
-<meta name="claude:search" content="An illustrated Christmas room to decorate, made as a gift for Athira. She hangs ornaments, adds furniture, paints her own baubles in a mirror-drawing studio, plays a catching game, finds hidden surprises, ticks off a wish list, unwraps gifts and reads a letter. Pink wall, evergreen tree, cranberry floor. Also: Christmas card, tree decorating game, love note website.">
-<meta name="description" content="A tree, a box of ornaments and six gifts, for Athira from her Boss.">
+<meta name="claude:search" content="An illustrated Christmas room to decorate, made as a gift for Shuttu. She hangs ornaments, adds furniture, paints her own baubles in a mirror-drawing studio, plays a catching game, finds hidden surprises, ticks off a wish list, unwraps gifts and reads a letter. Pink wall, evergreen tree, cranberry floor. Also: Christmas card, tree decorating game, love note website.">
+<meta name="description" content="A tree, a box of ornaments and six gifts, for Shuttu from her Boss.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-38 -8 76 76'%3E%3Cpath fill='%23c4143c' d='M0 16C-10-4-36-8-36 8c0 18 24 20 36 8C10-4 36-8 36 8c0 18-24 20-36 8ZM-2 16c-6 14-12 26-22 38l12-2 6 8c4-16 8-30 8-42ZM2 16c6 14 12 26 22 38l-12-2-6 8C2 44-2 30-2 18Z'/%3E%3C/svg%3E">
@@ -172,7 +172,7 @@ dialog button,dialog a{background:var(--cran);color:#fff;border-radius:99px;padd
 </style>
 </head>
 <body>
-<header><div class="wrap"><p>For Athira, from Boss</p><nav aria-label="Sections"><a href="#room">Decorate</a><a href="#wishes">Wishes</a><a href="#paint">Paint</a><a href="#play">Play</a><a href="#gifts">Gifts</a><a href="#letter">Letter</a></nav></div></header>
+<header><div class="wrap"><p>For Shuttu, from Boss</p><nav aria-label="Sections"><a href="#room">Decorate</a><a href="#wishes">Wishes</a><a href="#paint">Paint</a><a href="#play">Play</a><a href="#gifts">Gifts</a><a href="#letter">Letter</a></nav></div></header>
 
 <main>
 <section id="room" aria-label="Christmas room">
@@ -205,7 +205,7 @@ dialog button,dialog a{background:var(--cran);color:#fff;border-radius:99px;padd
     <rect class="over" x="-3000" y="-3000" width="8000" height="8000" fill="url(#dark)"/>
     <g id="lit"></g><g class="glow right" id="hearthglow"></g><g class="glow" id="glow"></g><g class="glow" id="myglow"></g><g id="fx" pointer-events="none"></g>
   </svg>
-  <div id="head"><h1>Merry Christmas, Boss's Babe</h1><p id="say" aria-live="polite"><b>Boss says</b><span id="words">I started on the tree for you, Athira. Something looks a bit off. Please come and fix it.</span></p></div>
+  <div id="head"><h1>Merry Christmas, Boss's Babe</h1><p id="say" aria-live="polite"><b>Boss says</b><span id="words">I started on the tree for you, Shuttu. Something looks a bit off. Please come and fix it.</span></p></div>
   <div id="edit" hidden role="toolbar" aria-label="Change this ornament">
     <button data-e="small" aria-label="Smaller"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
     <button data-e="big" aria-label="Bigger"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -272,7 +272,7 @@ dialog button,dialog a{background:var(--cran);color:#fff;border-radius:99px;padd
 <section id="letter"><div class="wrap">
   <!-- PRAKASH: this is the letter. Change any words between the <p> tags. -->
   <article class="page">
-    <h2>My Athira,</h2>
+    <h2>My Shuttu,</h2>
     <p>You can't walk past an empty corner without seeing what it could be. A string of lights here, a ribbon there, and a plain room becomes somewhere people want to stay.</p>
     <p>I think you did the same thing to me.</p>
     <p>So this year I didn't want to give you something already finished. I wanted to give you a tree, a box of ornaments and a room that is all yours, because I love watching you make things beautiful.</p>
@@ -284,7 +284,7 @@ dialog button,dialog a{background:var(--cran);color:#fff;border-radius:99px;padd
   <svg id="hang" viewBox="-40 0 520 370" role="img" aria-label="Two Christmas stockings side by side, one says Boss and one says Babe"></svg>
 </div></section>
 </main>
-<footer><div class="wrap"><p>Made by Prakash for Athira, Christmas 2026</p><a href="#room">Back to the tree</a></div></footer>
+<footer><div class="wrap"><p>Made by Prakash for Shuttu, Christmas 2026</p><a href="#room">Back to the tree</a></div></footer>
 
 <div id="toast" role="status"></div>
 <dialog id="pic" aria-label="Your picture"><img id="shot" alt="Your decorated Christmas room"><p id="how">Press and hold the picture to save it, then send it to Boss.</p><div><a id="dl" download="my-christmas-tree.png" hidden>Save picture</a><button id="shut">Close</button></div></dialog>
@@ -621,7 +621,7 @@ async function snap(title,sub){try{const{i,w,h}=await shoot(),k=document.createE
     const png=k.toDataURL('image/png');$('shot').src=png;$('dl').href=png;let top=false;try{top=self===parent}catch{}$('dl').hidden=!top;
     $('how').textContent=matchMedia('(pointer:coarse)').matches?'Press and hold the picture to save it, then send it to Boss.':'Right-click the picture to save it, then send it to Boss.';$('pic').showModal();chord()}catch{shy()}}
 $('snap').onclick=()=>snap("Decorated by Boss's Babe",'Christmas 2026');
-$('cert').onclick=()=>snap('Chief Decorator of Everything','Awarded to Athira by her Boss, Christmas 2026');
+$('cert').onclick=()=>snap('Chief Decorator of Everything','Awarded to Shuttu by her Boss, Christmas 2026');
 $('keep').onclick=async()=>{try{const{i,w,h}=await shoot(),k=document.createElement('canvas');k.width=184;k.height=210;const q=Math.min(w/184,h/210);k.getContext('2d').drawImage(i,(w-184*q)/2,(h-210*q)/2,184*q,210*q,0,0,184,210);
     Z.looks.unshift({s:JSON.stringify(S),i:k.toDataURL('image/jpeg',.8)});Z.looks.length=Math.min(8,Z.looks.length);looks();save();toast('Kept in your Looks');chord()}catch{shy()}};
 function looks(){$('p4').innerHTML=Z.looks.length?'<div class="row">'+Z.looks.map((l,i)=>`<div class="look"><button data-l="${i}" aria-label="Bring back look ${i+1}"><img src="${l.i}" alt=""></button><button class="bin" data-x="${i}" aria-label="Remove look ${i+1}">×</button></div>`).join('')+'</div><p>Tap one to bring it back.</p>':'<p>No looks kept yet. Tap the heart to keep a room you love, then try something completely different. You can hold up to eight.</p>'}

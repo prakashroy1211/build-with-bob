@@ -1,6 +1,6 @@
 # Boss's Babe Christmas
 
-A Christmas room for Athira to decorate, from Prakash. She can:
+A Christmas room for Shuttu to decorate, from Prakash. She can:
 
 - hang ornaments, add furniture, spell words in letter tiles and paint the room
 - tap things in the room to find surprises
